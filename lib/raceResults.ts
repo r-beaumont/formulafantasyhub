@@ -1671,6 +1671,68 @@ export const RACE_WEEKENDS: Record<number, RaceWeekend> = {
     ],
   },
 
+  22: {
+    round: 22,
+    name: 'Qatar',
+    flag: 'qa',
+    isSprint: false,
+    // Lusail International Circuit, 27–29 November 2026. 57 laps. Standard
+    // weekend — FP1, FP2, FP3, Qualifying, Race. Not a sprint.
+    //
+    // DRIVER SUBSTITUTION — CARRIED FROM R19/R20/R21: Rafael Camara raced for
+    // Haas for the fourth consecutive round in place of Esteban Ocon, who did
+    // not participate. Ryo Hirakawa did NOT participate this round — he raced
+    // only at R19. Tsunoda did not participate. Ocon keeps his existing
+    // points from earlier rounds and Hirakawa his single R19 point. Standard
+    // 22-driver grid.
+    //
+    // Classification verified against the F1.com official result, PlanetF1,
+    // RacingNews365, ScuderiaFans, Silverstone.co.uk and Motorsport
+    // Magazine. No post-race penalties changed the order.
+    //
+    // Practice and the full qualifying grid are not entered — left out rather
+    // than invented. Only the Grand Prix pole (Russell) is stored. Lap times
+    // other than the winner's race time are not given — left as '—'. The data
+    // model has no field for fastest lap or Driver of the Day.
+    //
+    // Race notes: Antonelli's 10th win of 2026 and the first Mercedes
+    // one-two since Monza (R13). Russell led from pole but picked up debris
+    // damage that cost him pace, and Antonelli won by 31.476s. Antonelli
+    // offered to give the position back but Mercedes cleared him to continue.
+    // Piastri held off Verstappen for P3. Hamilton P6 and Leclerc P7 secured
+    // Ferrari P2 in the constructors' championship. Red Bull Racing and
+    // McLaren go to Abu Dhabi tied on 456 points, Red Bull ahead only on
+    // countback with four wins to McLaren's three. Pirelli imposed a
+    // mandatory maximum tyre stint length of 27 laps. Both Aston Martins
+    // retired again, Stroll's retirement being his 15th unclassified finish
+    // of the season.
+    pole: { name: 'George Russell', team: 'Mercedes', team_colour: '#27F4D2', time: '—' },
+    race: [
+      { position: 1,  name: 'Kimi Antonelli',    team: 'Mercedes',        team_colour: '#27F4D2', time: '1:23:58.209', gap: '—'        },
+      { position: 2,  name: 'George Russell',    team: 'Mercedes',        team_colour: '#27F4D2', time: '—',           gap: '+31.476s' },
+      { position: 3,  name: 'Oscar Piastri',     team: 'McLaren',         team_colour: '#FF8000', time: '—',           gap: '+33.017s' },
+      { position: 4,  name: 'Max Verstappen',    team: 'Red Bull Racing', team_colour: '#3671C6', time: '—',           gap: '+34.254s' },
+      { position: 5,  name: 'Lando Norris',      team: 'McLaren',         team_colour: '#FF8000', time: '—',           gap: '+39.131s' },
+      { position: 6,  name: 'Lewis Hamilton',    team: 'Ferrari',         team_colour: '#E8002D', time: '—',           gap: '+57.518s' },
+      { position: 7,  name: 'Charles Leclerc',   team: 'Ferrari',         team_colour: '#E8002D', time: '—',           gap: '+58.001s' },
+      { position: 8,  name: 'Isack Hadjar',      team: 'Red Bull Racing', team_colour: '#3671C6', time: '—',           gap: '+59.323s' },
+      { position: 9,  name: 'Liam Lawson',       team: 'Racing Bulls',    team_colour: '#6692FF', time: '—',           gap: '+1 LAP'   },
+      { position: 10, name: 'Gabriel Bortoleto', team: 'Audi',            team_colour: '#C0C0C0', time: '—',           gap: '+1 LAP'   },
+      { position: 11, name: 'Oliver Bearman',    team: 'Haas',            team_colour: '#B6BABD', time: '—',           gap: '+1 LAP'   },
+      { position: 12, name: 'Nico Hülkenberg',   team: 'Audi',            team_colour: '#C0C0C0', time: '—',           gap: '+1 LAP'   },
+      { position: 13, name: 'Franco Colapinto',  team: 'Alpine',          team_colour: '#FF69B4', time: '—',           gap: '+1 LAP'   },
+      { position: 14, name: 'Pierre Gasly',      team: 'Alpine',          team_colour: '#FF69B4', time: '—',           gap: '+1 LAP'   },
+      { position: 15, name: 'Carlos Sainz',      team: 'Williams',        team_colour: '#64C4FF', time: '—',           gap: '+1 LAP'   },
+      { position: 16, name: 'Rafael Camara',     team: 'Haas',            team_colour: '#B6BABD', time: '—',           gap: '+1 LAP'   },
+      { position: 17, name: 'Alex Albon',        team: 'Williams',        team_colour: '#64C4FF', time: '—',           gap: '+2 LAPS'  },
+      { position: 18, name: 'Sergio Pérez',      team: 'Cadillac',        team_colour: '#CC0000', time: '—',           gap: '+2 LAPS'  },
+      { position: 19, name: 'Valtteri Bottas',   team: 'Cadillac',        team_colour: '#CC0000', time: '—',           gap: '+3 LAPS'  },
+      { position: 20, name: 'Arvid Lindblad',    team: 'Racing Bulls',    team_colour: '#6692FF', time: '—',           gap: 'DNF'      },
+      { position: 21, name: 'Lance Stroll',      team: 'Aston Martin',    team_colour: '#358C75', time: '—',           gap: 'DNF'      },
+      { position: 22, name: 'Fernando Alonso',   team: 'Aston Martin',    team_colour: '#358C75', time: '—',           gap: 'DNF'      },
+    ],
+  },
+
 }
 
 // ─── 2026 Team & Driver Lineup ───────────────────────────────────────────────

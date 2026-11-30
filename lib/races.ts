@@ -51,29 +51,29 @@ export const RACE_FULL_NAMES: Record<string, string> = {
 }
 
 // SSR-safe static fallback for the current round — computeCurrentRace()
-// overrides this client-side. Advanced to R22 now that Las Vegas (R21) is
-// complete. The Lusail International Circuit is a STANDARD weekend
-// (FP1/FP2/FP3) — the 2026 sprint weekends are China, Miami, Canada,
-// Britain, Netherlands and Singapore only — so the lock deadline label
-// reads "Lineups Lock at Qualifying". Qatar is on AST (UTC+3) year-round
-// with no DST, so every session falls on the same local calendar day as its
-// UTC date.
+// overrides this client-side. Advanced to R23 now that Qatar (R22) is
+// complete. R23 Abu Dhabi is the SEASON FINALE and the last round of 2026.
+// The Yas Marina Circuit is a STANDARD weekend (FP1/FP2/FP3) — the 2026
+// sprint weekends are China, Miami, Canada, Britain, Netherlands and
+// Singapore only — so the lock deadline label reads "Lineups Lock at
+// Qualifying". Abu Dhabi is on GST (UTC+4) year-round with no DST, so every
+// session falls on the same local calendar day as its UTC date.
 export const CURRENT_RACE: Race = {
-  round: 22,
-  name: RACE_FULL_NAMES['Qatar'],
-  shortName: 'Qatar',
-  circuit: 'Lusail International Circuit',
-  country: 'Qatar',
-  flag: 'qa',
+  round: 23,
+  name: RACE_FULL_NAMES['Abu Dhabi'],
+  shortName: 'Abu Dhabi',
+  circuit: 'Yas Marina Circuit',
+  country: 'United Arab Emirates',
+  flag: 'ae',
   isSprint: false,
-  timezone: 'Asia/Qatar',
-  dateRange: '27–29 Nov',
+  timezone: 'Asia/Dubai',
+  dateRange: '4–6 Dec',
   sessions: [
-    { name: 'Practice 1', short: 'FP1',  date: 'Fri 27 Nov', dateISO: '2026-11-27T13:30:00Z', timeUTC: '13:30 UTC', timeLocal: '16:30 AST', completed: false, duration: 60  },
-    { name: 'Practice 2', short: 'FP2',  date: 'Fri 27 Nov', dateISO: '2026-11-27T17:00:00Z', timeUTC: '17:00 UTC', timeLocal: '20:00 AST', completed: false, duration: 60  },
-    { name: 'Practice 3', short: 'FP3',  date: 'Sat 28 Nov', dateISO: '2026-11-28T14:30:00Z', timeUTC: '14:30 UTC', timeLocal: '17:30 AST', completed: false, duration: 60  },
-    { name: 'Qualifying', short: 'QUAL', date: 'Sat 28 Nov', dateISO: '2026-11-28T18:00:00Z', timeUTC: '18:00 UTC', timeLocal: '21:00 AST', completed: false, duration: 60  },
-    { name: 'Race',       short: 'RACE', date: 'Sun 29 Nov', dateISO: '2026-11-29T16:00:00Z', timeUTC: '16:00 UTC', timeLocal: '19:00 AST', completed: false, duration: 120 },
+    { name: 'Practice 1', short: 'FP1',  date: 'Fri 4 Dec', dateISO: '2026-12-04T09:30:00Z', timeUTC: '09:30 UTC', timeLocal: '13:30 GST', completed: false, duration: 60  },
+    { name: 'Practice 2', short: 'FP2',  date: 'Fri 4 Dec', dateISO: '2026-12-04T13:00:00Z', timeUTC: '13:00 UTC', timeLocal: '17:00 GST', completed: false, duration: 60  },
+    { name: 'Practice 3', short: 'FP3',  date: 'Sat 5 Dec', dateISO: '2026-12-05T10:30:00Z', timeUTC: '10:30 UTC', timeLocal: '14:30 GST', completed: false, duration: 60  },
+    { name: 'Qualifying', short: 'QUAL', date: 'Sat 5 Dec', dateISO: '2026-12-05T14:00:00Z', timeUTC: '14:00 UTC', timeLocal: '18:00 GST', completed: false, duration: 60  },
+    { name: 'Race',       short: 'RACE', date: 'Sun 6 Dec', dateISO: '2026-12-06T13:00:00Z', timeUTC: '13:00 UTC', timeLocal: '17:00 GST', completed: false, duration: 120 },
   ],
 }
 
@@ -614,7 +614,7 @@ export const SEASON_CALENDAR: {
     date: '29 Nov',
     dateRange: '27–29 Nov',
     sprint: false,
-    completed: false,
+    completed: true,
     calledOff: false,
     meeting_key: 1301,
     lat: 25.4900,
