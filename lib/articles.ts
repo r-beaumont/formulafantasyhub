@@ -19,6 +19,62 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'qatar-gp-2026-what-we-learned',
+    title: 'What We Learned: Qatar Grand Prix',
+    excerpt: "Kimi Antonelli wins a race he tried to give away, George Russell's luck runs out again, Lance Stroll writes himself into the record books, Lusail puts on a show nobody will remember, and the FIA president finds a new way to embarrass the sport. Here is what the 2026 Qatar Grand Prix told us.",
+    readTime: 6,
+    date: 'Nov 30, 2026',
+    tag: 'Race Recap',
+    category: 'Race Review',
+    articleType: 'F1',
+    premium: false,
+    thumbnail: 'linear-gradient(135deg, #1a0008 0%, #5c0a24 50%, #1a0008 100%)',
+    thumbnailBg: 'rgba(138,21,56,0.22)',
+    thumbnailIcon: 'qa',
+    thumbnailImage: '/thumbnail-what-we-learned.png',
+    ogImage: 'https://formulahub.live/og/qatar-gp-2026-what-we-learned',
+    relatedSlugs: ['las-vegas-gp-2026-what-we-learned', 'race-week-preview-qatar-gp-2026', 'sao-paulo-gp-2026-what-we-learned'],
+    content: `Mercedes were so far clear in Qatar that the only real contest was between their two drivers, and even that was settled by a piece of another team's car stuck under George Russell's floor. Kimi Antonelli took his tenth win of the season by 31 seconds, both Aston Martins retired, and the biggest talking point of the weekend came from the FIA president rather than anyone in a car. With one round left, the fights that remain are for third in the drivers' standings and third in the constructors'.
+
+---
+
+**THE CHAMPIONSHIP IS SETTLED, BUT NOBODY TOLD KIMI ANTONELLI**
+
+**Kimi Antonelli** has spent 2026 winning races, and in Qatar he won one while asking his team three times whether they wanted him to hand it back. He topped practice, missed pole to Russell, and pushed his team-mate so hard in the opening laps that the pair came close together on lap four, which was enough for Toto Wolff to come on the radio and call an end to the racing. When Russell's damaged car began to fade, Antonelli closed a nine-second gap in under 20 laps, took the lead at the second round of stops and pulled away to win by 31 seconds. Mercedes told him there was no need to give the win back, so he banked his tenth victory of the season and his first since Austin, finishing 111 points clear of Max Verstappen on 427. He has already won the title, and in Qatar he showed he will keep winning races even when he is trying to give them away.
+
+---
+
+**GEORGE RUSSELL'S LUCK RUNS OUT AGAIN**
+
+Last week we said **George Russell** talks like a champion and races like a number two. In Qatar he did everything a champion should, taking pole, holding off Antonelli's early attack and building a nine-second lead, and the universe still found a way to stop him. A part from Arvid Lindblad's car, scattered across the track when the Racing Bulls driver ran through the gravel and two polystyrene markers on the opening lap, lodged under Russell's Mercedes on lap two and slowly destroyed his floor. His lead disappeared, his second stop took ten seconds while a mechanic tried to clear the debris, and he finished second, 31 seconds behind. Wolff said it was as though the car was jinxed, and Russell summed up his season in four words: "that's my year." The 18 points move him back to third in the standings, seven clear of Lewis Hamilton and eight ahead of Lando Norris going into Abu Dhabi, which is little consolation for a driver who started the year as championship leader and will finish it more than 140 points behind his team-mate.
+
+---
+
+**LANCE STROLL WRITES HIMSELF INTO THE RECORD BOOKS**
+
+**Lance Stroll** retired from the Qatar Grand Prix with back pain after losing 20 seconds in the pits with a damaged car, and in doing so he became the first driver in Formula 1 history to go unclassified 15 times in a single season. The previous record of 14 had been set five times by four drivers, starting with Andrea de Cesaris in 1986, and his 14 outright retirements equal the mark shared by de Cesaris and Rubens Barrichello. Only one of those retirements came from an accident, with almost all of the rest down to technical problems. Fernando Alonso also retired, completing a double DNF for a team with seven points to show for the season. Stroll has yet to score at all this year, and he now has to wait to find out whether his back will let him race in Abu Dhabi.
+
+---
+
+**QATAR IS FORMULA 1'S MOST EXPENSIVE SCREENSAVER**
+
+A week after Las Vegas produced a record 352 overtakes, Lusail served up 57 laps of cars driving in a line through the desert and asked us to call it a Grand Prix. Mercedes disappeared at the front, the lead changed hands only because a piece of debris got stuck under Russell's car, and by the chequered flag only eight cars were still on the lead lap. Even Ferrari, whose drivers have spent the autumn trying to crash into each other, ended up telling Charles Leclerc to hold position behind Hamilton. The stint-length limits imposed here, which teams have asked to change and been refused, turn the race into a spreadsheet exercise, and Russell said the flat-out approach to Turn 12 was destroying the tyres. The race did not need a Safety Car or a red flag to fall apart, because it never got going in the first place, and the most exciting thing that happened on Sunday happened underneath a car, where nobody could see it.
+
+Las Vegas showed what this formula can do when the circuit gives drivers a chance, and Qatar showed what happens when it doesn't. If the most memorable moment of a Grand Prix is a stuck piece of carbon fibre, the problem is not the cars. Qatar is contracted until 2032, which means six more years of a race that Vegas has just made look like a parade. Formula 1 can keep taking the money, but it should stop pretending it is getting a race in return.
+
+---
+
+**THE FIA PRESIDENT IS THE SPORT'S BIGGEST LIABILITY**
+
+If the race was forgettable, the most memorable moment of the weekend belonged to **Mohammed Ben Sulayem**. After qualifying he sidled up to Russell and Norris and asked whether being in Qatar was more dangerous than being in Mexico or Brazil. Both drivers smiled, looked at each other and said nothing, which was the only sensible answer. The worries about Qatar were about a war in the region, not the host countries he chose to drag in, and they came from a man who promised in September that the FIA would never put drivers, teams or staff at risk.
+
+It is the latest entry in a long list. There was the "we're not rappers" swearing crackdown, which Hamilton said carried a "racial element" and which united all 20 drivers against him through the GPDA, who told him to watch his own tone. There was an investigation into Toto and Susie Wolff that found nothing and ended with a criminal complaint against his own organisation. Most worrying of all are the governance changes, after he was re-elected unopposed last December when election rules left no viable rival, scrapped term limits in May, and now wants to remove the age cap at next month's General Assembly, which would in theory let him stay president for life. A governing body needs a leader the drivers trust, and on that measure Ben Sulayem has already failed. The only thing he seems determined to protect is his own seat.
+
+---
+
+Abu Dhabi closes the season on 4 to 6 December, with Red Bull and McLaren level on 456 points in the fight for third, Russell seven clear of Hamilton for third in the drivers' standings, Ferrari already sealing second among the teams, and Stroll's back deciding whether he adds one more line to his record.`,
+  },
+  {
     slug: 'race-week-preview-qatar-gp-2026',
     title: 'Race Week Preview: Qatar Grand Prix',
     excerpt: "Max Verstappen arrives at a circuit he has never lost, Oscar Piastri has never finished off the Lusail podium, and Pirelli's tyre rules force a two-stop race. Here is your F1 Fantasy watchlist for the Qatar Grand Prix.",
