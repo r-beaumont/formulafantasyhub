@@ -21,9 +21,9 @@ export const articles: Article[] = [
   {
     slug: 'qatar-gp-2026-what-we-learned',
     title: 'What We Learned: Qatar Grand Prix',
-    excerpt: "Kimi Antonelli wins a race he tried to give away, George Russell's luck runs out again, Lance Stroll writes himself into the record books, Lusail puts on a show nobody will remember, and the FIA president finds a new way to embarrass the sport. Here is what the 2026 Qatar Grand Prix told us.",
+    excerpt: "Kimi Antonelli wins a race he tried to give away, George Russell's luck runs out again, Lance Stroll writes himself into the record books, Lusail struggles to produce a race, and the FIA president's latest comments raise questions. Here is what the 2026 Qatar Grand Prix told us.",
     readTime: 6,
-    date: 'Nov 30, 2026',
+    date: 'Dec 1, 2026',
     tag: 'Race Recap',
     category: 'Race Review',
     articleType: 'F1',
@@ -56,19 +56,21 @@ Last week we said **George Russell** talks like a champion and races like a numb
 
 ---
 
-**QATAR IS FORMULA 1'S MOST EXPENSIVE SCREENSAVER**
+**QATAR STILL STRUGGLES TO DELIVER A RACE**
 
-A week after Las Vegas produced a record 352 overtakes, Lusail served up 57 laps of cars driving in a line through the desert and asked us to call it a Grand Prix. Mercedes disappeared at the front, the lead changed hands only because a piece of debris got stuck under Russell's car, and by the chequered flag only eight cars were still on the lead lap. Even Ferrari, whose drivers have spent the autumn trying to crash into each other, ended up telling Charles Leclerc to hold position behind Hamilton. The stint-length limits imposed here, which teams have asked to change and been refused, turn the race into a spreadsheet exercise, and Russell said the flat-out approach to Turn 12 was destroying the tyres. The race did not need a Safety Car or a red flag to fall apart, because it never got going in the first place, and the most exciting thing that happened on Sunday happened underneath a car, where nobody could see it.
+A week after Las Vegas set a record with 352 overtakes, Qatar went the other way. Mercedes were half a minute clear of the field by the finish, the only change of lead came in the pit lane after Russell's damaged car slowed him down, and just eight cars finished on the lead lap. Ferrari had been expected to race each other, given the run-ins between Hamilton and Leclerc this autumn, but instead they told Leclerc to hold position for the final laps. Tyre wear decided most of what happened, with Russell describing the faster approach to Turn 12 as causing immense degradation, and the stint limits kept most strategies close to identical.
 
-Las Vegas showed what this formula can do when the circuit gives drivers a chance, and Qatar showed what happens when it doesn't. If the most memorable moment of a Grand Prix is a stuck piece of carbon fibre, the problem is not the cars. Qatar is contracted until 2032, which means six more years of a race that Vegas has just made look like a parade. Formula 1 can keep taking the money, but it should stop pretending it is getting a race in return.
+That leaves a frustrating contrast between the last two weekends. The 2026 cars proved in Las Vegas that they can race closely, so Lusail's problems seem to lie with the layout rather than the regulations, and The Race was arguing as far back as last year that a tighter first corner would give drivers a proper braking zone to attack into. Qatar has a contract that runs until 2032. If it is going to stay on the calendar for that long, changes to the circuit deserve serious consideration, because Sunday's race will not be remembered for much beyond what was stuck under Russell's car.
 
 ---
 
-**THE FIA PRESIDENT IS THE SPORT'S BIGGEST LIABILITY**
+**BEN SULAYEM'S QATAR QUESTION RAISES EYEBROWS**
 
-If the race was forgettable, the most memorable moment of the weekend belonged to **Mohammed Ben Sulayem**. After qualifying he sidled up to Russell and Norris and asked whether being in Qatar was more dangerous than being in Mexico or Brazil. Both drivers smiled, looked at each other and said nothing, which was the only sensible answer. The worries about Qatar were about a war in the region, not the host countries he chose to drag in, and they came from a man who promised in September that the FIA would never put drivers, teams or staff at risk.
+**Mohammed Ben Sulayem** made headlines away from the track after qualifying, when he was filmed asking Russell and Norris whether being in Qatar was more dangerous than being in Mexico or Brazil. Neither driver answered, and the clip spread quickly online. Many fans felt the comparison missed the point, since the concerns around the final two rounds had been about the wider situation in the Middle East rather than the venues he mentioned. In September he had told the Associated Press that the FIA would not put drivers, teams or staff at risk, and Qatar went ahead without incident, but the exchange was an awkward one for the governing body.
 
-It is the latest entry in a long list. There was the "we're not rappers" swearing crackdown, which Hamilton said carried a "racial element" and which united all 20 drivers against him through the GPDA, who told him to watch his own tone. There was an investigation into Toto and Susie Wolff that found nothing and ended with a criminal complaint against his own organisation. Most worrying of all are the governance changes, after he was re-elected unopposed last December when election rules left no viable rival, scrapped term limits in May, and now wants to remove the age cap at next month's General Assembly, which would in theory let him stay president for life. A governing body needs a leader the drivers trust, and on that measure Ben Sulayem has already failed. The only thing he seems determined to protect is his own seat.
+It is not the first time his presidency has caused friction with the paddock. His remark that drivers were "not rappers", made as part of the push to cut swearing on team radio, drew criticism from Hamilton and led the GPDA to ask him to consider his own tone. In 2023, the FIA opened an investigation into Toto and Susie Wolff over an alleged conflict of interest, which was closed within days with no wrongdoing found, and Susie Wolff later took legal action against the FIA over how it was handled.
+
+The bigger question, though, is where his priorities lie. Ben Sulayem was re-elected unopposed in December 2025 after election rules left no rival able to stand, the FIA removed the term limits that would have ended his presidency after three terms in May, and a proposal to scrap the age limit for presidential candidates is now due before the General Assembly this month, which could in theory allow him to remain in charge indefinitely. Each change can be defended on its own terms, but together they have strengthened his own position at a time when drivers and teams are asking for more transparency and consistency from the governing body. For a sport going through the biggest regulation change in its history, many in the paddock would rather see that energy spent on the sport than on the presidency.
 
 ---
 
