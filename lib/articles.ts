@@ -19,6 +19,87 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'race-week-preview-abu-dhabi-gp-2026',
+    title: 'Race Week Preview: Abu Dhabi Grand Prix',
+    excerpt: "The 2026 season ends under the lights at Yas Marina, where Max Verstappen has won five of the last six and overtaking is plentiful. Here is your final F1 Fantasy watchlist of the year.",
+    readTime: 4,
+    date: 'Dec 2, 2026',
+    tag: 'Race Preview',
+    category: 'Race Preview',
+    articleType: 'F1 Fantasy',
+    premium: false,
+    thumbnail: 'linear-gradient(135deg, #00121a 0%, #0a4a66 50%, #00121a 100%)',
+    thumbnailBg: 'rgba(20,130,170,0.22)',
+    thumbnailIcon: 'ae',
+    thumbnailImage: '/thumbnail-race-preview.png',
+    ogImage: 'https://formulahub.live/og/race-week-preview-abu-dhabi-gp-2026',
+    content: `**THE SETUP**
+
+Kimi Antonelli took his tenth win of the season at the Qatar Grand Prix, leading a Mercedes one-two after team-mate George Russell picked up floor damage on the second lap that cost him close to a second per lap. Russell held on for second, with Oscar Piastri third and Max Verstappen fourth, the result confirming Verstappen as runner-up in the championship.
+
+Antonelli finishes the year on 427 points, with Verstappen second on 316 and Russell third on 282. Both titles were settled weeks ago, so the remaining interest is in the order behind them, and in squeezing the last points out of your season.
+
+**THE CIRCUIT**
+
+Yas Marina is a 5.281km permanent circuit run over 58 laps, with the race starting in daylight and finishing under floodlights as the track cools and grip improves. The layout mixes long straights with a technical final sector, and since the 2021 redesign it has been a far better venue for racing than its reputation suggests.
+
+That shows in the numbers. Abu Dhabi has averaged more than 111 overtakes per Grand Prix over the last three seasons, with 113 in 2023, 96 in 2024 and 125 in 2025, which makes overtakes and positions gained a meaningful source of fantasy points. This is a standard weekend, so the team lock deadline is the start of Qualifying at 1800 local time on Saturday, December 5 (1400 UTC).
+
+**THE WEATHER**
+
+The forecast is dry and sunny across all three days, with highs around 28°C. Track temperatures fall through each evening session, which is worth watching in practice, but no rain is expected.
+
+**THE WEEKLY WATCHLIST**
+
+🟢 BUY
+
+**Oscar Piastri**
+
+Piastri arrives on the back of the two strongest weekends of his season, scoring 57 fantasy points in Las Vegas and 36 in Qatar. The Las Vegas haul was built on 24 overtakes and 14 positions gained, and the Qatar podium was his second in a row, so the form is not a one-off.
+
+The circuit suits how he scores. He averages 6.1 overtakes per race, second only to Verstappen on the grid, and Yas Marina produces more than 111 of them per Grand Prix. A driver passing cars at that rate at a track that rewards it is the standout pick for the finale.
+
+**Kimi Antonelli**
+
+The world champion has scored more than 40 fantasy points in each of the last two weekends, and his Qatar win was his tenth of the season. Nobody on the grid has matched that record, and Mercedes have been the benchmark car all year.
+
+There is no championship pressure left, but there is also no reason to expect him to ease off, having fought Russell wheel to wheel in the opening laps at Lusail before taking the win by 31.476 seconds. He is the safest premium asset on the board.
+
+🟡 HOLD
+
+**Max Verstappen**
+
+Verstappen has won five of the last six Abu Dhabi Grands Prix, taking victory in 2020, 2021, 2022, 2023 and 2025, with only Norris's 2024 win breaking the run. No circuit on the calendar has been kinder to him.
+
+He also leads the grid with an average of 6.5 overtakes per race, which matters at a track that produces them in volume, and he secured second in the championship with fourth place in Qatar. Anyone who owns him should keep him.
+
+**Gabriel Bortoleto**
+
+Bortoleto took a point for tenth in Qatar, finishing ahead of team-mate Nico Hulkenberg in 12th, and he has comprehensively outscored him in recent weeks. That matters for anyone choosing between the two Audi seats.
+
+He also averages 5.6 overtakes per race, which puts him in the top five on the grid, and a circuit averaging more than 111 overtakes gives him the chance to turn that into points. He is worth holding in the budget slot rather than swapping out for the finale.
+
+🔴 SELL
+
+**Oliver Bearman**
+
+Bearman scored zero fantasy points in Qatar, finishing 11th and a lap down, which is the wrong way to arrive at the last race of the season. There was little in the weekend to suggest a change is coming.
+
+His record at this circuit does not help the case either, with a P12 finish here last year. On a weekend where the budget-friendly options need to deliver overtakes and positions gained, there are better uses of the slot.
+
+**George Russell**
+
+Russell took pole in Qatar and led before floor damage wrecked his afternoon, so the second place he salvaged was a strong recovery rather than a disappointment. The problem is the weekends either side of it, most notably Las Vegas, where he crashed out of a podium fight while trying to pass his own team-mate.
+
+At his price, he needs to convert the positions he puts himself in, and the McLaren pair have been producing more for less across the last two rounds. For the final weekend, the money is better spent elsewhere.
+
+**THE CHIPS**
+
+This is the last chance to use anything you are still holding, so the order of priority runs Limitless, 3x Boost, No Negative, Wildcard, Final Fix and then Autopilot. Limitless comes first, because a dry forecast and three practice sessions let you build an uncapped team around the drivers who score best at a high-overtaking circuit, and there is no later race to save it for.
+
+3x Boost is next, with Piastri and Antonelli the pairing that fits the form and the circuit. No Negative suits anyone whose team carries retirement risk, Wildcard is largely redundant with no future weekends to build towards, and Final Fix and Autopilot sit last as insurance plays. Whatever you have left, use it.`,
+  },
+  {
     slug: 'qatar-gp-2026-what-we-learned',
     title: 'What We Learned: Qatar Grand Prix',
     excerpt: "Kimi Antonelli wins a race he tried to give away, George Russell's luck runs out again, Lance Stroll writes himself into the record books, Lusail struggles to produce a race, and the FIA president's latest comments raise questions. Here is what the 2026 Qatar Grand Prix told us.",
