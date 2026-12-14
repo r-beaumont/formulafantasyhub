@@ -64,11 +64,13 @@ export default function LockCard({ race, facts }: { race: Race; facts: CircuitFa
   const [weather, setWeather] = useState<{ icon: string; temp: number; rain: number } | null>(null)
   useEffect(() => {
     const cal = SEASON_CALENDAR.find(r => r.round === race.round)
-    if (!cal?.lat || !cal?.lon) return
+    const lat = race.lat ?? (race.season ? undefined : cal?.lat)
+    const lon = race.lon ?? (race.season ? undefined : cal?.lon)
+    if (!lat || !lon) return
     const lastSession = race.sessions[race.sessions.length - 1]
     if (!lastSession?.dateISO) return
     const day = lastSession.dateISO.slice(0, 10)
-    fetch(`/api/forecast?lat=${cal.lat}&lon=${cal.lon}&start_date=${day}&end_date=${day}`)
+    fetch(`/api/forecast?lat=${lat}&lon=${lon}&start_date=${day}&end_date=${day}`)
       .then(r => r.json())
       .then(data => {
         const daily = data?.daily
@@ -80,7 +82,7 @@ export default function LockCard({ race, facts }: { race: Race; facts: CircuitFa
         })
       })
       .catch(() => {})
-  }, [race.round])
+  }, [race.round, race.season, race.lat, race.lon])
 
   const risk = dnfRisk(facts.dnfAvg)
 
@@ -107,6 +109,12 @@ export default function LockCard({ race, facts }: { race: Race; facts: CircuitFa
         </p>
       )}
 
+      {!deadlineSession?.dateISO ? (
+        <p style={{ color: 'var(--muted)', fontSize: '14px', marginTop: '6px' }}>
+          Session times for this round have not been published yet, so there is no lock
+          countdown to show. Line-ups will lock when {race.isSprint ? 'the Sprint Race' : 'Qualifying'} starts.
+        </p>
+      ) : (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '8px', margin: '16px 0 0' }}>
         {cdUnits.map(u => (
           <div key={u.key} style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '14px 4px', textAlign: 'center' }}>
@@ -117,6 +125,7 @@ export default function LockCard({ race, facts }: { race: Race; facts: CircuitFa
           </div>
         ))}
       </div>
+      )}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '8px', margin: '12px 0 16px' }}>
         <div style={{ background: 'var(--surface2)', borderRadius: '12px', padding: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', height: '100%' }}>

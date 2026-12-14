@@ -5,7 +5,7 @@ import { SEASON_CALENDAR, CURRENT_RACE } from '@/lib/races'
 import { RACE_WEEKENDS } from '@/lib/raceResults'
 import { DRIVER_STANDINGS, CONSTRUCTOR_STANDINGS } from '@/lib/standings'
 import { SEASON_STATS, DRIVER_STATS_MAP } from '@/lib/seasonStats'
-import { raceFullName } from '@/lib/raceNaming'
+import { raceFullName, CURRENT_SEASON } from '@/lib/raceNaming'
 
 const RACE_PTS: Record<number, number> = { 1: 25, 2: 18, 3: 15, 4: 12, 5: 10, 6: 8, 7: 6, 8: 4, 9: 2, 10: 1 }
 const SPRINT_PTS: Record<number, number> = { 1: 8, 2: 7, 3: 6, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1 }
@@ -79,6 +79,7 @@ export interface StandingsData {
   lastCompletedRound: number
   lastCompletedRaceName: string
   completedCount: number
+  seasonComplete: boolean
   currentRound: number
   overview: {
     driversLeader: OverviewTile
@@ -231,7 +232,8 @@ export function buildStandingsData(): StandingsData {
     lastCompletedRound: last?.round ?? 0,
     lastCompletedRaceName: last ? raceFullName(last.round) : '',
     completedCount: completed.length,
-    currentRound: CURRENT_RACE.round,
+    seasonComplete: completed.length === SEASON_CALENDAR.filter(r => !r.calledOff).length,
+    currentRound: (CURRENT_RACE.season ?? CURRENT_SEASON) === CURRENT_SEASON ? CURRENT_RACE.round : 0,
     overview,
     differentWinners,
     driverRows,

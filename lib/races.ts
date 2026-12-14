@@ -20,6 +20,17 @@ export interface Race {
   timezone: string
   dateRange: string
   sessions: Session[]
+  // Championship year this round belongs to. Omitted means the current
+  // season (2026) and so a round that exists in SEASON_CALENDAR. Set it only
+  // for a race outside that calendar — the 2027 opener — because round
+  // numbers repeat every season: a bare `round: 1` lookup against
+  // SEASON_CALENDAR resolves to Australia 2026, not Bahrain 2027. Display
+  // code checks this before deriving anything from the round number.
+  season?: number
+  // Only populated alongside `season` — for a 2026 round the coordinates
+  // live on its SEASON_CALENDAR entry and are read from there.
+  lat?: number
+  lon?: number
 }
 
 // Official race names, keyed by SEASON_CALENDAR name. Data only — display
@@ -50,31 +61,43 @@ export const RACE_FULL_NAMES: Record<string, string> = {
   'Abu Dhabi':           'Abu Dhabi Grand Prix',
 }
 
-// SSR-safe static fallback for the current round — computeCurrentRace()
-// overrides this client-side. Advanced to R23 now that Qatar (R22) is
-// complete. R23 Abu Dhabi is the SEASON FINALE and the last round of 2026.
-// The Yas Marina Circuit is a STANDARD weekend (FP1/FP2/FP3) — the 2026
-// sprint weekends are China, Miami, Canada, Britain, Netherlands and
-// Singapore only — so the lock deadline label reads "Lineups Lock at
-// Qualifying". Abu Dhabi is on GST (UTC+4) year-round with no DST, so every
-// session falls on the same local calendar day as its UTC date.
+// SSR-safe static fallback for the race the site points at —
+// computeCurrentRace() overrides this client-side. THE 2026 SEASON IS
+// COMPLETE: Abu Dhabi (R23) was the finale and every round in
+// SEASON_CALENDAR is now flagged completed, so computeCurrentRace() finds no
+// upcoming round and falls through to this value on every render. It is
+// therefore no longer a "current round" pointer but the next race the site
+// counts down to — Round 1 of 2027.
+//
+// This is deliberately NOT added to SEASON_CALENDAR. That array is the 2026
+// championship: calculateSeasonStats(), the 23-round calendar grid, the
+// Races Completed tile, the points-per-race tables and the Race Hub round
+// chips all iterate it, and a 2027 row would show up as a 24th round in all
+// of them. Keeping the opener here alone leaves every 2026 surface untouched.
+//
+// `season: 2027` is the flag display code checks before deriving anything
+// from `round`, because round 1 in SEASON_CALENDAR is Australia 2026.
+//
+// SPRINT WEEKEND: session order is FP1, Sprint Qualifying, Sprint Race,
+// Qualifying, Race — no FP2 or FP3 — so the lock deadline falls at the
+// Sprint Race. `sessions` is intentionally EMPTY: the 2027 session timetable
+// has not been published, and inventing times would put fabricated data on
+// the countdown. Fill this in once the official schedule is out; the hero
+// and lock card both render a "times to be confirmed" state until then.
 export const CURRENT_RACE: Race = {
-  round: 23,
-  name: RACE_FULL_NAMES['Abu Dhabi'],
-  shortName: 'Abu Dhabi',
-  circuit: 'Yas Marina Circuit',
-  country: 'United Arab Emirates',
-  flag: 'ae',
-  isSprint: false,
-  timezone: 'Asia/Dubai',
-  dateRange: '4–6 Dec',
-  sessions: [
-    { name: 'Practice 1', short: 'FP1',  date: 'Fri 4 Dec', dateISO: '2026-12-04T09:30:00Z', timeUTC: '09:30 UTC', timeLocal: '13:30 GST', completed: false, duration: 60  },
-    { name: 'Practice 2', short: 'FP2',  date: 'Fri 4 Dec', dateISO: '2026-12-04T13:00:00Z', timeUTC: '13:00 UTC', timeLocal: '17:00 GST', completed: false, duration: 60  },
-    { name: 'Practice 3', short: 'FP3',  date: 'Sat 5 Dec', dateISO: '2026-12-05T10:30:00Z', timeUTC: '10:30 UTC', timeLocal: '14:30 GST', completed: false, duration: 60  },
-    { name: 'Qualifying', short: 'QUAL', date: 'Sat 5 Dec', dateISO: '2026-12-05T14:00:00Z', timeUTC: '14:00 UTC', timeLocal: '18:00 GST', completed: false, duration: 60  },
-    { name: 'Race',       short: 'RACE', date: 'Sun 6 Dec', dateISO: '2026-12-06T13:00:00Z', timeUTC: '13:00 UTC', timeLocal: '17:00 GST', completed: false, duration: 120 },
-  ],
+  round: 1,
+  season: 2027,
+  name: RACE_FULL_NAMES['Bahrain'],
+  shortName: 'Bahrain',
+  circuit: 'Bahrain International Circuit',
+  country: 'Bahrain',
+  flag: 'bh',
+  isSprint: true,
+  timezone: 'Asia/Bahrain',
+  dateRange: '12–14 Mar',
+  lat: 26.0325,
+  lon: 50.5106,
+  sessions: [],
 }
 
 export const SEASON_CALENDAR: {
@@ -638,7 +661,7 @@ export const SEASON_CALENDAR: {
     date: '6 Dec',
     dateRange: '4–6 Dec',
     sprint: false,
-    completed: false,
+    completed: true,
     calledOff: false,
     meeting_key: 1302,
     lat: 24.4672,

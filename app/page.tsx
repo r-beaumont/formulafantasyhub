@@ -9,6 +9,7 @@ import NewsCarouselCard from '@/components/home/NewsCarouselCard'
 import LatestVideosCard from '@/components/home/LatestVideosCard'
 import type { CircuitFacts } from '@/components/home/LockCard'
 import { SEASON_CALENDAR, computeCurrentRace } from '@/lib/races'
+import { CURRENT_SEASON } from '@/lib/raceNaming'
 import { DRIVER_STANDINGS, CONSTRUCTOR_STANDINGS } from '@/lib/standings'
 import { circuitOverviewData } from '@/lib/circuitOverview'
 import { articles } from '@/lib/articles'
@@ -115,7 +116,10 @@ export default function Home() {
   const latestArticles = articles.slice(0, 3)
   const previewSlug = articles[0]?.slug ?? ''
   const circuitFactsByRound = buildCircuitFactsByRound()
-  const currentRound = computeCurrentRace(new Date()).round
+  const nextRace = computeCurrentRace(new Date())
+  // 0 matches no tile: with the 2026 season complete the next race is the
+  // 2027 opener, whose round 1 would otherwise highlight Australia 2026.
+  const currentRound = (nextRace.season ?? CURRENT_SEASON) === CURRENT_SEASON ? nextRace.round : 0
   const driverRows = buildDriverRows()
   const constructorRows = buildConstructorRows()
   const calendarTiles = buildCalendarTiles()

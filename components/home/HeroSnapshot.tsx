@@ -6,7 +6,7 @@ import type { Session } from '@/lib/races'
 import { Flag, monoFont, btnRedStyle, btnOutlineStyle } from './shared'
 import LockCard, { type CircuitFacts } from './LockCard'
 import CircuitMap from '@/components/racehub/CircuitMap'
-import { raceFullName, raceCircuitLabel } from '@/lib/raceNaming'
+import { raceFullNameFor, raceCircuitLabelFor, isCurrentSeason } from '@/lib/raceNaming'
 
 type Mode = 'track' | 'your' | 'utc'
 const modeOptions: { id: Mode; label: string }[] = [
@@ -72,13 +72,20 @@ const FALLBACK_FACTS: CircuitFacts = {
 
 export default function HeroSnapshot({ previewSlug, circuitFactsByRound }: { previewSlug: string; circuitFactsByRound: Record<number, CircuitFacts> }) {
   const race = useCurrentRace()
-  const facts = circuitFactsByRound[race.round] ?? FALLBACK_FACTS
+  // Everything keyed by round number - circuit facts and the circuit map -
+  // belongs to the 2026 calendar. Once the site points at the 2027 opener
+  // those lookups would silently resolve to the 2026 round of the same
+  // number (Australia for round 1), so they are skipped rather than shown
+  // wrong. CircuitMap renders nothing for an unknown round, and there is no
+  // Bahrain International Circuit shape in the MIT dataset to point it at.
+  const thisSeason = isCurrentSeason(race)
+  const facts = (thisSeason ? circuitFactsByRound[race.round] : undefined) ?? FALLBACK_FACTS
   const [mode, setMode] = useState<Mode>('track')
   const [mounted, setMounted] = useState(false)
   useEffect(() => { setMounted(true) }, [])
 
   const nextIndex = race.sessions.findIndex(s => !s.completed)
-  const [namePart, ...restParts] = raceFullName(race.round).split(' Grand Prix')
+  const [namePart, ...restParts] = raceFullNameFor(race).split(' Grand Prix')
   void restParts
 
   return (
@@ -97,8 +104,8 @@ export default function HeroSnapshot({ previewSlug, circuitFactsByRound }: { pre
           <div className="hero-title-area" style={{ minWidth: 0 }}>
             <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'center', color: 'var(--muted)', fontSize: '14px', minWidth: 0 }}>
               <Flag code={race.flag} size={22} />
-              <span>Round {race.round} of 23</span>
-              <span>{raceCircuitLabel(race.round)}</span>
+              <span>{thisSeason ? `Round ${race.round} of 23` : `${race.season} Season · Round ${race.round}`}</span>
+              <span>{raceCircuitLabelFor(race)}</span>
               <span>{race.dateRange}</span>
               {race.isSprint && (
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '10px', fontWeight: 700, padding: '3px 9px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.6px', color: '#00A8FF', background: 'rgba(0,168,255,.12)' }}>Sprint</span>
@@ -110,17 +117,24 @@ export default function HeroSnapshot({ previewSlug, circuitFactsByRound }: { pre
             </h1>
           </div>
 
-          <Link href={`/race-hub?round=${race.round}`} className="hero-map-area" style={{ display: 'block', width: '100%', minWidth: 0 }}>
-            <CircuitMap key={race.round} round={race.round} mode="loop" showCaption={false} />
-          </Link>
+          {thisSeason && (
+            <Link href={`/race-hub?round=${race.round}`} className="hero-map-area" style={{ display: 'block', width: '100%', minWidth: 0 }}>
+              <CircuitMap key={race.round} round={race.round} mode="loop" showCaption={false} />
+            </Link>
+          )}
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '10px', flexWrap: 'wrap' }}>
           <span style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1.5px', color: 'var(--muted)' }}>Session times</span>
-          <PillToggle value={mode} onChange={setMode} />
+          {race.sessions.length > 0 && <PillToggle value={mode} onChange={setMode} />}
         </div>
 
         <div className="hero-sessions-wrap">
+          {race.sessions.length === 0 ? (
+            <div style={{ padding: '22px 16px', textAlign: 'center', fontSize: '13px', color: 'var(--muted)' }}>
+              Session times to be confirmed
+            </div>
+          ) : (
           <div className="hero-sessions-grid">
             {race.sessions.map((s, i) => {
               const isNext = i === nextIndex
@@ -148,6 +162,7 @@ export default function HeroSnapshot({ previewSlug, circuitFactsByRound }: { pre
               )
             })}
           </div>
+          )}
         </div>
 
         <style dangerouslySetInnerHTML={{ __html: `

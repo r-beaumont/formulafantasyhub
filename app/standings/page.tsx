@@ -56,7 +56,9 @@ export default function StandingsPage() {
             </div>
             <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 'clamp(2.5rem,5vw,3.5rem)', lineHeight: 1, marginBottom: '8px' }}>F1 Championship Standings 2026</div>
             <p style={{ color: 'var(--muted)', fontSize: '14px', maxWidth: '640px', lineHeight: 1.6 }}>
-              Live data — updates after each race · After R{d.lastCompletedRound} {d.lastCompletedRaceName}
+              {d.seasonComplete
+                ? `Final Standings 2026 · All ${d.completedCount} rounds complete`
+                : `Live data — updates after each race · After R${d.lastCompletedRound} ${d.lastCompletedRaceName}`}
             </p>
           </div>
 

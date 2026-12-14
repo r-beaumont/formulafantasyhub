@@ -142,53 +142,58 @@ export const CON_STATS_MAP: Record<string, ConstructorStats> = Object.fromEntrie
 // ── Build-time verification log ───────────────────────────────────────────────
 if (typeof process !== 'undefined' && process.env.NODE_ENV !== 'test') {
   console.log('\n── seasonStats verification ──────────────────────────────')
-  // Expected values after R22 Qatar. No post-race penalty changed the
-  // classification, per the F1.com official result, PlanetF1, RacingNews365,
-  // ScuderiaFans, Silverstone.co.uk and Motorsport Magazine. Driver totals
-  // are unanimous across GPFans, Crash, RacingNews365, RaceFans and Grande
-  // Premio. NOTE: SI and Yahoo show Leclerc on 258 — that is the same
-  // pre-penalty Brazil (R20) lag documented at R20/R21, not a discrepancy
-  // here; RaceFans' 256 matches our post-penalty calculation.
+  // FINAL 2026 standings — all 23 rounds complete after R23 Abu Dhabi.
+  // Verified unanimously across GPFans, Crash, Grande Premio, RaceTracks,
+  // F1LivePulse and SI for the drivers, and Grande Premio, F1LivePulse,
+  // RaceTracks, Crash and GPFans for the constructors.
+  //
+  // POST-PENALTY FIGURES. Norris's 5-second Abu Dhabi penalty dropped him
+  // P4 to P5, moving two points from McLaren to Red Bull Racing. Some
+  // outlets still publish Mercedes on 734 and Russell on 10 Abu Dhabi points
+  // — that is the pre-penalty classification, the same lag documented at
+  // R19/R20/R21. Grande Premio confirms Mercedes finished "191 more than
+  // Ferrari", and 736 − 545 = 191.
+  //
   // Every driver and constructor is asserted, not just the top of each
   // table, so a name-keying slip cannot pass unnoticed.
   const check = [
-    { name: 'Kimi Antonelli',   expPts: 427, expWins: 10, expPodiums: 17, expPoles: 7 },
-    { name: 'Max Verstappen',   expPts: 316, expWins: 4,  expPodiums: 13, expPoles: 3 },
-    // Russell's P2 from pole and Hamilton's P6 split the three drivers who
-    // arrived level-ish: P3/P4/P5 are now covered by just 8 points.
-    { name: 'George Russell',   expPts: 282, expWins: 3,  expPodiums: 9,  expPoles: 6 },
-    { name: 'Lewis Hamilton',   expPts: 275, expWins: 1,  expPodiums: 7,  expPoles: 1 },
-    { name: 'Lando Norris',     expPts: 274, expWins: 3,  expPodiums: 7,  expPoles: 4 },
-    { name: 'Charles Leclerc',  expPts: 256, expWins: 1,  expPodiums: 6,  expPoles: 0 },
-    { name: 'Oscar Piastri',    expPts: 182, expWins: 0,  expPodiums: 4,  expPoles: 0 },
-    { name: 'Isack Hadjar',     expPts: 126, expWins: 0,  expPodiums: 3,  expPoles: 0 },
+    { name: 'Kimi Antonelli',   expPts: 442, expWins: 10, expPodiums: 18, expPoles: 7 },
+    { name: 'Max Verstappen',   expPts: 341, expWins: 5,  expPodiums: 14, expPoles: 3 },
+    { name: 'George Russell',   expPts: 294, expWins: 3,  expPodiums: 9,  expPoles: 6 },
+    // Norris takes P4 by a single point over Hamilton — the margin the Abu
+    // Dhabi penalty did NOT erase, because it cost him two points and he led
+    // Hamilton by three going in.
+    { name: 'Lando Norris',     expPts: 284, expWins: 3,  expPodiums: 7,  expPoles: 4 },
+    { name: 'Lewis Hamilton',   expPts: 283, expWins: 1,  expPodiums: 7,  expPoles: 1 },
+    { name: 'Charles Leclerc',  expPts: 262, expWins: 1,  expPodiums: 6,  expPoles: 0 },
+    { name: 'Oscar Piastri',    expPts: 200, expWins: 0,  expPodiums: 5,  expPoles: 0 },
+    // Hadjar's first career pole came at the finale; he dropped to P8.
+    { name: 'Isack Hadjar',     expPts: 130, expWins: 0,  expPodiums: 3,  expPoles: 1 },
     { name: 'Liam Lawson',      expPts: 91,  expWins: 0,  expPodiums: 0,  expPoles: 0 },
-    { name: 'Pierre Gasly',     expPts: 52,  expWins: 0,  expPodiums: 0,  expPoles: 1 },
+    { name: 'Pierre Gasly',     expPts: 54,  expWins: 0,  expPodiums: 0,  expPoles: 1 },
     { name: 'Arvid Lindblad',   expPts: 38,  expWins: 0,  expPodiums: 0,  expPoles: 0 },
     { name: 'Franco Colapinto', expPts: 35,  expWins: 0,  expPodiums: 0,  expPoles: 0 },
-    { name: 'Oliver Bearman',   expPts: 23,  expWins: 0,  expPodiums: 0,  expPoles: 0 },
-    // Bortoleto's P10 broke the Audi tie on 14 — he is now clear of
-    // Hülkenberg, who finished P12 and did not score.
+    { name: 'Oliver Bearman',   expPts: 24,  expWins: 0,  expPodiums: 0,  expPoles: 0 },
     { name: 'Gabriel Bortoleto',expPts: 15,  expWins: 0,  expPodiums: 0,  expPoles: 0 },
     { name: 'Nico Hülkenberg',  expPts: 14,  expWins: 0,  expPodiums: 0,  expPoles: 0 },
     { name: 'Carlos Sainz',     expPts: 11,  expWins: 0,  expPodiums: 0,  expPoles: 0 },
-    // Still tied on 7 — Ocon has not raced since R18 but keeps his, and
-    // Alonso retired again. Countback on best Grand Prix finish puts Ocon
-    // ahead, unchanged from R21.
+    // Final tie on 7. Ocon last raced at R18 but keeps his points; countback
+    // on best Grand Prix finish puts him ahead of Alonso, unchanged all year.
     { name: 'Esteban Ocon',     expPts: 7,   expWins: 0,  expPodiums: 0,  expPoles: 0 },
     { name: 'Fernando Alonso',  expPts: 7,   expWins: 0,  expPodiums: 0,  expPoles: 0 },
     { name: 'Alex Albon',       expPts: 5,   expWins: 0,  expPodiums: 0,  expPoles: 0 },
-    // Tied on 1 — Tsunoda from R13, Hirakawa from his R19 debut. Neither
-    // raced at R22, so the R21 countback stands: both have exactly one P10,
-    // so it runs on to P11, where Tsunoda's R12 eleventh place puts him
-    // ahead of Hirakawa, who has no second finish.
+    // Final tie on 1 — Tsunoda from R12/R14, Hirakawa from his R19 debut.
+    // Both have exactly one P10, so the countback runs on to P11, where
+    // Tsunoda's R12 eleventh place puts him ahead.
     { name: 'Yuki Tsunoda',     expPts: 1,   expWins: 0,  expPodiums: 0,  expPoles: 0 },
     { name: 'Ryo Hirakawa',     expPts: 1,   expWins: 0,  expPodiums: 0,  expPoles: 0 },
-    // Four drivers on 0, separated by countback on best Grand Prix finish:
-    // Stroll's P12 (R16) leads, then Bottas's P13 (R2), then Pérez's three
-    // P14s. Camara is last of the 25 — his best finish in three starts is
-    // P16, which he matched at Qatar, so he still loses to all three. Stroll
-    // retired again at Qatar, his 15th unclassified finish of the season.
+    // Four drivers end the season on 0, separated by countback on best Grand
+    // Prix finish: Stroll's P12 (R16) leads, then Bottas's P13 (R2), then
+    // Pérez's three P14s, then Camara, whose best in five starts is the P15
+    // he took at Abu Dhabi. NOTE: a hand-written final table may list Camara
+    // 22nd of the four; the countback above is what every surface renders,
+    // and P12 beats P15, so Stroll is correctly ahead. Do not "fix" this by
+    // reordering _driverMeta — championship order is owned here.
     { name: 'Lance Stroll',     expPts: 0,   expWins: 0,  expPodiums: 0,  expPoles: 0 },
     { name: 'Valtteri Bottas',  expPts: 0,   expWins: 0,  expPodiums: 0,  expPoles: 0 },
     { name: 'Sergio Pérez',     expPts: 0,   expWins: 0,  expPodiums: 0,  expPoles: 0 },
@@ -204,34 +209,32 @@ if (typeof process !== 'undefined' && process.env.NODE_ENV !== 'test') {
   const expDrivers = 25
   console.log(`  ${SEASON_STATS.drivers.length === expDrivers ? '✓' : '✗'} driver entries: ${SEASON_STATS.drivers.length} (expected ${expDrivers})`)
 
-  // Expected championship order after R22, asserted explicitly so that a
-  // countback regression on any of the three remaining points ties
-  // (Ocon/Alonso on 7, Tsunoda/Hirakawa on 1, and the four drivers on 0)
-  // fails the build log rather than silently reordering the standings table.
-  // The `check` array above is kept in championship order so it doubles as
-  // the expected order.
+  // Final championship order, asserted explicitly so a countback regression
+  // on any of the three points ties (Ocon/Alonso on 7, Tsunoda/Hirakawa on 1,
+  // and the four on 0) fails the build log rather than silently reordering
+  // the standings table. The `check` array above is kept in championship
+  // order so it doubles as the expected order.
   const expOrder = check.map(c => c.name)
   const actOrder = SEASON_STATS.drivers.map(d => d.name)
   const orderOk = expOrder.length === actOrder.length && expOrder.every((n, i) => n === actOrder[i])
   console.log(`  ${orderOk ? '✓' : '✗'} championship order${orderOk ? '' : ` — expected ${expOrder.join(' > ')}, got ${actOrder.join(' > ')}`}`)
 
-  // Constructor totals after R22. MERCEDES ARE 2026 CONSTRUCTORS' CHAMPIONS —
-  // clinched at Interlagos (R20) — and their one-two at Qatar takes them to
-  // 709. FERRARI HAVE SECURED P2 (verified Crash, GPFans): 531 with one round
-  // left and Red Bull Racing/McLaren 75 behind. RED BULL RACING AND McLAREN
-  // GO TO ABU DHABI TIED ON 456 — Red Bull is ahead only on countback, with
-  // four wins to McLaren's three (verified Crash: "Red Bull only ahead by
-  // virtue of taking an extra victory this season"), making the finale a
-  // winner-takes-P3 decider. Racing Bulls 116 on Lawson's P9 and Audi 29 on
-  // Bortoleto's P10.
+  // FINAL constructor totals. MERCEDES ARE 2026 CONSTRUCTORS' CHAMPIONS —
+  // clinched at Interlagos (R20) — finishing on 736, 191 clear of Ferrari.
+  // RED BULL RACING TOOK P3 BY ONE POINT, 485 to McLaren's 484, decided by
+  // Norris's 5-second Abu Dhabi penalty: it dropped him behind Russell, so
+  // McLaren scored 28 at the finale instead of 30 and Red Bull Racing 29
+  // instead of 27. McLaren filed a notice of intention to appeal, which if
+  // upheld would reverse P3/P4 — these figures are the FIA-certified result
+  // as it stands.
   const conCheck: [string, number, number, number][] = [
-    ['Mercedes',        709, 13, 26],
-    ['Ferrari',         531, 2,  13],
-    ['Red Bull Racing', 456, 4,  16],
-    ['McLaren',         456, 3,  11],
+    ['Mercedes',        736, 13, 27],
+    ['Ferrari',         545, 2,  13],
+    ['Red Bull Racing', 485, 5,  17],
+    ['McLaren',         484, 3,  12],
     ['Racing Bulls',    116, 0,  0],
-    ['Alpine',          87,  0,  0],
-    ['Haas',            31,  0,  0],
+    ['Alpine',          89,  0,  0],
+    ['Haas',            32,  0,  0],
     ['Audi',            29,  0,  0],
     ['Williams',        16,  0,  0],
     ['Aston Martin',    7,   0,  0],
@@ -244,27 +247,27 @@ if (typeof process !== 'undefined' && process.env.NODE_ENV !== 'test') {
     console.log(`  ${ok ? '✓' : '✗'} P${pos} ${team}: ${c?.points ?? '?'}pts ${c?.wins ?? '?'}W ${c?.podiums ?? '?'}POD ${ok ? '' : `— expected ${expPts}pts ${expWins}W ${expPodiums}POD`}`)
   }
 
-  // The Red Bull Racing / McLaren tie on 456 is the headline going into the
-  // finale, so assert the tie itself and the countback that orders it rather
-  // than trusting the per-team rows above to catch a regression.
+  // The one-point P3/P4 split is the headline of the finale, so assert the
+  // margin itself rather than trusting the two rows above to catch a drift.
   const rb = CON_STATS_MAP['Red Bull Racing']
   const mcl = CON_STATS_MAP['McLaren']
   const rbPos = SEASON_STATS.constructors.findIndex(x => x.team === 'Red Bull Racing') + 1
   const mclPos = SEASON_STATS.constructors.findIndex(x => x.team === 'McLaren') + 1
-  const tieOk = rb && mcl && rb.points === mcl.points && rb.wins > mcl.wins && rbPos === 3 && mclPos === 4
-  console.log(`  ${tieOk ? '✓' : '✗'} P3/P4 tie: Red Bull Racing ${rb?.points ?? '?'} (${rb?.wins ?? '?'}W) = McLaren ${mcl?.points ?? '?'} (${mcl?.wins ?? '?'}W), Red Bull ahead on countback${tieOk ? '' : ' — expected equal points with Red Bull on more wins at P3'}`)
+  const splitOk = rb && mcl && rb.points === 485 && mcl.points === 484 && rbPos === 3 && mclPos === 4
+  console.log(`  ${splitOk ? '✓' : '✗'} P3/P4 split: Red Bull Racing ${rb?.points ?? '?'} beats McLaren ${mcl?.points ?? '?'} by ${(rb?.points ?? 0) - (mcl?.points ?? 0)}${splitOk ? '' : ' — expected 485 at P3 and 484 at P4'}`)
 
-  // Season totals — 22 rounds run, still 6 different race winners (Antonelli
-  // was already one of them, so his tenth win does not add to the count).
+  // Season totals — all 23 rounds run. Six different race winners: Antonelli,
+  // Verstappen, Russell, Norris, Hamilton and Leclerc.
   const totals: [string, number, number][] = [
-    ['wins',    SEASON_STATS.drivers.reduce((a, d) => a + d.wins, 0),    22],
-    ['poles',   SEASON_STATS.drivers.reduce((a, d) => a + d.poles, 0),   22],
-    ['podiums', SEASON_STATS.drivers.reduce((a, d) => a + d.podiums, 0), 66],
+    ['wins',    SEASON_STATS.drivers.reduce((a, d) => a + d.wins, 0),    23],
+    ['poles',   SEASON_STATS.drivers.reduce((a, d) => a + d.poles, 0),   23],
+    ['podiums', SEASON_STATS.drivers.reduce((a, d) => a + d.podiums, 0), 69],
   ]
   for (const [label, actual, exp] of totals) {
     console.log(`  ${actual === exp ? '✓' : '✗'} total ${label}: ${actual} (expected ${exp})`)
   }
   const winners = new Set(SEASON_STATS.drivers.filter(d => d.wins > 0).map(d => d.name))
   console.log(`  ${winners.size === 6 ? '✓' : '✗'} different winners: ${winners.size} (expected 6)`)
+
   console.log('──────────────────────────────────────────────────────────\n')
 }
