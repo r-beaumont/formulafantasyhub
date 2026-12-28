@@ -1,17 +1,15 @@
 import type { Metadata } from 'next'
-import RaceHubClient from './RaceHubClient'
-
-// Rebuild hourly for freshness parity with Home/Calendar/News — see
-// lib/useCurrentRace.ts for the matching client-side auto-advance logic.
-export const revalidate = 3600
+import RaceHub from '@/components/racehub2027/RaceHub'
+import { readRound, readTab } from '@/components/racehub2027/query'
+import { hubData } from '@/lib/racehub2027'
 
 export const metadata: Metadata = {
-  title: 'F1 Race Hub 2026 — Session Times, Results & Circuit Info | Formula Hub',
-  description: 'Live F1 session times, race results, qualifying data and circuit information for every round of the 2026 Formula 1 season.',
+  title: 'F1 Race Hub 2027 — Session Times, Circuit Info & Pitwall | Formula Hub',
+  description: 'Circuit information, session times, weather and set-up, tyre and strategy data for every round of the 2027 Formula 1 season.',
   alternates: { canonical: 'https://formulahub.live/race-hub' },
   openGraph: {
-    title: 'F1 Race Hub 2026 — Session Times, Results & Circuit Info',
-    description: 'Live F1 session times, race results, qualifying data and circuit information for every round of the 2026 season.',
+    title: 'F1 Race Hub 2027 — Session Times, Circuit Info & Pitwall',
+    description: 'Circuit information, session times, weather and set-up, tyre and strategy data for every round of the 2027 Formula 1 season.',
     url: 'https://formulahub.live/race-hub',
     siteName: 'Formula Hub',
     type: 'website',
@@ -20,14 +18,28 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@F_FantasyHub',
     creator: '@F_FantasyHub',
-    description: 'Live F1 session times, race results, qualifying data and circuit information for every round of the 2026 season.',
+    description: 'Circuit information, session times, weather and set-up, tyre and strategy data for every round of the 2027 Formula 1 season.',
   },
 }
 
-export default function RaceHubPage() {
+/**
+ * The Race Hub reads `?round=` and `?tab=` on the server, so a link from Home
+ * or Calendar opens on the right circuit and tab with nothing to correct once
+ * the page loads. Everything the four tabs show travels with it.
+ */
+export default function RaceHubPage({
+  searchParams,
+}: {
+  searchParams: { round?: string; tab?: string }
+}) {
+  const serverNow = Date.now()
+  const data = hubData(serverNow)
   return (
-    <>
-      <RaceHubClient />
-    </>
+    <RaceHub
+      data={data}
+      initialRound={readRound(searchParams.round, data.nextRound)}
+      initialTab={readTab(searchParams.tab)}
+      serverNow={serverNow}
+    />
   )
 }
