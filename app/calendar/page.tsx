@@ -1,23 +1,19 @@
 import type { Metadata } from 'next'
-import CalendarClient from './CalendarClient'
-import type { CalendarRowData, CalendarSession } from '@/components/calendar/CalendarRow'
-import type { CalendarTile } from '@/components/home/SeasonCalendarStrip'
-import { SEASON_CALENDAR, computeCurrentRace } from '@/lib/races'
-import { RACE_WEEKENDS } from '@/lib/raceResults'
-import { DRIVER_STANDINGS } from '@/lib/standings'
-import { raceFullName, raceCircuitLabel } from '@/lib/raceNaming'
+import Calendar2027, { type CalendarRound27 } from '@/components/calendar2027/Calendar2027'
+import { dayOf, plannedSessions, shortRange } from '@/components/fh27/dates'
+import { CALENDAR, getCircuit, getResults2027, nextOrFinalRound } from '@/lib/season2027'
 
-// Rebuild hourly so the "current round" highlight below never goes stale
-// between deploys — see lib/useCurrentRace.ts for the matching client logic.
+// The page highlights the next race, so it is rebuilt hourly rather than
+// serving the round that happened to be next at deploy time.
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: '2026 F1 Racing Calendar — Session Times & Schedule',
-  description: 'Full 2026 Formula 1 race calendar with session times, sprint weekends, and circuit information. All 23 rounds of the 2026 F1 season.',
+  title: '2027 F1 Racing Calendar — Session Times & Schedule',
+  description: 'Full 2027 Formula 1 race calendar with session times, sprint weekends, and circuit information. All 24 rounds of the 2027 F1 season.',
   alternates: { canonical: 'https://formulahub.live/calendar' },
   openGraph: {
-    title: '2026 F1 Racing Calendar — Session Times & Schedule',
-    description: 'Full 2026 Formula 1 race calendar with session times, sprint weekends, and circuit information. All 23 rounds of the 2026 F1 season.',
+    title: '2027 F1 Racing Calendar — Session Times & Schedule',
+    description: 'Full 2027 Formula 1 race calendar with session times, sprint weekends, and circuit information. All 24 rounds of the 2027 F1 season.',
     url: 'https://formulahub.live/calendar',
     siteName: 'Formula Hub',
     type: 'website',
@@ -26,78 +22,57 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@F_FantasyHub',
     creator: '@F_FantasyHub',
-    description: 'Full 2026 Formula 1 race calendar with session times, sprint weekends, and circuit information. All 23 rounds of the 2026 F1 season.',
+    description: 'Full 2027 Formula 1 race calendar with session times, sprint weekends, and circuit information. All 24 rounds of the 2027 F1 season.',
   },
 }
 
-const SHORT: Record<string, string> = {
-  'Practice 1': 'FP1', 'Practice 2': 'FP2', 'Practice 3': 'FP3',
-  'Sprint Qualifying': 'SQ', 'Sprint': 'SPR', 'Qualifying': 'QUAL', 'Race': 'RACE',
+/** The month the race Sunday falls in, which is how the design groups rounds. */
+function raceMonth(start: string): string {
+  return dayOf(start, 2).toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })
 }
 
-function buildSessions(raw: { name: string; date: string; duration: number }[] | undefined): CalendarSession[] {
-  if (!raw) return []
-  return raw.map(s => ({ name: s.name, short: SHORT[s.name] ?? s.name, isoDate: s.date }))
-}
-
-function buildRows(): CalendarRowData[] {
-  return SEASON_CALENDAR.map(r => {
-    const winnerResult = !r.calledOff && r.completed ? RACE_WEEKENDS[r.round]?.race?.[0] : undefined
-    const winner = winnerResult
-      ? {
-          name: winnerResult.name,
-          team: winnerResult.team,
-          teamColor: winnerResult.team_colour,
-          flag: DRIVER_STANDINGS.find(d => d.name === winnerResult.name)?.flag ?? '',
-        }
-      : null
-
-    return {
-      round: r.round,
-      name: raceFullName(r.round),
-      flag: r.flag,
-      circuit: raceCircuitLabel(r.round),
-      dateRange: r.dateRange || r.date,
-      sprint: r.sprint,
-      completed: r.completed,
-      calledOff: r.calledOff,
-      timezone: r.timezone,
-      sessions: buildSessions(r.sessions),
-      winner,
-    }
-  })
-}
-
-function buildTiles(): CalendarTile[] {
-  return SEASON_CALENDAR.map(r => ({
-    round: r.round,
-    flag: r.flag,
-    date: r.date,
-    completed: r.completed,
-    calledOff: r.calledOff,
-    sprint: r.sprint,
-  }))
+/** The winner of a finished 2027 round, by surname, or null before the result. */
+function winnerOf(round: number, results: ReturnType<typeof getResults2027>): string | null {
+  const p1 = results[String(round)]?.race?.find(r => r.position === 1)
+  return p1 ? p1.driver.split(' ').slice(-1)[0] : null
 }
 
 export default function CalendarPage() {
-  const rows = buildRows()
-  const tiles = buildTiles()
-  const completedCount = SEASON_CALENDAR.filter(r => r.completed && !r.calledOff).length
+  const results = getResults2027()
+  const next = nextOrFinalRound()
+
+  const rounds: CalendarRound27[] = CALENDAR.map(c => {
+    const circuit = getCircuit(c.round)
+    return {
+      round: c.round,
+      full: c.full,
+      circuit: c.circuit,
+      country: c.country,
+      flag: c.flag,
+      dates: shortRange(c.start),
+      month: raceMonth(c.start),
+      sprint: c.sprint,
+      tz: c.tz,
+      map: c.map,
+      sessions: plannedSessions(c).map(s => ({
+        name: s.name, day: s.day, start: s.start, lock: s.lock,
+      })),
+      lastWinner: circuit?.lastWinner
+        ? { name: circuit.lastWinner.name, year: circuit.lastWinner.year }
+        : null,
+      firstGP: circuit?.firstGP ?? null,
+      circuitLength: circuit?.circuitLength ?? null,
+      winner: winnerOf(c.round, results),
+    }
+  })
+
+  // "Bahrain on 12 March", for the empty state under the Completed filter.
+  const first = CALENDAR[0]
+  const seasonStart = `${first.name} on ${dayOf(first.start, 0).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}`
 
   return (
-    <>
-      <div className="mob-pad" style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px 24px' }}>
-        <div style={{ marginBottom: '28px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', color: '#00D47E', textTransform: 'uppercase' }}>2026 Season</span>
-          </div>
-          <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 'clamp(2.5rem,5vw,3.5rem)', lineHeight: 1, marginBottom: '8px' }}>Race Calendar</div>
-          <p style={{ color: 'var(--muted)', fontSize: '14px', maxWidth: '600px', lineHeight: 1.6, margin: 0 }}>
-            All 23 rounds of the 2026 Formula 1 season — session times, sprint weekends, and circuit details in one place.
-          </p>
-        </div>
-        <CalendarClient rows={rows} tiles={tiles} currentRound={computeCurrentRace(new Date()).round} completedCount={completedCount} />
-      </div>
-    </>
+    <main>
+      <Calendar2027 rounds={rounds} nextRound={next.round} seasonStart={seasonStart} />
+    </main>
   )
 }

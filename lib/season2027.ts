@@ -471,3 +471,239 @@ export function lastRaceOf2026(): { full: string; flag: string; name: string; wi
     winner: winner?.name ?? last.win,
   }
 }
+
+/* ── standings for any season the Standings page offers ────────────── */
+
+/** A finished season's championship, in the shape the design's table reads. */
+export function pastStandings(year: PastSeasonYear): Standings {
+  const past = getPastSeason(year)
+  const byRound = (c: Record<string, number>) =>
+    Object.fromEntries(Object.entries(c).map(([k, v]) => [Number(k), v]))
+  return {
+    season: past.y,
+    rounds: past.rounds.map(r => r.round),
+    drivers: past.d.map(d => ({
+      name: d.name, team: d.team, color: d.color, flag: d.flag,
+      points: d.points, wins: d.wins, podiums: d.podiums, poles: d.poles,
+      byRound: byRound(d.c),
+    })),
+    constructors: past.c.map(c => ({
+      name: c.name, team: c.name, color: c.color, flag: c.flag,
+      points: c.points, wins: c.wins, podiums: c.podiums, poles: c.poles,
+      byRound: byRound(c.c),
+    })),
+  }
+}
+
+/**
+ * The 2027 championship before a wheel has turned: all 22 drivers and all 11
+ * teams on zero, listed in the order they finished 2026 so the table opens in
+ * a sensible order rather than at random.
+ */
+export function emptyStandings2027(): Standings {
+  const grid = getGrid()
+  const past = getPastSeason(2026)
+  const driverOrder = new Map(past.d.map((d, i) => [d.name, i]))
+  const teamOrder = new Map(past.c.map((c, i) => [c.name, i]))
+
+  const blank = (name: string, team: string, color: string, flag: string): StandingRow => ({
+    name, team, color, flag, points: 0, wins: 0, podiums: 0, poles: 0, byRound: {},
+  })
+
+  const drivers = grid
+    .map(d => blank(d.name, d.team, d.color, d.flag))
+    .sort((a, b) => (driverOrder.get(a.name) ?? 99) - (driverOrder.get(b.name) ?? 99))
+
+  const teams = Array.from(new Set(grid.map(d => d.team)))
+  const constructors = teams
+    .map(t => {
+      const c = past.c.find(x => x.name === t)
+      return blank(t, t, c?.color ?? grid.find(d => d.team === t)?.color ?? '#8A9AB0', c?.flag ?? '')
+    })
+    .sort((a, b) => (teamOrder.get(a.name) ?? 99) - (teamOrder.get(b.name) ?? 99))
+
+  return { season: 2027, rounds: [], drivers, constructors }
+}
+
+/**
+ * The championship for any season the Standings page offers. 2027 always lists
+ * the whole grid, with whatever has been scored so far filled in, so a driver
+ * who has not yet scored still has a row.
+ */
+export function seasonStandings(year: number): Standings {
+  if (year !== 2027) return pastStandings(year as PastSeasonYear)
+
+  const base = emptyStandings2027()
+  const live = standings2027()
+  if (!live.rounds.length) return base
+
+  const merge = (blank: StandingRow[], scored: StandingRow[]) => {
+    const rank = new Map(scored.map((r, i) => [r.name, i]))
+    return blank
+      .map(b => scored.find(s => s.name === b.name) ?? b)
+      .sort((a, b) => (rank.get(a.name) ?? 999) - (rank.get(b.name) ?? 999))
+  }
+
+  return {
+    season: 2027,
+    rounds: live.rounds,
+    drivers: merge(base.drivers, live.drivers),
+    constructors: merge(base.constructors, live.constructors),
+  }
+}
+
+/** One row of a finished session, as the Race results table shows it. */
+export interface RaceResultView {
+  /** The classified position, or DNF, DSQ, NC or DNS. */
+  position: number | string
+  driver: string
+  flag: string
+  team: string
+  color: string
+  /** The grid slot, "PL" for the pit lane, or null where it is unknown. */
+  grid: number | string | null
+  /** The winner's race time, or the gap behind them. */
+  time: string
+  points: number
+}
+
+export interface RaceResultSet {
+  round: number
+  full: string
+  flag: string
+  circuit: string
+  /** "6 Dec", as the season file stores it. */
+  date: string
+  /** True where a Sprint was also run that weekend. */
+  hasSprint: boolean
+  rows: RaceResultView[]
+}
+
+/** A finished season's race or sprint result, or null where there is none. */
+export function pastRaceResult(
+  year: PastSeasonYear, round: number, session: 'r' | 's',
+): RaceResultSet | null {
+  const past = getPastSeason(year)
+  const meta = past.rounds.find(r => r.round === round)
+  const res = past.res[String(round)]
+  if (!meta || !res) return null
+
+  const rows = res[session]
+  if (!rows) return null
+  return {
+    round: meta.round,
+    full: meta.full,
+    flag: meta.flag,
+    circuit: meta.cir,
+    date: meta.date,
+    hasSprint: Boolean(res.s),
+    rows: rows.map(z => {
+      const d = past.d[z[0]]
+      const c = past.c[z[1]]
+      return {
+        position: z[3],
+        driver: d.name,
+        flag: d.flag,
+        team: c.name,
+        color: c.color,
+        grid: z[2] ?? null,
+        time: z[4] ?? '',
+        points: z[5] ?? 0,
+      }
+    }),
+  }
+}
+
+/* ── F1 Fantasy: chips, scoring and driver history ─────────────────── */
+
+export interface Chip2027 {
+  accent: string
+  name: string
+  what: string
+  who: string
+  when: string
+}
+
+/** One scoring table: a title, an optional note and its `[label, points]` rows. */
+export interface ScoringTable {
+  t: string
+  n: string
+  r: [string, number][]
+}
+
+export interface Fantasy2027 {
+  chips: Chip2027[]
+  scoringTables: ScoringTable[]
+  scoringNotes: string[]
+}
+
+/** Em dashes do not belong in interface copy, so they read as commas. */
+const tidy = (s: string) => s.replace(/ \u2014 /g, ', ')
+
+/** Chip copy, the scoring tables and the scoring notes. */
+export function fantasy2027(): Fantasy2027 {
+  const f = readJson<{ chips: (Chip2027 & { sprintPick?: boolean })[]; scoringTables: ScoringTable[]; scoringNotes: string[] }>('fantasy.json')
+  return {
+    // `sprintPick` is dropped: the design shows no sprint pick label.
+    chips: f.chips.map(c => ({
+      accent: c.accent,
+      name: c.name,
+      what: tidy(c.what),
+      who: tidy(c.who),
+      when: tidy(c.when),
+    })),
+    scoringTables: f.scoringTables,
+    scoringNotes: f.scoringNotes.map(tidy),
+  }
+}
+
+export interface HistoryCircuit {
+  name: string
+  flag: string
+  on2027Calendar: boolean
+}
+
+/** `[year, grid, finish, team, status]`. Grid may be "PL" for the pit lane. */
+export type HistoryYear = [number, number | string | null, number | string | null, string, string]
+
+/**
+ * `[starts, average grid, average finish, best grid, best finish, podiums,
+ * wins, DNF rate %, years, median grid, median finish]`.
+ */
+export type HistoryStats = [
+  number, number, number, number | string, number | string,
+  number, number, number, string, number, number,
+]
+
+export interface CircuitHistory {
+  s: HistoryStats
+  y: HistoryYear[]
+}
+
+interface HistoryFile {
+  circuits: HistoryCircuit[]
+  drivers: Record<string, Record<string, CircuitHistory>>
+}
+
+/** Every circuit the career history covers, in the order the design lists it. */
+export function historyCircuits(): HistoryCircuit[] {
+  return readJson<HistoryFile>('driver-history.json').circuits
+}
+
+/** Every driver the career history covers, sorted by surname. */
+export function historyDrivers(): string[] {
+  const last = (n: string) => n.split(' ').slice(-1)[0]
+  return Object.keys(readJson<HistoryFile>('driver-history.json').drivers)
+    .sort((a, b) => last(a).localeCompare(last(b)))
+}
+
+/**
+ * One driver's record at every circuit, indexed the same way as
+ * `historyCircuits()`. `null` means that driver has never raced there.
+ */
+export function driverHistory(name: string): (CircuitHistory | null)[] | null {
+  const file = readJson<HistoryFile>('driver-history.json')
+  const rows = file.drivers[name]
+  if (!rows) return null
+  return file.circuits.map((_, i) => rows[String(i)] ?? null)
+}

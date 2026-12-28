@@ -28,6 +28,12 @@ export interface StandingsTableProps {
   fromStart?: boolean
   /** Rendered beside the arrows, so the arrows can drive this table. */
   id: string
+  /** Add the Poles column, as the full Standings page does. */
+  poles?: boolean
+  /** Show a dash instead of a position, for a season that has not started. */
+  unranked?: boolean
+  /** Makes each round heading a button that opens that race's result. */
+  onRoundClick?: (round: number) => void
 }
 
 /**
@@ -36,7 +42,7 @@ export interface StandingsTableProps {
  * round columns are sized here so a whole number of them is always in view.
  */
 export default function StandingsTable({
-  columns, rows, kind, top, fromStart, id,
+  columns, rows, kind, top, fromStart, id, poles, unranked, onRoundClick,
 }: StandingsTableProps) {
   const frame = useRef<HTMLDivElement>(null)
   const first = useRef(true)
@@ -62,7 +68,7 @@ export default function StandingsTable({
     const wide = window.innerWidth > 860
     const avail =
       f.clientWidth - q('.p') - q('.nm') -
-      (wide ? q('.tm') + q('.w1') + q('.po') + q('.ga') : 0) - q('.pt')
+      (wide ? q('.tm') + (poles ? q('.ple') : 0) + q('.w1') + q('.po') + q('.ga') : 0) - q('.pt')
     if (avail <= 0) return
     const vis = Math.max(2, Math.floor(avail / (wide ? 49 : 46)))
     const col = avail / vis
@@ -70,7 +76,7 @@ export default function StandingsTable({
     f.dataset.step = String(Math.max(2, Math.floor(vis / 2)) * col)
     if (!keepScroll) f.scrollLeft = fromStart ? 0 : Math.max(0, (columns.length - vis) * col)
     edges()
-  }, [columns.length, fromStart])
+  }, [columns.length, fromStart, poles])
 
   /** The fade on each side, and whether each arrow still has somewhere to go. */
   const edges = useCallback(() => {
@@ -113,7 +119,7 @@ export default function StandingsTable({
       aria-label={`${driver ? 'Drivers' : 'Constructors'} standings, scroll sideways for every round`}
       onScroll={edges}
     >
-      <table className={`fm ${driver ? '' : 'con'}`}>
+      <table className={`fm ${driver ? '' : 'con'}${poles ? ' hp' : ''}`}>
         <thead>
           <tr>
             <th className="p"><span className="sr">Position</span></th>
@@ -121,9 +127,20 @@ export default function StandingsTable({
             <th className="tm">{driver ? 'Team' : ''}</th>
             {columns.map(c => (
               <th className="rc" key={c.round} title={`Round ${c.round}: ${c.full}`}>
-                <Flag27 code={c.flag} height={15} />{c.code}
+                {onRoundClick ? (
+                  <button
+                    type="button"
+                    aria-label={`Open ${c.full} results`}
+                    onClick={() => onRoundClick(c.round)}
+                  >
+                    <Flag27 code={c.flag} height={15} />{c.code}
+                  </button>
+                ) : (
+                  <><Flag27 code={c.flag} height={15} />{c.code}</>
+                )}
               </th>
             ))}
+            {poles ? <th className="ple">Poles</th> : null}
             <th className="w1">Wins</th>
             <th className="po">Podiums</th>
             <th className="ga">Gap</th>
@@ -135,7 +152,9 @@ export default function StandingsTable({
             const words = x.name.split(' ')
             return (
               <tr key={x.name} style={{ '--tc': x.color } as React.CSSProperties}>
-                <td className="p num" style={{ color: posColour(i + 1) }}>{i + 1}</td>
+                <td className="p num" style={{ color: unranked ? 'var(--muted)' : posColour(i + 1) }}>
+                  {unranked ? '\u2013' : i + 1}
+                </td>
                 <td className="nm">
                   <Flag27 code={x.flag} height={15} />
                   {driver ? (
@@ -148,6 +167,7 @@ export default function StandingsTable({
                 </td>
                 <td className="tm">{driver ? x.team : ''}</td>
                 {columns.map(c => cell(x.byRound[c.round], c.round))}
+                {poles ? <td className="num ple">{x.poles}</td> : null}
                 <td className="num w1">{x.wins}</td>
                 <td className="num po">{x.podiums}</td>
                 <td className="num ga">{i && leader ? `\u2212${leader - x.points}` : '\u2013'}</td>
