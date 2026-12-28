@@ -19,6 +19,59 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'f1-2027-pre-season-testing-five-things-to-watch',
+    title: 'Five Things to Watch Before 2027 Pre-Season Testing',
+    excerpt: "Formula 1 returns to the track in Bahrain on 24 February with revised engine rules, a vacancy at the top of Ferrari and a champion team whose advantage was shrinking. These are the five stories to follow through the offseason.",
+    readTime: 4,
+    date: 'Dec 28, 2026',
+    tag: 'News',
+    category: 'News',
+    articleType: 'F1',
+    premium: false,
+    thumbnail: 'linear-gradient(135deg, #1a0008 0%, #3d0014 50%, #1a0008 100%)',
+    thumbnailBg: 'rgba(220,20,60,0.2)',
+    thumbnailIcon: 'bh',
+    thumbnailImage: '/thumbnail-what-we-learned.png',
+    ogImage: 'https://formulahub.live/og/f1-2027-pre-season-testing-five-things-to-watch',
+    content: `The 2026 season closed in Abu Dhabi on 6 December with Max Verstappen on the top step and Kimi Antonelli already crowned as the youngest world champion in the sport's history. The offseason was barely a week old when Ferrari lost its team principal, and Aston Martin has spent much of December rearranging its senior leadership around Adrian Newey.
+
+The cars next run together at the Bahrain International Circuit from 24 to 27 February, after a launch season that Williams opens in London on 8 February and that brings all 11 teams to Milan ten days later. With the Bahrain Grand Prix following at the same venue on 14 March, there is plenty to settle before then.
+
+**THE 2027 ENGINE RULES HAND MORE OF THE WORK BACK TO COMBUSTION**
+
+The biggest technical change of the winter concerns where the power comes from. The combustion engine and the battery shared the load 53-47 in 2026, a balance that prompted driver complaints about energy management, and that moves to 58-42 for 2027. Combustion output rises from 400kW to 420kW, while the standard electrical peak falls from 350kW to 300kW. Overtake Mode keeps the full 350kW, which gives a chasing driver access to an extra 50kW.
+
+Manufacturers also start from different places under the FIA's catch-up system, which grants additional upgrades to those furthest from the best combustion engine. Red Bull Ford set that benchmark in 2026 and receives none, Mercedes gets one, and Ferrari, Audi and Honda get two each. The long runs in Bahrain are the place to look, because they show which cars run short of electrical energy before the end of the straights.
+
+**MERCEDES HEAD INTO THE WINTER WITH A SMALLER LEAD THAN THE TABLE SUGGESTS**
+
+Mercedes won 13 of the 23 races and finished 191 points clear of Ferrari, with Antonelli taking 10 of those victories himself. The closing stretch was far tighter, as all five of Verstappen's wins came in the final eight rounds and Red Bull outscored Mercedes by 222 points to 198 across the same period.
+
+The champions also work with the smallest aerodynamic testing allowance on the grid, under a sliding scale that favours teams lower down the order. Red Bull have their own disruption to manage, with Verstappen's race engineer Gianpiero Lambiase gone and due to join McLaren as chief racing officer in July. Mercedes were the set-and-forget pick for F1 Fantasy players early in 2026, and testing offers the first evidence of whether they deserve that status again.
+
+**FERRARI WANT A NEW TEAM PRINCIPAL IN PLACE BY TESTING**
+
+Fred Vasseur resigned with immediate effect on 14 December, citing personal reasons, after four years in charge and a second-place finish in the Constructors' Championship. Chief executive Benedetto Vigna is overseeing the team in the interim, and Ferrari reportedly hope to have a permanent successor in place by the Bahrain test. Several names have been linked with the role, though none has been confirmed.
+
+The SF-27 will be revealed at Maranello on 17 February, which leaves any new leader little time to settle before Lewis Hamilton and Charles Leclerc begin their running. The pair took one win each last season and finished 21 points apart, with Hamilton ahead. How Ferrari manage two closely matched drivers through a change of leadership is as important a question this winter as the pace of the car.
+
+**ASTON MARTIN HAVE REORGANISED AROUND THEIR HONDA PROBLEM**
+
+Aston Martin's first season as Honda's works partner produced 10th place and seven points, all of them scored by Fernando Alonso, with power unit vibrations at the centre of a long run of reliability trouble.
+
+Jonathan Wheatley takes over as team principal on 1 January and Enrico Cardile has been promoted to run performance and technical matters. Both report to Newey, who gives up the team principal duties to concentrate on his role as managing technical partner. David George, a former Honda engineer, also joins in January with a brief dedicated to power unit integration, while Andy Cowell and Mike Krack have moved on. The figure to note in Bahrain is laps completed, because this team needs mileage before it needs headline times.
+
+**FOUR DAYS OF TESTING LEAVE LITTLE MARGIN FOR A BAD START**
+
+Teams had nine days of running each to learn all-new cars before the 2026 season, and that drops to four this time at a single venue. A failure that costs one afternoon now wipes out an eighth of a team's winter programme, at a time when engineers are also adapting to floor and rear wing changes designed to trim downforce.
+
+The test carries extra weight because the Bahrain Grand Prix is a Sprint weekend, the first of 10 on an expanded 2027 schedule. Drivers will have a single practice session before competitive running begins, so the February data becomes the best guide to round one for teams and F1 Fantasy players alike.
+
+The driver market offers some stability, with only one change from the line-ups that started 2026. Rafael Câmara takes over from Esteban Ocon at Haas for his first full season, having already raced four times for the team at the end of last season with a best finish of 15th in Abu Dhabi.
+
+Testing times deserve the usual caution, since fuel loads and engine modes stay hidden until the opening weekend in March. By the evening of 27 February we will still know which teams spent the week adding laps and which spent it in the garage, and after a winter this short that is the first thing to check.`,
+  },
+  {
     slug: 'race-week-preview-abu-dhabi-gp-2026',
     title: 'Race Week Preview: Abu Dhabi Grand Prix',
     excerpt: "The 2026 season ends under the lights at Yas Marina, where Max Verstappen has won five of the last six and overtaking is plentiful. Here is your final F1 Fantasy watchlist of the year.",
