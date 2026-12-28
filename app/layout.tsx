@@ -24,6 +24,11 @@ const dmSans = DM_Sans({
   variable: '--font-dm-sans',
 })
 
+// The header, nav and ticker are rendered here for every page, so pages that
+// set no revalidate of their own would freeze the current race at build time.
+// An hourly revalidate keeps the shared frame in step with the season.
+export const revalidate = 3600
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
