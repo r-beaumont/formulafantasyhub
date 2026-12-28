@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import F1FantasyClient from './F1FantasyClient'
 
 export const metadata: Metadata = {
@@ -25,9 +23,7 @@ export const metadata: Metadata = {
 export default function F1FantasyPage() {
   return (
     <>
-      <Navbar />
       <F1FantasyClient />
-      <Footer />
     </>
   )
 }

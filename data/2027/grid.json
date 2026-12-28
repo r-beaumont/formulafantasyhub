@@ -1,0 +1,156 @@
+[
+ {
+  "name": "Kimi Antonelli",
+  "team": "Mercedes",
+  "color": "#27F4D2",
+  "flag": "it",
+  "number": 12
+ },
+ {
+  "name": "George Russell",
+  "team": "Mercedes",
+  "color": "#27F4D2",
+  "flag": "gb",
+  "number": 63
+ },
+ {
+  "name": "Lewis Hamilton",
+  "team": "Ferrari",
+  "color": "#E8002D",
+  "flag": "gb",
+  "number": 44
+ },
+ {
+  "name": "Charles Leclerc",
+  "team": "Ferrari",
+  "color": "#E8002D",
+  "flag": "mc",
+  "number": 16
+ },
+ {
+  "name": "Max Verstappen",
+  "team": "Red Bull",
+  "color": "#3671C6",
+  "flag": "nl",
+  "number": 3
+ },
+ {
+  "name": "Isack Hadjar",
+  "team": "Red Bull",
+  "color": "#3671C6",
+  "flag": "fr",
+  "number": 6
+ },
+ {
+  "name": "Lando Norris",
+  "team": "McLaren",
+  "color": "#FF8000",
+  "flag": "gb",
+  "number": 4
+ },
+ {
+  "name": "Oscar Piastri",
+  "team": "McLaren",
+  "color": "#FF8000",
+  "flag": "au",
+  "number": 81
+ },
+ {
+  "name": "Liam Lawson",
+  "team": "Racing Bulls",
+  "color": "#6692FF",
+  "flag": "nz",
+  "number": 30
+ },
+ {
+  "name": "Arvid Lindblad",
+  "team": "Racing Bulls",
+  "color": "#6692FF",
+  "flag": "gb",
+  "number": 41
+ },
+ {
+  "name": "Pierre Gasly",
+  "team": "Alpine",
+  "color": "#FF69B4",
+  "flag": "fr",
+  "number": 10
+ },
+ {
+  "name": "Franco Colapinto",
+  "team": "Alpine",
+  "color": "#FF69B4",
+  "flag": "ar",
+  "number": 43
+ },
+ {
+  "name": "Oliver Bearman",
+  "team": "Haas",
+  "color": "#B6BABD",
+  "flag": "gb",
+  "number": 87
+ },
+ {
+  "name": "Rafael Camara",
+  "team": "Haas",
+  "color": "#B6BABD",
+  "flag": "br",
+  "number": 50
+ },
+ {
+  "name": "Gabriel Bortoleto",
+  "team": "Audi",
+  "color": "#C0C0C0",
+  "flag": "br",
+  "number": 5
+ },
+ {
+  "name": "Nico Hülkenberg",
+  "team": "Audi",
+  "color": "#C0C0C0",
+  "flag": "de",
+  "number": 27
+ },
+ {
+  "name": "Carlos Sainz",
+  "team": "Williams",
+  "color": "#64C4FF",
+  "flag": "es",
+  "number": 55
+ },
+ {
+  "name": "Alex Albon",
+  "team": "Williams",
+  "color": "#64C4FF",
+  "flag": "th",
+  "number": 23
+ },
+ {
+  "name": "Fernando Alonso",
+  "team": "Aston Martin",
+  "color": "#358C75",
+  "flag": "es",
+  "number": 14
+ },
+ {
+  "name": "Lance Stroll",
+  "team": "Aston Martin",
+  "color": "#358C75",
+  "flag": "ca",
+  "number": 18
+ },
+ {
+  "name": "Valtteri Bottas",
+  "team": "Cadillac",
+  "color": "#CC0000",
+  "flag": "fi",
+  "number": 77
+ },
+ {
+  "name": "Sergio Pérez",
+  "team": "Cadillac",
+  "color": "#CC0000",
+  "flag": "mx",
+  "number": 11
+ }
+]

@@ -1,6 +1,4 @@
 ﻿import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
@@ -97,7 +95,6 @@ export default function SubscribePage() {
 
   return (
     <>
-      <Navbar />
       <div className="mob-pad-sub" style={{ position: 'relative', zIndex: 1, maxWidth: '1000px', margin: '0 auto', padding: '60px 32px' }}>
 
         {/* Hero */}
@@ -192,7 +189,6 @@ export default function SubscribePage() {
         </div>
 
       </div>
-      <Footer />
     </>
   )
 }

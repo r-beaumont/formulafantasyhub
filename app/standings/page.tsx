@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import CardHeader from '@/components/ui/CardHeader'
 import { SeasonTileGrid, SeasonTileLegend } from '@/components/home/SeasonCalendarStrip'
 import { cardStyle } from '@/components/standings/shared'
@@ -43,7 +41,6 @@ export default function StandingsPage() {
 
   return (
     <>
-      <Navbar />
       <main style={{ position: 'relative', zIndex: 1 }}>
         <style dangerouslySetInnerHTML={{ __html: teamRowStyleTag }} />
         <div className="mob-pad-page" style={{ maxWidth: '1400px', margin: '0 auto', padding: '28px 32px 60px' }}>
@@ -95,7 +92,6 @@ export default function StandingsPage() {
 
         </div>
       </main>
-      <Footer />
     </>
   )
 }

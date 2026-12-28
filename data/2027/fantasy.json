@@ -1,0 +1,341 @@
+{
+ "chips": [
+  {
+   "accent": "#00C851",
+   "name": "3X BOOST",
+   "sprintPick": true,
+   "what": "Assign to two drivers in your team. One scores 3x points, one scores 2x points for that race weekend.",
+   "who": "Two premium drivers you expect to perform — e.g. George Russell and Kimi Antonelli, or whoever is in form that week.",
+   "when": "Typically used on sprint weekends for a third scoring session."
+  },
+  {
+   "accent": "#00A8FF",
+   "name": "LIMITLESS",
+   "sprintPick": false,
+   "what": "Unlimited transfers and unlimited budget for one week only. Price changes apply to your pre-Limitless team after activation, but pre-Limitless transfers do not count.",
+   "who": "Build the best possible team at that point of the season with no budget restrictions.",
+   "when": "On a weekend early in the season where at least six assets are expected to increase in value and where there is expected to be a significant points delta between Limitless and non-Limitless teams."
+  },
+  {
+   "accent": "#9B59B6",
+   "name": "NO NEGATIVE",
+   "sprintPick": true,
+   "what": "All negative scoring categories are reset to zero for one race weekend. Any driver with a score below zero — DNF, DSQ, positions lost — scores zero instead.",
+   "who": "All drivers and constructors in your team benefit.",
+   "when": "Sprint weekends, wet races, high DNF risk tracks."
+  },
+  {
+   "accent": "#E8002D",
+   "name": "WILDCARD",
+   "sprintPick": false,
+   "what": "Unlimited transfers up to your current team value. All drivers and constructors in your team can be changed.",
+   "who": "Your full squad — use it to overhaul your lineup completely.",
+   "when": "When you've fallen behind the template, need to make multiple changes, or when a major shift in the competitive order demands a full reset."
+  },
+  {
+   "accent": "#00E5CC",
+   "name": "AUTOPILOT",
+   "sprintPick": false,
+   "what": "Your 2x Boost is automatically reassigned to the highest-scoring driver in your team for that race weekend.",
+   "who": "The drivers in your team — whoever performs best gets the multiplier automatically.",
+   "when": "Wet races, high DNF risk tracks, sprint weekends, situations where predicting your 2x Boost driver is difficult."
+  },
+  {
+   "accent": "#FFD700",
+   "name": "FINAL FIX",
+   "sprintPick": false,
+   "what": "One free driver change between the deadline and the race start. Any driver within budget. Can be applied to a driver carrying the 2x Boost. Constructors cannot be changed with this chip.",
+   "who": "Any driver in your squad.",
+   "when": "Pre-race withdrawals, back-of-the-grid penalties, a driver qualifying unexpectedly out of position. Very hard to plan for — this chip is reactive by nature."
+  }
+ ],
+ "scoringTables": [
+  {
+   "t": "Driver Scoring — Qualifying",
+   "n": "",
+   "r": [
+    [
+     "Pole Position",
+     10
+    ],
+    [
+     "2nd Place",
+     9
+    ],
+    [
+     "3rd Place",
+     8
+    ],
+    [
+     "4th Place",
+     7
+    ],
+    [
+     "5th Place",
+     6
+    ],
+    [
+     "6th Place",
+     5
+    ],
+    [
+     "7th Place",
+     4
+    ],
+    [
+     "8th Place",
+     3
+    ],
+    [
+     "9th Place",
+     2
+    ],
+    [
+     "10th Place",
+     1
+    ],
+    [
+     "11th–20th Place",
+     0
+    ],
+    [
+     "NC / DSQ / No Time Set",
+     -5
+    ]
+   ]
+  },
+  {
+   "t": "Constructor Scoring — Qualifying",
+   "n": "Constructors score the combined total of both drivers, plus the bonuses below.",
+   "r": [
+    [
+     "Neither driver reaches Q2",
+     -1
+    ],
+    [
+     "One driver reaches Q2",
+     1
+    ],
+    [
+     "Both drivers reach Q2",
+     3
+    ],
+    [
+     "One driver reaches Q3",
+     5
+    ],
+    [
+     "Both drivers reach Q3",
+     10
+    ],
+    [
+     "Disqualified driver (per driver)",
+     -5
+    ]
+   ]
+  },
+  {
+   "t": "Driver Scoring — Sprint",
+   "n": "",
+   "r": [
+    [
+     "Positions Gained (per position)",
+     1
+    ],
+    [
+     "Positions Lost (per position)",
+     -1
+    ],
+    [
+     "Overtakes Made (per overtake)",
+     1
+    ],
+    [
+     "Fastest Lap",
+     5
+    ],
+    [
+     "1st Place",
+     8
+    ],
+    [
+     "2nd Place",
+     7
+    ],
+    [
+     "3rd Place",
+     6
+    ],
+    [
+     "4th Place",
+     5
+    ],
+    [
+     "5th Place",
+     4
+    ],
+    [
+     "6th Place",
+     3
+    ],
+    [
+     "7th Place",
+     2
+    ],
+    [
+     "8th Place",
+     1
+    ],
+    [
+     "9th–20th Place",
+     0
+    ],
+    [
+     "DNF / DSQ / Not Classified",
+     -10
+    ]
+   ]
+  },
+  {
+   "t": "Constructor Scoring — Sprint",
+   "n": "Constructors score the combined total of both drivers, plus the penalty below.",
+   "r": [
+    [
+     "Disqualified driver (per driver)",
+     -10
+    ]
+   ]
+  },
+  {
+   "t": "Driver Scoring — Race",
+   "n": "",
+   "r": [
+    [
+     "Positions Gained (per position)",
+     1
+    ],
+    [
+     "Positions Lost (per position)",
+     -1
+    ],
+    [
+     "Overtakes Made (per overtake)",
+     1
+    ],
+    [
+     "Fastest Lap",
+     10
+    ],
+    [
+     "Driver of the Day (driver only)",
+     10
+    ],
+    [
+     "1st Place",
+     25
+    ],
+    [
+     "2nd Place",
+     18
+    ],
+    [
+     "3rd Place",
+     15
+    ],
+    [
+     "4th Place",
+     12
+    ],
+    [
+     "5th Place",
+     10
+    ],
+    [
+     "6th Place",
+     8
+    ],
+    [
+     "7th Place",
+     6
+    ],
+    [
+     "8th Place",
+     4
+    ],
+    [
+     "9th Place",
+     2
+    ],
+    [
+     "10th Place",
+     1
+    ],
+    [
+     "11th–20th Place",
+     0
+    ],
+    [
+     "DNF / DSQ / Not Classified",
+     -20
+    ]
+   ]
+  },
+  {
+   "t": "Constructor Scoring — Race",
+   "n": "Constructors score the combined total of both drivers (excluding Driver of the Day), plus pit stop bonuses below.",
+   "r": [
+    [
+     "Pit Stop: Over 3.0 seconds",
+     0
+    ],
+    [
+     "Pit Stop: 2.50–2.99 seconds",
+     2
+    ],
+    [
+     "Pit Stop: 2.20–2.49 seconds",
+     5
+    ],
+    [
+     "Pit Stop: 2.00–2.19 seconds",
+     10
+    ],
+    [
+     "Pit Stop: Under 2.0 seconds",
+     20
+    ],
+    [
+     "Fastest Pit Stop Bonus",
+     5
+    ],
+    [
+     "New World Record Pit Stop Bonus",
+     15
+    ],
+    [
+     "Disqualified driver (per driver)",
+     -20
+    ]
+   ]
+  },
+  {
+   "t": "Transfers",
+   "n": "",
+   "r": [
+    [
+     "Exceeding free transfer allowance (per additional transfer)",
+     -10
+    ]
+   ]
+  }
+ ],
+ "scoringNotes": [
+  "Positions gained and lost are calculated based on the starting and finishing position of the driver in the race, not their qualifying result.",
+  "Unclassified drivers will not have positions lost calculated and will instead receive the DNF penalty.",
+  "Cars starting from the pit lane are considered to have started from a position relative to the last car on the grid.",
+  "Overtakes are only valid when one driver legally passes another on track and the driver being passed was not entering the pit lane or suffering a car failure or going unreasonably slow.",
+  "Driver of the Day is the result of the official F1 Driver of the Day award.",
+  "DNF and Not Classified penalties apply to all drivers including those classed as inactive or not included in the final starting grid.",
+  "The current world record pit stop time is 1.8 seconds, set by McLaren at the Qatar Grand Prix 2023."
+ ]
+}

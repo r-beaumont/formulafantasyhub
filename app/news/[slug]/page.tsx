@@ -2,8 +2,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import ShareBar from '@/components/ShareBar'
 import Flag from '@/components/ui/Flag'
 import { categoryTagStyle, typeTagStyle, FALLBACK_THUMBNAIL } from '@/components/news/shared'
@@ -120,7 +118,6 @@ export default function NewsArticlePage({ params }: { params: { slug: string } }
 
   return (
     <>
-      <Navbar />
       <main style={{ position: 'relative', zIndex: 1 }}>
         <div className="mob-pad-article" style={{ maxWidth: '760px', margin: '0 auto', padding: '40px 32px 80px' }}>
 
@@ -204,7 +201,6 @@ export default function NewsArticlePage({ params }: { params: { slug: string } }
 
         </div>
       </main>
-      <Footer />
     </>
   )
 }

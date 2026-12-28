@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import RaceHubClient from './RaceHubClient'
 
 // Rebuild hourly for freshness parity with Home/Calendar/News — see
@@ -29,9 +27,7 @@ export const metadata: Metadata = {
 export default function RaceHubPage() {
   return (
     <>
-      <Navbar />
       <RaceHubClient />
-      <Footer />
     </>
   )
 }

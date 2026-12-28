@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import HeroSnapshot from '@/components/home/HeroSnapshot'
 import ChampionshipCard, { type StandingRow } from '@/components/home/ChampionshipCard'
 import SeasonCalendarStrip, { type CalendarTile } from '@/components/home/SeasonCalendarStrip'
@@ -127,7 +125,6 @@ export default function Home() {
 
   return (
     <>
-      <Navbar />
       <main style={{ position: 'relative', zIndex: 1 }}>
         <div className="mob-pad-page" style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 32px 60px' }}>
 
@@ -153,7 +150,6 @@ export default function Home() {
 
         </div>
       </main>
-      <Footer />
     </>
   )
 }

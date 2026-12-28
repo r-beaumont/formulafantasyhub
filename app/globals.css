@@ -77,8 +77,9 @@ body::before {
 }
 [data-theme="light"] body::before { display: none; }
 
-[data-theme="light"] nav,
-[data-theme="light"] header {
+/* The old navigation only. The 2027 frame paints its own light theme, so
+   this must not reach .fh27's header or its red nav underline. */
+[data-theme="light"] nav.fh-navbar {
   background: rgba(240,242,245,0.95) !important;
   border-bottom-color: rgba(0,0,0,0.1) !important;
 }

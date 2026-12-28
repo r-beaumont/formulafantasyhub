@@ -1,11 +1,8 @@
-﻿import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import Link from 'next/link'
+﻿import Link from 'next/link'
 
 export default function RaceCenterPage() {
   return (
     <>
-      <Navbar />
       <main className="mob-pad-page" style={{ position: 'relative', zIndex: 1, maxWidth: '1400px', margin: '0 auto', padding: '28px 32px 60px' }}>
         <div style={{ marginBottom: '32px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
@@ -41,7 +38,6 @@ export default function RaceCenterPage() {
         </div>
 
       </main>
-      <Footer />
     </>
   )
 }

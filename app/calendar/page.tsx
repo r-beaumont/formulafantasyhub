@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import CalendarClient from './CalendarClient'
 import type { CalendarRowData, CalendarSession } from '@/components/calendar/CalendarRow'
 import type { CalendarTile } from '@/components/home/SeasonCalendarStrip'
@@ -88,7 +86,6 @@ export default function CalendarPage() {
 
   return (
     <>
-      <Navbar />
       <div className="mob-pad" style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px 24px' }}>
         <div style={{ marginBottom: '28px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
@@ -101,7 +98,6 @@ export default function CalendarPage() {
         </div>
         <CalendarClient rows={rows} tiles={tiles} currentRound={computeCurrentRace(new Date()).round} completedCount={completedCount} />
       </div>
-      <Footer />
     </>
   )
 }
