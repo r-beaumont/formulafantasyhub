@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FOOTER_NOTE, NAV_2027, X_URL, YOUTUBE_URL } from './nav'
+import { footerNote, NAV_2027, X_URL, YOUTUBE_URL } from './nav'
 
 export default function SiteFooter() {
   return (
@@ -17,7 +17,7 @@ export default function SiteFooter() {
           <li><a href={YOUTUBE_URL} target="_blank" rel="noopener">YouTube</a></li>
           <li><a href={X_URL} target="_blank" rel="noopener">X / Twitter</a></li>
         </ul>
-        <p>{FOOTER_NOTE}</p>
+        <p>{footerNote()}</p>
       </div>
     </footer>
   )

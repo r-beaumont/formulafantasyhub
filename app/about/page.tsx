@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import AboutContent from '@/components/about/AboutContent'
+import About2027 from '@/components/about2027/About2027'
 
 export const metadata: Metadata = {
   title: 'About | Formula Hub',
@@ -25,10 +25,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
-      <main style={{ position: 'relative', zIndex: 1 }}>
-        <AboutContent />
-      </main>
-    </>
+    <main>
+      <About2027 />
+    </main>
   )
 }

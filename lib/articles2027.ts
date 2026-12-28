@@ -18,7 +18,12 @@ const THUMBS: Record<string, string> = {
   'other-articles': '/2027/thumbnail-other-articles.webp',
 }
 
-function thumb(image?: string): string {
+/**
+ * The optimised copy of an article's thumbnail. Articles keep the
+ * `thumbnailImage` value they were published with; the mapping lives here, so
+ * `lib/articles.ts` is never edited.
+ */
+export function thumbPath(image?: string): string {
   const base = (image ?? '').replace(/^\/thumbnail-/, '').replace(/\.png$/, '')
   return THUMBS[base] ?? THUMBS['race-preview']
 }
@@ -55,7 +60,7 @@ export function toArticleView(a: Article): ArticleView {
     readTime: a.readTime,
     articleType: a.articleType,
     icon: a.thumbnailIcon,
-    image: thumb(a.thumbnailImage),
+    image: thumbPath(a.thumbnailImage),
     map,
     raceRound: race?.round,
   }

@@ -17,11 +17,11 @@ import {
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2026',
+  title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2027',
   description: 'Live F1 race results, championship standings, session times and fantasy strategy from Rob Beaumont — official F1 Fantasy columnist for formula1.com.',
   alternates: { canonical: 'https://formulahub.live' },
   openGraph: {
-    title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2026',
+    title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2027',
     description: 'Live F1 race results, championship standings, session times and fantasy strategy from Rob Beaumont — official F1 Fantasy columnist for formula1.com.',
     url: 'https://formulahub.live',
     siteName: 'Formula Hub',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@F_FantasyHub',
     creator: '@F_FantasyHub',
-    title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2026',
+    title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2027',
     description: 'Live F1 race results, championship standings, session times and fantasy strategy from Rob Beaumont — official F1 Fantasy columnist for formula1.com.',
   },
 }

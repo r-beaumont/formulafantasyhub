@@ -13,5 +13,10 @@ export const NAV_2027: { label: string; href: string }[] = [
 export const YOUTUBE_URL = 'https://www.youtube.com/@formulafantasyhub'
 export const X_URL = 'https://x.com/F_FantasyHub'
 
-export const FOOTER_NOTE =
-  '\u00A9 2026 Formula Hub. Formula Hub is an independent website and is not affiliated with, endorsed by, or connected to Formula 1, the FIA, or any F1 team or driver. Formula 1, F1, and related marks are trademarks of Formula One Licensing B.V. F1 Fantasy is operated by Formula One Digital Media Limited. All race data is provided for informational purposes only.'
+/**
+ * The footer note. The year is the current one, so it reads 2027 from the
+ * first of January without anyone having to edit it.
+ */
+export function footerNote(year: number = new Date().getUTCFullYear()): string {
+  return `\u00A9 ${year} Formula Hub. Formula Hub is an independent website and is not affiliated with, endorsed by, or connected to Formula 1, the FIA, or any F1 team or driver. Formula 1, F1, and related marks are trademarks of Formula One Licensing B.V. F1 Fantasy is operated by Formula One Digital Media Limited. All race data is provided for informational purposes only.`
+}
