@@ -15,12 +15,38 @@
   "map": {
    "d": "M191.0,244.0 L91.4,244.0 L26.1,244.0 L23.1,242.9 L22.5,240.3 L23.2,237.5 L24.6,235.3 L37.7,221.3 L38.9,217.6 L38.5,213.6 L30.0,190.5 L29.1,184.9 L29.2,179.8 L52.8,25.1 L54.1,19.8 L56.9,16.8 L60.6,16.0 L64.2,16.4 L68.3,18.0 L72.5,21.1 L75.9,24.8 L80.1,29.9 L94.6,47.9 L110.7,62.1 L114.4,65.6 L119.6,68.4 L134.9,74.4 L138.3,76.6 L140.7,80.0 L142.7,83.4 L143.6,88.9 L141.5,105.8 L141.8,110.4 L142.9,115.0 L145.1,118.8 L149.6,123.3 L194.2,155.7 L197.3,158.9 L198.2,163.6 L196.0,166.6 L191.4,167.9 L184.3,168.0 L135.0,161.7 L104.2,158.2 L98.1,157.8 L92.6,158.9 L88.5,160.3 L84.4,162.9 L72.9,177.4 L72.0,179.3 L72.7,181.4 L74.9,182.5 L112.9,186.1 L138.2,186.4 L183.7,187.1 L231.1,186.9 L274.4,186.9 L281.5,185.9 L285.6,183.0 L287.7,178.5 L288.7,172.3 L288.0,166.1 L286.1,158.3 L281.9,150.4 L276.8,143.8 L269.8,137.4 L262.9,133.6 L243.1,126.9 L234.7,123.1 L229.8,119.3 L225.2,114.2 L221.1,108.0 L218.6,99.4 L218.0,89.8 L219.3,82.9 L223.3,73.7 L234.2,49.2 L237.6,44.2 L241.6,39.8 L245.4,37.6 L249.6,34.8 L253.5,34.7 L257.6,36.6 L261.8,40.6 L266.4,46.2 L375.3,223.5 L377.1,226.7 L377.5,231.9 L375.4,234.3 L358.7,243.0 L351.9,244.0 L339.1,244.0 L268.5,244.0 Z",
    "start": [
-    191.0,
-    244.0
+    191,
+    244
    ],
    "name": "Bahrain International Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-03-12T11:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Sprint Qualifying",
+    "start": "2027-03-12T15:30:00Z",
+    "duration": 44
+   },
+   {
+    "name": "Sprint",
+    "start": "2027-03-13T12:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-03-13T16:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-03-14T15:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 2,
@@ -43,7 +69,33 @@
    ],
    "name": "Jeddah Corniche Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-03-19T13:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-03-19T17:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-03-20T13:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-03-20T17:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-03-21T18:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 3,
@@ -89,7 +141,33 @@
    ],
    "name": "Suzuka International Racing Course"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-04-09T02:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Sprint Qualifying",
+    "start": "2027-04-09T06:30:00Z",
+    "duration": 44
+   },
+   {
+    "name": "Sprint",
+    "start": "2027-04-10T02:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-04-10T06:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-04-11T06:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 5,
@@ -112,7 +190,33 @@
    ],
    "name": "Shanghai International Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-04-16T05:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-04-16T09:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-04-17T04:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-04-17T08:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-04-18T07:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 6,
@@ -135,7 +239,33 @@
    ],
    "name": "Miami International Autodrome"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-04-30T17:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-04-30T21:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-05-01T16:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-05-01T20:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-05-02T20:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 7,
@@ -158,7 +288,33 @@
    ],
    "name": "Circuit Gilles-Villeneuve"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-05-21T16:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Sprint Qualifying",
+    "start": "2027-05-21T20:30:00Z",
+    "duration": 44
+   },
+   {
+    "name": "Sprint",
+    "start": "2027-05-22T16:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-05-22T20:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-05-23T19:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 8,
@@ -181,7 +337,33 @@
    ],
    "name": "Circuit de Monaco"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-06-04T10:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Sprint Qualifying",
+    "start": "2027-06-04T14:30:00Z",
+    "duration": 44
+   },
+   {
+    "name": "Sprint",
+    "start": "2027-06-05T10:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-06-05T14:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-06-06T13:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 9,
@@ -204,7 +386,33 @@
    ],
    "name": "Algarve International Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-06-18T12:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-06-18T16:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-06-19T11:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-06-19T15:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-06-20T14:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 10,
@@ -227,7 +435,33 @@
    ],
    "name": "Silverstone Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-07-02T11:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Sprint Qualifying",
+    "start": "2027-07-02T15:30:00Z",
+    "duration": 44
+   },
+   {
+    "name": "Sprint",
+    "start": "2027-07-03T11:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-07-03T15:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-07-04T14:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 11,
@@ -250,7 +484,33 @@
    ],
    "name": "Red Bull Ring"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-07-09T11:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-07-09T15:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-07-10T10:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-07-10T14:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-07-11T13:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 12,
@@ -273,7 +533,33 @@
    ],
    "name": "Circuit de Spa-Francorchamps"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-07-23T11:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-07-23T15:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-07-24T10:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-07-24T14:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-07-25T13:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 13,
@@ -296,7 +582,33 @@
    ],
    "name": "Hungaroring"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-07-30T11:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-07-30T15:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-07-31T10:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-07-31T14:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-08-01T13:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 14,
@@ -319,7 +631,33 @@
    ],
    "name": "Autodromo Nazionale Monza"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-09-03T10:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Sprint Qualifying",
+    "start": "2027-09-03T14:30:00Z",
+    "duration": 44
+   },
+   {
+    "name": "Sprint",
+    "start": "2027-09-04T10:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-09-04T14:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-09-05T13:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 15,
@@ -342,7 +680,33 @@
    ],
    "name": "Circuito de Madring"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-09-10T11:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-09-10T15:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-09-11T10:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-09-11T14:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-09-12T13:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 16,
@@ -365,7 +729,33 @@
    ],
    "name": "Baku City Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-09-24T08:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-09-24T12:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-09-25T08:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-09-25T12:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-09-26T11:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 17,
@@ -388,7 +778,33 @@
    ],
    "name": "Istanbul Park"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-10-01T10:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-10-01T14:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-10-02T09:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-10-02T13:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-10-03T12:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 18,
@@ -411,7 +827,33 @@
    ],
    "name": "Marina Bay Street Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-10-08T09:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-10-08T13:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-10-09T09:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-10-09T13:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-10-10T12:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 19,
@@ -434,7 +876,33 @@
    ],
    "name": "Circuit of the Americas"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-10-22T17:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-10-22T21:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-10-23T17:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-10-23T21:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-10-24T20:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 20,
@@ -457,7 +925,33 @@
    ],
    "name": "Autódromo Hermanos Rodríguez"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-10-29T17:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-10-29T21:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-10-30T17:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-10-30T21:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-10-31T20:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 21,
@@ -480,7 +974,33 @@
    ],
    "name": "Autódromo José Carlos Pace - Interlagos"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-11-05T14:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Sprint Qualifying",
+    "start": "2027-11-05T18:30:00Z",
+    "duration": 44
+   },
+   {
+    "name": "Sprint",
+    "start": "2027-11-06T14:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-11-06T18:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-11-07T17:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 22,
@@ -503,7 +1023,33 @@
    ],
    "name": "Las Vegas Street Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-11-19T00:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 2",
+    "start": "2027-11-19T04:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Practice 3",
+    "start": "2027-11-20T00:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-11-20T04:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-11-21T04:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 23,
@@ -526,7 +1072,33 @@
    ],
    "name": "Losail International Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-12-03T13:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Sprint Qualifying",
+    "start": "2027-12-03T17:30:00Z",
+    "duration": 44
+   },
+   {
+    "name": "Sprint",
+    "start": "2027-12-04T14:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-12-04T18:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-12-05T16:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 24,
@@ -549,6 +1121,32 @@
    ],
    "name": "Yas Marina Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-12-10T09:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Sprint Qualifying",
+    "start": "2027-12-10T13:30:00Z",
+    "duration": 44
+   },
+   {
+    "name": "Sprint",
+    "start": "2027-12-11T10:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-12-11T14:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-12-12T13:00:00Z",
+    "duration": 120
+   }
+  ]
  }
 ]
