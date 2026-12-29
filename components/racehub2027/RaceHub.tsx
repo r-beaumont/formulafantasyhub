@@ -70,6 +70,24 @@ export default function RaceHub({
     return () => window.removeEventListener('popstate', onPop)
   }, [data.nextRound])
 
+  // A link to the Race Hub clicked while already on it changes the circuit
+  // here, because the page itself does not reload.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const link = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!link || link.target === '_blank') return
+      const url = new URL(link.href)
+      if (url.origin !== window.location.origin || url.pathname !== '/race-hub') return
+      e.preventDefault()
+      setRound(readRound(url.searchParams.get('round'), data.nextRound))
+      setTab(readTab(url.searchParams.get('tab')))
+      window.scrollTo({ top: 0 })
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [data.nextRound])
+
   // Keep the selected round in view in the sideways strip.
   useEffect(() => {
     const el = strip.current

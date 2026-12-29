@@ -24,6 +24,22 @@ export async function GET() {
     }
 
     const videos = await res.json()
+
+    // YouTube returns titles with the HTML entities already escaped, so an
+    // apostrophe arrives as &#39;. Decode the handful YouTube uses, with
+    // &amp; last so a double-escaped title does not decode twice.
+    for (const item of videos?.items ?? []) {
+      const title = item?.snippet?.title
+      if (typeof title !== 'string') continue
+      item.snippet.title = title
+        .replace(/&#39;/g, "'")
+        .replace(/&apos;/g, "'")
+        .replace(/&quot;/g, '"')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&')
+    }
+
     return NextResponse.json({ videos })
   } catch (e) {
     console.error('Failed to fetch from YouTube', e instanceof Error ? e.message : String(e))

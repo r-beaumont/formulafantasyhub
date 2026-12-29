@@ -1004,3 +1004,4 @@ html:has(.fh27) {scroll-padding-top:140px}
 .fh27 .theme .ic-sun {display:none}
 [data-theme=light] .fh27 .theme .ic-moon {display:none}
 [data-theme=light] .fh27 .theme .ic-sun {display:block}
+@media (max-width:860px){.fh27 .sess li.lock {padding-top:14px;padding-bottom:14px}}
