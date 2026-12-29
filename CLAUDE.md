@@ -128,7 +128,7 @@ Add the round to `data/2027/results-2027.json`, keyed by round number, after che
 | Esteban Ocon | Haas |
 | Oliver Bearman | Haas |
 | Liam Lawson | Racing Bulls |
-| Isack Lindblad | Racing Bulls |
+| Arvid Lindblad | Racing Bulls |
 | Nico Hulkenberg | Audi |
 | Gabriel Bortoleto | Audi |
 | Sergio Perez | Cadillac |
