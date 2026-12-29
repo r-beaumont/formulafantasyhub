@@ -1,0 +1,938 @@
+{
+ "1": {
+  "name": "Bahrain",
+  "description": "The Bahrain International Circuit opened in 2004 as the first Formula 1 venue in the Middle East, and has raced under floodlights since 2014. Long straights into heavy braking zones create overtaking chances, while the abrasive surface and desert wind make tyre management central to the result.",
+  "trackSpeed": "Medium-High",
+  "lastWinner": {
+   "name": "Oscar Piastri",
+   "year": 2025,
+   "number": 81,
+   "teamColor": "#FF8000",
+   "flag": "au"
+  },
+  "firstGP": 2004,
+  "circuitLength": "5.412 km",
+  "mostWinsDriver": "Lewis Hamilton",
+  "mostWinsDriverCount": 5,
+  "mostWinsConstructor": "Ferrari",
+  "mostWinsConstructorCount": 7,
+  "totalGPs": 22,
+  "mostPolesDriver": "Lewis Hamilton, Max Verstappen and Sebastian Vettel",
+  "mostPolesDriverCount": 3,
+  "mostPolesConstructor": "Mercedes",
+  "mostPolesConstructorCount": 7,
+  "lastYear": 2025,
+  "gridImportance": "MEDIUM",
+  "overtakes": {
+   "y2023": 80,
+   "y2024": 66,
+   "y2025": 130,
+   "y2026": null,
+   "avg": 92
+  },
+  "dnfs": {
+   "y2023": 3,
+   "y2024": 0,
+   "y2025": 2,
+   "y2026": null,
+   "avg": 1.67
+  }
+ },
+ "2": {
+  "name": "Saudi Arabia",
+  "description": "The Jeddah Corniche Circuit runs along the Red Sea coast and is the fastest street track in Formula 1, with 27 corners packed into 6.174 kilometres. Blind, high-speed sweeps between close walls leave little margin for error, and safety cars often shape the race.",
+  "trackSpeed": "Very High",
+  "lastWinner": {
+   "name": "Oscar Piastri",
+   "year": 2025,
+   "number": 81,
+   "teamColor": "#FF8000",
+   "flag": "au"
+  },
+  "firstGP": 2021,
+  "circuitLength": "6.174 km",
+  "mostWinsDriver": "Max Verstappen",
+  "mostWinsDriverCount": 2,
+  "mostWinsConstructor": "Red Bull",
+  "mostWinsConstructorCount": 3,
+  "totalGPs": 5,
+  "mostPolesDriver": "Max Verstappen and Sergio Pérez",
+  "mostPolesDriverCount": 2,
+  "mostPolesConstructor": "Red Bull",
+  "mostPolesConstructorCount": 4,
+  "lastYear": 2025,
+  "gridImportance": "MEDIUM",
+  "overtakes": {
+   "y2023": 68,
+   "y2024": 52,
+   "y2025": 51,
+   "y2026": null,
+   "avg": 57
+  },
+  "dnfs": {
+   "y2023": 2,
+   "y2024": 2,
+   "y2025": 2,
+   "y2026": null,
+   "avg": 2.0
+  }
+ },
+ "3": {
+  "name": "Australia",
+  "description": "Set around Albert Park Lake just minutes from Melbourne city centre, this semi-permanent street circuit blends flowing high-speed sections with public roads that serve residents year-round. Unpredictable weather and a track surface that evolves dramatically across the weekend make it one of the most strategically varied rounds on the calendar.",
+  "trackSpeed": "High",
+  "lastWinner": {
+   "name": "George Russell",
+   "year": 2026,
+   "number": 63,
+   "teamColor": "#27F4D2",
+   "flag": "gb"
+  },
+  "mostWinsDriver": "Michael Schumacher",
+  "mostWinsDriverCount": 4,
+  "mostWinsConstructor": "Ferrari",
+  "mostWinsConstructorCount": 10,
+  "mostPolesDriver": "Lewis Hamilton",
+  "mostPolesDriverCount": 8,
+  "mostPolesConstructor": "Mercedes",
+  "mostPolesConstructorCount": 7,
+  "gridImportance": "MEDIUM",
+  "totalGPs": 29,
+  "firstGP": 1996,
+  "circuitLength": "5.278 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 74,
+   "y2024": 35,
+   "y2025": 45,
+   "y2026": 120,
+   "avg": 68
+  },
+  "dnfs": {
+   "y2023": 3,
+   "y2024": 2,
+   "y2025": 6,
+   "y2026": 6,
+   "avg": 4.25
+  }
+ },
+ "4": {
+  "name": "Japan",
+  "description": "Suzuka is widely regarded as the purest driver circuit on the calendar, with its figure-eight layout and relentless sequence of high-speed corners demanding total commitment and precise car balance. The legendary Esses, 130R, and Spoon Curve have defined careers and remain the ultimate benchmark for driver skill.",
+  "trackSpeed": "Very High",
+  "lastWinner": {
+   "name": "Kimi Antonelli",
+   "year": 2026,
+   "number": 12,
+   "teamColor": "#27F4D2",
+   "flag": "it"
+  },
+  "mostWinsDriver": "Michael Schumacher",
+  "mostWinsDriverCount": 6,
+  "mostWinsConstructor": "Red Bull",
+  "mostWinsConstructorCount": 8,
+  "mostPolesDriver": "Michael Schumacher",
+  "mostPolesDriverCount": 8,
+  "mostPolesConstructor": "Ferrari",
+  "mostPolesConstructorCount": 10,
+  "gridImportance": "HIGH",
+  "totalGPs": 36,
+  "firstGP": 1987,
+  "circuitLength": "5.807 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 81,
+   "y2024": 85,
+   "y2025": 28,
+   "y2026": 106,
+   "avg": 75
+  },
+  "dnfs": {
+   "y2023": 5,
+   "y2024": 3,
+   "y2025": 0,
+   "y2026": 2,
+   "avg": 2.5
+  }
+ },
+ "5": {
+  "name": "China",
+  "description": "The Shanghai International Circuit is defined by its sweeping snail-shell layout and one of the longest back straights in Formula 1, where cars top 320 km/h before arriving at a punishing braking zone. Its varied corner sequences test every aspect of car performance, from mechanical grip in the tight opening sector to aerodynamic efficiency across the fast middle section.",
+  "trackSpeed": "High",
+  "lastWinner": {
+   "name": "Kimi Antonelli",
+   "year": 2026,
+   "number": 12,
+   "teamColor": "#27F4D2",
+   "flag": "it"
+  },
+  "mostWinsDriver": "Lewis Hamilton",
+  "mostWinsDriverCount": 6,
+  "mostWinsConstructor": "Mercedes",
+  "mostWinsConstructorCount": 7,
+  "mostPolesDriver": "Lewis Hamilton",
+  "mostPolesDriverCount": 6,
+  "mostPolesConstructor": "Mercedes",
+  "mostPolesConstructorCount": 8,
+  "gridImportance": "LOW",
+  "totalGPs": 19,
+  "firstGP": 2004,
+  "circuitLength": "5.451 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": null,
+   "y2024": 102,
+   "y2025": 72,
+   "y2026": 146,
+   "avg": 107
+  },
+  "dnfs": {
+   "y2023": null,
+   "y2024": 3,
+   "y2025": 4,
+   "y2026": 7,
+   "avg": 4.67
+  }
+ },
+ "6": {
+  "name": "Miami",
+  "description": "Built around the Hard Rock Stadium in Miami Gardens, this circuit combines modern street circuit design with a backdrop that captures the energy and glamour of South Florida. High temperatures and humidity push both drivers and machinery to their limits, adding a strategic dimension to every race weekend.",
+  "trackSpeed": "High",
+  "lastWinner": {
+   "name": "Kimi Antonelli",
+   "year": 2026,
+   "number": 12,
+   "teamColor": "#27F4D2",
+   "flag": "it"
+  },
+  "mostWinsDriver": "Max Verstappen",
+  "mostWinsDriverCount": 2,
+  "mostWinsConstructor": "McLaren and Red Bull",
+  "mostWinsConstructorCount": 2,
+  "mostPolesDriver": "Max Verstappen",
+  "mostPolesDriverCount": 2,
+  "mostPolesConstructor": "Red Bull",
+  "mostPolesConstructorCount": 3,
+  "gridImportance": "LOW",
+  "totalGPs": 5,
+  "firstGP": 2022,
+  "circuitLength": "5.412 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 94,
+   "y2024": 93,
+   "y2025": 80,
+   "y2026": 150,
+   "avg": 104
+  },
+  "dnfs": {
+   "y2023": 0,
+   "y2024": 1,
+   "y2025": 5,
+   "y2026": 4,
+   "avg": 2.5
+  }
+ },
+ "7": {
+  "name": "Canada",
+  "description": "The Circuit Gilles Villeneuve sits on the artificial Île Notre-Dame island in the St. Lawrence River, pairing long full-throttle straights with one of Formula 1's heaviest braking zones at the famous hairpin. The notorious Wall of Champions at the exit of the final chicane has ended the races of multiple world champions and remains a constant threat.",
+  "trackSpeed": "High",
+  "lastWinner": {
+   "name": "Kimi Antonelli",
+   "year": 2026,
+   "number": 12,
+   "teamColor": "#27F4D2",
+   "flag": "it"
+  },
+  "mostWinsDriver": "Lewis Hamilton and Michael Schumacher",
+  "mostWinsDriverCount": 7,
+  "mostWinsConstructor": "Ferrari",
+  "mostWinsConstructorCount": 11,
+  "mostPolesDriver": "Lewis Hamilton and Michael Schumacher",
+  "mostPolesDriverCount": 6,
+  "mostPolesConstructor": "Ferrari, McLaren and Williams",
+  "mostPolesConstructorCount": 8,
+  "gridImportance": "MEDIUM",
+  "totalGPs": 45,
+  "firstGP": 1978,
+  "circuitLength": "4.361 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 46,
+   "y2024": 83,
+   "y2025": 75,
+   "y2026": 65,
+   "avg": 67
+  },
+  "dnfs": {
+   "y2023": 2,
+   "y2024": 5,
+   "y2025": 2,
+   "y2026": 6,
+   "avg": 3.75
+  }
+ },
+ "8": {
+  "name": "Monaco",
+  "description": "The Circuit de Monaco is motorsport's most prestigious address, threading through the narrow streets of Monte Carlo where barriers stand centimetres from the racing line and there is zero margin for error. From the tunnel exit to the Fairmont Hairpin — Formula 1's slowest corner at around 50 km/h — every lap is a high-wire act that rewards perfection and punishes everything else.",
+  "trackSpeed": "Medium",
+  "lastWinner": {
+   "name": "Kimi Antonelli",
+   "year": 2026,
+   "number": 12,
+   "teamColor": "#27F4D2",
+   "flag": "it"
+  },
+  "mostWinsDriver": "Ayrton Senna",
+  "mostWinsDriverCount": 6,
+  "mostWinsConstructor": "McLaren",
+  "mostWinsConstructorCount": 16,
+  "mostPolesDriver": "Ayrton Senna",
+  "mostPolesDriverCount": 5,
+  "mostPolesConstructor": "Ferrari",
+  "mostPolesConstructorCount": 13,
+  "gridImportance": "HIGH",
+  "totalGPs": 72,
+  "firstGP": 1950,
+  "circuitLength": "3.337 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 36,
+   "y2024": 17,
+   "y2025": 4,
+   "y2026": 24,
+   "avg": 20
+  },
+  "dnfs": {
+   "y2023": 2,
+   "y2024": 4,
+   "y2025": 0,
+   "y2026": 6,
+   "avg": 3.0
+  }
+ },
+ "9": {
+  "name": "Portugal",
+  "description": "The Algarve International Circuit rises and falls through the hills near Portimão, with blind crests and a long downhill plunge onto the main straight. It hosted Formula 1 in 2020 and 2021, and returns to the calendar in 2027.",
+  "trackSpeed": "Medium-High",
+  "lastWinner": {
+   "name": "Lewis Hamilton",
+   "year": 2021,
+   "number": 44,
+   "teamColor": "#27F4D2",
+   "flag": "gb"
+  },
+  "firstGP": 2020,
+  "circuitLength": "4.653 km",
+  "mostWinsDriver": "Lewis Hamilton",
+  "mostWinsDriverCount": 2,
+  "mostWinsConstructor": "Mercedes",
+  "mostWinsConstructorCount": 2,
+  "totalGPs": 2,
+  "mostPolesDriver": "Lewis Hamilton and Valtteri Bottas",
+  "mostPolesDriverCount": 1,
+  "mostPolesConstructor": "Mercedes",
+  "mostPolesConstructorCount": 2,
+  "lastYear": 2021,
+  "overtakes": {
+   "y2023": null,
+   "y2024": null,
+   "y2025": null,
+   "y2026": null,
+   "avg": null
+  },
+  "dnfs": {
+   "y2023": null,
+   "y2024": null,
+   "y2025": null,
+   "y2026": null,
+   "avg": null
+  }
+ },
+ "10": {
+  "name": "Britain",
+  "description": "Silverstone is the spiritual home of Formula 1, built on the runways of a former RAF station and home to the sport's opening world championship round in 1950. The high-speed Copse and Maggotts-Becketts-Chapel complex remain among the most demanding and exhilarating sequences in motorsport.",
+  "trackSpeed": "Very High",
+  "lastWinner": {
+   "name": "Charles Leclerc",
+   "year": 2026,
+   "number": 16,
+   "teamColor": "#E8002D",
+   "flag": "mc"
+  },
+  "mostWinsDriver": "Lewis Hamilton",
+  "mostWinsDriverCount": 9,
+  "mostWinsConstructor": "Ferrari",
+  "mostWinsConstructorCount": 16,
+  "mostPolesDriver": "Lewis Hamilton",
+  "mostPolesDriverCount": 7,
+  "mostPolesConstructor": "Ferrari and Mercedes",
+  "mostPolesConstructorCount": 12,
+  "gridImportance": "MEDIUM",
+  "totalGPs": 61,
+  "firstGP": 1950,
+  "circuitLength": "5.891 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 50,
+   "y2024": 55,
+   "y2025": 58,
+   "y2026": 109,
+   "avg": 68
+  },
+  "dnfs": {
+   "y2023": 2,
+   "y2024": 2,
+   "y2025": 5,
+   "y2026": 2,
+   "avg": 2.75
+  }
+ },
+ "11": {
+  "name": "Austria",
+  "description": "Nestled in the Styrian Alps, the Red Bull Ring is a compact, high-energy circuit with significant elevation changes across its ten corners. The steep uphill run from Turn 2 to Turn 3 and the fast flowing back section consistently produce close racing and late-braking battles into Turn 1.",
+  "trackSpeed": "High",
+  "lastWinner": {
+   "name": "George Russell",
+   "year": 2026,
+   "number": 63,
+   "teamColor": "#27F4D2",
+   "flag": "gb"
+  },
+  "mostWinsDriver": "Max Verstappen",
+  "mostWinsDriverCount": 5,
+  "mostWinsConstructor": "Mercedes",
+  "mostWinsConstructorCount": 8,
+  "mostPolesDriver": "Max Verstappen",
+  "mostPolesDriverCount": 5,
+  "mostPolesConstructor": "Ferrari",
+  "mostPolesConstructorCount": 8,
+  "gridImportance": "LOW",
+  "totalGPs": 40,
+  "firstGP": 1970,
+  "circuitLength": "4.326 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 105,
+   "y2024": 85,
+   "y2025": 81,
+   "y2026": 88,
+   "avg": 90
+  },
+  "dnfs": {
+   "y2023": 1,
+   "y2024": 0,
+   "y2025": 4,
+   "y2026": 4,
+   "avg": 2.25
+  }
+ },
+ "12": {
+  "name": "Belgium",
+  "description": "Spa-Francorchamps is the cathedral of motorsport — 7 kilometres of circuit carved through the Belgian Ardennes with over 100 metres of elevation change. The Eau Rouge-Raidillon complex, taken flat-out at close to 300 km/h, and the unpredictable microclimate that can produce simultaneous dry and wet conditions across different parts of the circuit make it uniquely demanding.",
+  "trackSpeed": "Very High",
+  "lastWinner": {
+   "name": "Kimi Antonelli",
+   "year": 2026,
+   "number": 12,
+   "teamColor": "#27F4D2",
+   "flag": "it"
+  },
+  "mostWinsDriver": "Michael Schumacher",
+  "mostWinsDriverCount": 6,
+  "mostWinsConstructor": "Ferrari",
+  "mostWinsConstructorCount": 14,
+  "mostPolesDriver": "Lewis Hamilton",
+  "mostPolesDriverCount": 6,
+  "mostPolesConstructor": "Ferrari",
+  "mostPolesConstructorCount": 13,
+  "gridImportance": "MEDIUM",
+  "totalGPs": 59,
+  "firstGP": 1950,
+  "circuitLength": "7.004 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 95,
+   "y2024": 58,
+   "y2025": 49,
+   "y2026": 106,
+   "avg": 77
+  },
+  "dnfs": {
+   "y2023": 2,
+   "y2024": 2,
+   "y2025": 0,
+   "y2026": 3,
+   "avg": 1.75
+  }
+ },
+ "13": {
+  "name": "Hungary",
+  "description": "Often described as Monaco without the walls, the Hungaroring is a tight, twisty circuit in the hills outside Budapest where track position is everything and overtaking opportunities are scarce. Qualifying performance is critical, and the dusty surface that rubbers-in progressively over the weekend rewards those who improve setup quickly.",
+  "trackSpeed": "Medium",
+  "lastWinner": {
+   "name": "Lando Norris",
+   "year": 2026,
+   "number": 1,
+   "teamColor": "#FF8000",
+   "flag": "gb"
+  },
+  "mostWinsDriver": "Lewis Hamilton",
+  "mostWinsDriverCount": 8,
+  "mostWinsConstructor": "McLaren",
+  "mostWinsConstructorCount": 14,
+  "mostPolesDriver": "Lewis Hamilton",
+  "mostPolesDriverCount": 9,
+  "mostPolesConstructor": "McLaren",
+  "mostPolesConstructorCount": 10,
+  "gridImportance": "HIGH",
+  "totalGPs": 41,
+  "firstGP": 1986,
+  "circuitLength": "4.381 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 51,
+   "y2024": 65,
+   "y2025": 69,
+   "y2026": 101,
+   "avg": 72
+  },
+  "dnfs": {
+   "y2023": 2,
+   "y2024": 1,
+   "y2025": 1,
+   "y2026": 3,
+   "avg": 1.75
+  }
+ },
+ "14": {
+  "name": "Italy",
+  "description": "The Autodromo Nazionale di Monza — the Temple of Speed — is Formula 1's fastest circuit, where cars exceed 340 km/h on the long straights and aerodynamic efficiency matters above almost everything else. The passionate Tifosi fill the grandstands with a wall of red and noise that makes a win here feel like nothing else in the sport.",
+  "trackSpeed": "Very High",
+  "lastWinner": {
+   "name": "Kimi Antonelli",
+   "year": 2026,
+   "number": 12,
+   "teamColor": "#27F4D2",
+   "flag": "it"
+  },
+  "mostWinsDriver": "Lewis Hamilton and Michael Schumacher",
+  "mostWinsDriverCount": 5,
+  "mostWinsConstructor": "Ferrari",
+  "mostWinsConstructorCount": 20,
+  "mostPolesDriver": "Lewis Hamilton",
+  "mostPolesDriverCount": 7,
+  "mostPolesConstructor": "Ferrari",
+  "mostPolesConstructorCount": 23,
+  "gridImportance": "MEDIUM",
+  "totalGPs": 76,
+  "firstGP": 1950,
+  "circuitLength": "5.793 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 49,
+   "y2024": 71,
+   "y2025": 47,
+   "y2026": 258,
+   "avg": 106
+  },
+  "dnfs": {
+   "y2023": 2,
+   "y2024": 1,
+   "y2025": 2,
+   "y2026": 3,
+   "avg": 2.0
+  }
+ },
+ "15": {
+  "name": "Spain",
+  "description": "The Madring winds through Spain's capital on a 5.416-kilometre layout that mixes street circuit characteristics with permanent sections. It hosted its first Grand Prix in 2026.",
+  "trackSpeed": "Medium-High",
+  "lastWinner": {
+   "name": "Kimi Antonelli",
+   "year": 2026,
+   "number": 12,
+   "teamColor": "#27F4D2",
+   "flag": "it"
+  },
+  "firstGP": 2026,
+  "circuitLength": "5.416 km",
+  "totalGPs": 1,
+  "mostWinsDriver": "Kimi Antonelli",
+  "mostWinsDriverCount": 1,
+  "mostWinsConstructor": "Mercedes",
+  "mostWinsConstructorCount": 1,
+  "mostPolesDriver": "Lando Norris",
+  "mostPolesDriverCount": 1,
+  "mostPolesConstructor": "McLaren",
+  "mostPolesConstructorCount": 1,
+  "lastYear": 2026,
+  "gridImportance": "MEDIUM",
+  "overtakes": {
+   "y2023": null,
+   "y2024": null,
+   "y2025": null,
+   "y2026": 33,
+   "avg": 33
+  },
+  "dnfs": {
+   "y2023": null,
+   "y2024": null,
+   "y2025": null,
+   "y2026": 4,
+   "avg": 4.0
+  }
+ },
+ "16": {
+  "name": "Azerbaijan",
+  "description": "The Baku City Circuit is a circuit of extreme contrasts — the claustrophobic passage through the UNESCO World Heritage Old City gives way to one of Formula 1's longest straights along the Caspian Sea waterfront where cars exceed 350 km/h. Safety cars are a near-certainty, making race strategy and reliability as important as outright pace.",
+  "trackSpeed": "Very High",
+  "lastWinner": {
+   "name": "George Russell",
+   "year": 2026,
+   "number": 63,
+   "teamColor": "#27F4D2",
+   "flag": "gb"
+  },
+  "mostWinsDriver": "Max Verstappen and Sergio Pérez",
+  "mostWinsDriverCount": 2,
+  "mostWinsConstructor": "Red Bull",
+  "mostWinsConstructorCount": 5,
+  "mostPolesDriver": "Charles Leclerc",
+  "mostPolesDriverCount": 4,
+  "mostPolesConstructor": "Ferrari",
+  "mostPolesConstructorCount": 5,
+  "gridImportance": "MEDIUM",
+  "totalGPs": 10,
+  "firstGP": 2016,
+  "circuitLength": "6.003 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 50,
+   "y2024": 66,
+   "y2025": 55,
+   "y2026": 79,
+   "avg": 62
+  },
+  "dnfs": {
+   "y2023": 2,
+   "y2024": 1,
+   "y2025": 1,
+   "y2026": 6,
+   "avg": 2.5
+  }
+ },
+ "17": {
+  "name": "Türkiye",
+  "description": "Istanbul Park runs anti-clockwise over rolling ground on the Asian side of the city, and is best known for Turn 8, a long, multi-apex left-hander taken at high speed. It last hosted Formula 1 in 2021, and returns to the calendar in 2027.",
+  "trackSpeed": "High",
+  "lastWinner": {
+   "name": "Valtteri Bottas",
+   "year": 2021,
+   "number": 77,
+   "teamColor": "#27F4D2",
+   "flag": "fi"
+  },
+  "firstGP": 2005,
+  "circuitLength": "5.338 km",
+  "mostWinsDriver": "Felipe Massa",
+  "mostWinsDriverCount": 3,
+  "mostWinsConstructor": "Ferrari",
+  "mostWinsConstructorCount": 3,
+  "totalGPs": 9,
+  "mostPolesDriver": "Felipe Massa",
+  "mostPolesDriverCount": 3,
+  "mostPolesConstructor": "Ferrari and Red Bull",
+  "mostPolesConstructorCount": 3,
+  "lastYear": 2021,
+  "overtakes": {
+   "y2023": null,
+   "y2024": null,
+   "y2025": null,
+   "y2026": null,
+   "avg": null
+  },
+  "dnfs": {
+   "y2023": null,
+   "y2024": null,
+   "y2025": null,
+   "y2026": null,
+   "avg": null
+  }
+ },
+ "18": {
+  "name": "Singapore",
+  "description": "The Marina Bay Street Circuit was Formula 1's first purpose-designed night race, with over 1,600 flood projectors turning the Singapore skyline into a uniquely spectacular backdrop. The 23-corner layout demands total concentration across one of the most physically gruelling race distances on the calendar.",
+  "trackSpeed": "Medium",
+  "lastWinner": {
+   "name": "Max Verstappen",
+   "year": 2026,
+   "number": 3,
+   "teamColor": "#3671C6",
+   "flag": "nl"
+  },
+  "mostWinsDriver": "Sebastian Vettel",
+  "mostWinsDriverCount": 5,
+  "mostWinsConstructor": "Mercedes and Red Bull",
+  "mostWinsConstructorCount": 5,
+  "mostPolesDriver": "Lewis Hamilton and Sebastian Vettel",
+  "mostPolesDriverCount": 4,
+  "mostPolesConstructor": "Ferrari",
+  "mostPolesConstructorCount": 7,
+  "gridImportance": "HIGH",
+  "totalGPs": 17,
+  "firstGP": 2008,
+  "circuitLength": "4.927 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 85,
+   "y2024": 62,
+   "y2025": 58,
+   "y2026": 47,
+   "avg": 63
+  },
+  "dnfs": {
+   "y2023": 3,
+   "y2024": 1,
+   "y2025": 0,
+   "y2026": 3,
+   "avg": 1.75
+  }
+ },
+ "19": {
+  "name": "United States",
+  "description": "The Circuit of the Americas was designed from the ground up to incorporate challenges inspired by legendary circuits, including an uphill run to Turn 1 that provides spectacular first-lap incidents and one of the sport's best viewing platforms for fans. The wide, flowing layout encourages multiple racing lines and consistent overtaking.",
+  "trackSpeed": "High",
+  "lastWinner": {
+   "name": "Kimi Antonelli",
+   "year": 2026,
+   "number": 12,
+   "teamColor": "#27F4D2",
+   "flag": "it"
+  },
+  "mostWinsDriver": "Lewis Hamilton",
+  "mostWinsDriverCount": 5,
+  "mostWinsConstructor": "Mercedes",
+  "mostWinsConstructorCount": 6,
+  "mostPolesDriver": "Lewis Hamilton",
+  "mostPolesDriverCount": 3,
+  "mostPolesConstructor": "Mercedes",
+  "mostPolesConstructorCount": 7,
+  "gridImportance": "LOW",
+  "totalGPs": 14,
+  "firstGP": 2012,
+  "circuitLength": "5.513 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 78,
+   "y2024": 86,
+   "y2025": 71,
+   "y2026": 91,
+   "avg": 82
+  },
+  "dnfs": {
+   "y2023": 5,
+   "y2024": 1,
+   "y2025": 1,
+   "y2026": 3,
+   "avg": 2.5
+  }
+ },
+ "20": {
+  "name": "Mexico",
+  "description": "The Autódromo Hermanos Rodríguez sits at 2,285 metres above sea level — the highest venue on the Formula 1 calendar — where thin air reduces aerodynamic downforce and engine power in ways that demand entirely different car setups to every other round. The stadium section through the Foro Sol baseball arena creates a unique amphitheatre atmosphere where over 15,000 fans watch racing from just metres away.",
+  "trackSpeed": "High",
+  "lastWinner": {
+   "name": "Max Verstappen",
+   "year": 2026,
+   "number": 3,
+   "teamColor": "#3671C6",
+   "flag": "nl"
+  },
+  "mostWinsDriver": "Max Verstappen",
+  "mostWinsDriverCount": 6,
+  "mostWinsConstructor": "Red Bull",
+  "mostWinsConstructorCount": 6,
+  "mostPolesDriver": "Jim Clark",
+  "mostPolesDriverCount": 4,
+  "mostPolesConstructor": "Ferrari and Lotus",
+  "mostPolesConstructorCount": 6,
+  "gridImportance": "LOW",
+  "totalGPs": 26,
+  "firstGP": 1963,
+  "circuitLength": "4.304 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 121,
+   "y2024": 87,
+   "y2025": 97,
+   "y2026": 103,
+   "avg": 102
+  },
+  "dnfs": {
+   "y2023": 3,
+   "y2024": 3,
+   "y2025": 3,
+   "y2026": 5,
+   "avg": 3.5
+  }
+ },
+ "21": {
+  "name": "Brazil",
+  "description": "Interlagos is built into the undulating landscape of São Paulo, with an anti-clockwise layout that rises and falls more than 40 metres across its compact 4.3-kilometre lap. São Paulo's tropical climate is capable of producing sudden downpours that transform race strategy entirely, and some of Formula 1's most dramatic moments have been decided here in the final laps.",
+  "trackSpeed": "Medium-High",
+  "lastWinner": {
+   "name": "Lando Norris",
+   "year": 2026,
+   "number": 1,
+   "teamColor": "#FF8000",
+   "flag": "gb"
+  },
+  "mostWinsDriver": "Michael Schumacher",
+  "mostWinsDriverCount": 4,
+  "mostWinsConstructor": "McLaren",
+  "mostWinsConstructorCount": 10,
+  "mostPolesDriver": "6 drivers tied",
+  "mostPolesDriverCount": 3,
+  "mostPolesConstructor": "McLaren",
+  "mostPolesConstructorCount": 12,
+  "gridImportance": "LOW",
+  "totalGPs": 43,
+  "firstGP": 1973,
+  "circuitLength": "4.309 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 69,
+   "y2024": 70,
+   "y2025": 96,
+   "y2026": 118,
+   "avg": 88
+  },
+  "dnfs": {
+   "y2023": 6,
+   "y2024": 5,
+   "y2025": 3,
+   "y2026": 2,
+   "avg": 4.0
+  }
+ },
+ "22": {
+  "name": "Las Vegas",
+  "description": "The Las Vegas Strip Street Circuit runs down one of the world's most famous streets, with a 1.9-kilometre main straight along Las Vegas Boulevard that is the longest in Formula 1. The night racing format, cold track temperatures in the Nevada desert, and the neon backdrop of the Strip casinos create a race weekend unlike anything else on the calendar.",
+  "trackSpeed": "Very High",
+  "lastWinner": {
+   "name": "Max Verstappen",
+   "year": 2026,
+   "number": 3,
+   "teamColor": "#3671C6",
+   "flag": "nl"
+  },
+  "mostWinsDriver": "Max Verstappen",
+  "mostWinsDriverCount": 3,
+  "mostWinsConstructor": "Red Bull",
+  "mostWinsConstructorCount": 3,
+  "mostPolesDriver": "Charles Leclerc, George Russell, Lando Norris and Max Verstappen",
+  "mostPolesDriverCount": 1,
+  "mostPolesConstructor": "Ferrari, McLaren, Mercedes and Red Bull",
+  "mostPolesConstructorCount": 1,
+  "circuitNote": "3 races held (2023–2025)",
+  "gridImportance": "LOW",
+  "totalGPs": 4,
+  "firstGP": 2023,
+  "circuitLength": "6.201 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 181,
+   "y2024": 109,
+   "y2025": 34,
+   "y2026": 286,
+   "avg": 152
+  },
+  "dnfs": {
+   "y2023": 1,
+   "y2024": 2,
+   "y2025": 5,
+   "y2026": 3,
+   "avg": 2.75
+  }
+ },
+ "23": {
+  "name": "Qatar",
+  "description": "The Losail International Circuit was originally built for MotoGP and has evolved into a Formula 1 venue that rewards aerodynamic efficiency and tyre management across 16 flowing corners under floodlights. Qatar's extreme heat and tyre degradation consistently produce some of the most physically demanding race conditions of the season.",
+  "trackSpeed": "High",
+  "lastWinner": {
+   "name": "Kimi Antonelli",
+   "year": 2026,
+   "number": 12,
+   "teamColor": "#27F4D2",
+   "flag": "it"
+  },
+  "mostWinsDriver": "Max Verstappen",
+  "mostWinsDriverCount": 3,
+  "mostWinsConstructor": "Red Bull",
+  "mostWinsConstructorCount": 3,
+  "mostPolesDriver": "George Russell",
+  "mostPolesDriverCount": 2,
+  "mostPolesConstructor": "Mercedes",
+  "mostPolesConstructorCount": 3,
+  "circuitNote": "4 races held (2021–2025)",
+  "gridImportance": "MEDIUM",
+  "totalGPs": 5,
+  "firstGP": 2021,
+  "circuitLength": "5.419 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 108,
+   "y2024": 81,
+   "y2025": 41,
+   "y2026": 69,
+   "avg": 75
+  },
+  "dnfs": {
+   "y2023": 3,
+   "y2024": 5,
+   "y2025": 2,
+   "y2026": 3,
+   "avg": 3.25
+  }
+ },
+ "24": {
+  "name": "Abu Dhabi",
+  "description": "Yas Marina is Formula 1's traditional season finale, a purpose-built circuit on Yas Island where the iconic Yas Viceroy hotel straddles the track and the twilight race format transitions from late-afternoon sunshine to full floodlight illumination. Significant modifications in 2021 opened up the layout and improved overtaking opportunities for what has become a fitting stage for a championship conclusion.",
+  "trackSpeed": "Medium-High",
+  "lastWinner": {
+   "name": "Max Verstappen",
+   "year": 2026,
+   "number": 3,
+   "teamColor": "#3671C6",
+   "flag": "nl"
+  },
+  "mostWinsDriver": "Max Verstappen",
+  "mostWinsDriverCount": 6,
+  "mostWinsConstructor": "Red Bull",
+  "mostWinsConstructorCount": 9,
+  "mostPolesDriver": "Lewis Hamilton and Max Verstappen",
+  "mostPolesDriverCount": 5,
+  "mostPolesConstructor": "Red Bull",
+  "mostPolesConstructorCount": 9,
+  "gridImportance": "LOW",
+  "totalGPs": 18,
+  "firstGP": 2009,
+  "circuitLength": "5.281 km",
+  "lastYear": 2026,
+  "overtakes": {
+   "y2023": 113,
+   "y2024": 96,
+   "y2025": 125,
+   "y2026": 99,
+   "avg": 108
+  },
+  "dnfs": {
+   "y2023": 0,
+   "y2024": 3,
+   "y2025": 0,
+   "y2026": 3,
+   "avg": 1.5
+  }
+ }
+}

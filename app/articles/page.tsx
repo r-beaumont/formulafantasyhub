@@ -1,15 +1,13 @@
 ﻿import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import Link from 'next/link'
 import { articles } from '@/lib/articles'
 
 export const metadata: Metadata = {
-  title: 'F1 Articles & Analysis 2026 | Formula Hub',
+  title: 'F1 Articles & Analysis 2027 | Formula Hub',
   description: 'Expert F1 Fantasy analysis, race reviews and strategy articles from Rob Beaumont — official F1 Fantasy columnist for formula1.com.',
   alternates: { canonical: 'https://formulahub.live/articles' },
   openGraph: {
-    title: 'F1 Articles & Analysis 2026',
+    title: 'F1 Articles & Analysis 2027',
     description: 'Expert F1 Fantasy analysis, race reviews and strategy articles from Rob Beaumont.',
     url: 'https://formulahub.live/articles',
     siteName: 'Formula Hub',
@@ -40,7 +38,6 @@ export default function ArticlesPage() {
 
   return (
     <>
-      <Navbar />
       <main className="mob-pad-page" style={{ position: 'relative', zIndex: 1, maxWidth: '1400px', margin: '0 auto', padding: '28px 32px 60px' }}>
 
         {/* Header */}
@@ -127,7 +124,6 @@ export default function ArticlesPage() {
         )}
 
       </main>
-      <Footer />
     </>
   )
 }

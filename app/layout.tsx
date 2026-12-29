@@ -1,8 +1,33 @@
 import type { Metadata, Viewport } from 'next'
+import { Archivo, DM_Sans } from 'next/font/google'
 import './globals.css'
+import './site-2027.css'
 import 'flag-icons/css/flag-icons.min.css'
 import { TickerDataProvider } from '@/components/RaceTicker'
 import { getTickerData } from '@/lib/tickerData'
+import Frame2027 from '@/components/frame2027/Frame2027'
+
+// The 2027 design sets headings with Archivo condensed, so the width axis has
+// to come down with the font, not just the weight.
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  weight: 'variable',
+  display: 'swap',
+  variable: '--font-archivo',
+})
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: 'variable',
+  display: 'swap',
+  variable: '--font-dm-sans',
+})
+
+// The header, nav and ticker are rendered here for every page, so pages that
+// set no revalidate of their own would freeze the current race at build time.
+// An hourly revalidate keeps the shared frame in step with the season.
+export const revalidate = 3600
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -73,11 +98,9 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
         <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="shortcut icon" href="/favicon.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -94,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <TickerDataProvider data={getTickerData()}>
-          {children}
+          <Frame2027>{children}</Frame2027>
         </TickerDataProvider>
       </body>
     </html>

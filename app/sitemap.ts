@@ -1,50 +1,36 @@
 import type { MetadataRoute } from 'next'
+import { articles } from '@/lib/articles'
 
+const BASE = 'https://formulahub.live'
+
+/** The pages in the navigation, then every published article. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://formulahub.live'
+  const now = new Date()
+
+  const pages: [string, MetadataRoute.Sitemap[number]['changeFrequency'], number][] = [
+    ['', 'daily', 1],
+    ['/race-hub', 'daily', 0.9],
+    ['/calendar', 'weekly', 0.9],
+    ['/standings', 'weekly', 0.9],
+    ['/f1-fantasy', 'weekly', 0.8],
+    ['/news', 'weekly', 0.8],
+    ['/videos', 'weekly', 0.7],
+    ['/about', 'monthly', 0.6],
+    ['/subscribe', 'monthly', 0.6],
+  ]
 
   return [
-    {
-      url: base,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    {
-      url: `${base}/race-hub`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${base}/standings`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${base}/f1-fantasy`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/articles`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/videos`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
+    ...pages.map(([path, changeFrequency, priority]) => ({
+      url: `${BASE}${path}`,
+      lastModified: now,
+      changeFrequency,
+      priority,
+    })),
+    ...articles.map(a => ({
+      url: `${BASE}/news/${a.slug}`,
+      lastModified: new Date(a.date),
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
-    },
-    {
-      url: `${base}/subscribe`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
+    })),
   ]
 }

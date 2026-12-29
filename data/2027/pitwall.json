@@ -1,0 +1,2491 @@
+{
+ "1": {
+  "lv": 3,
+  "name": "Medium",
+  "note": "Bahrain combines three long straights with slow, traction-heavy corners. Teams look for a balanced wing level that protects the rear tyres on one of the most abrasive surfaces of the season.",
+  "yr": 2025,
+  "full": "Bahrain Grand Prix",
+  "ctx": "57 laps, dry, 1 safety car",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C1",
+    "pct": 28,
+    "start": 0,
+    "long": [
+     30,
+     "Esteban Ocon"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C2",
+    "pct": 46,
+    "start": 5,
+    "long": [
+     31,
+     "Max Verstappen"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C3",
+    "pct": 26,
+    "start": 15,
+    "long": [
+     25,
+     "George Russell"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "2-stop: Soft, Medium, Medium",
+    "st": [
+     [
+      "Soft",
+      1,
+      14
+     ],
+     [
+      "Medium",
+      15,
+      32
+     ],
+     [
+      "Medium",
+      33,
+      57
+     ]
+    ],
+    "note": "Oscar Piastri won with this plan. 2 of 18 finishers used it. The first tyre change typically came on lap 12."
+   },
+   {
+    "label": "Most used",
+    "name": "2-stop: Soft, Medium, Hard",
+    "st": [
+     [
+      "Soft",
+      1,
+      10
+     ],
+     [
+      "Medium",
+      11,
+      28
+     ],
+     [
+      "Hard",
+      29,
+      57
+     ]
+    ],
+    "note": "Pierre Gasly finished 7th with this plan. 5 of 18 finishers used it, more than any other plan. The first tyre change typically came on lap 9."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      17
+     ],
+     [
+      "Medium",
+      18,
+      32
+     ],
+     [
+      "Hard",
+      33,
+      57
+     ]
+    ],
+    "note": "Charles Leclerc finished 4th with this plan. 3 of 18 finishers used it. The first tyre change typically came on lap 17."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 216.86312485390857,
+   "top": 315.0,
+   "min": 67.0,
+   "ft": 68.8907872146838,
+   "pole": "Oscar Piastri",
+   "time": "1:29.841"
+  }
+ },
+ "2": {
+  "lv": 2,
+  "name": "Medium / Low",
+  "note": "Jeddah is the fastest street circuit on the calendar, with long flat-out sections linked by quick, flowing corners. Teams trim drag for top speed, but still need confidence between the walls.",
+  "yr": 2025,
+  "full": "Saudi Arabian Grand Prix",
+  "ctx": "50 laps, dry, 1 safety car",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 67,
+    "start": 4,
+    "long": [
+     49,
+     "Esteban Ocon"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 33,
+    "start": 16,
+    "long": [
+     29,
+     "Charles Leclerc"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 0,
+    "start": 0,
+    "long": null
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      19
+     ],
+     [
+      "Hard",
+      20,
+      50
+     ]
+    ],
+    "note": "Oscar Piastri won with this plan. 13 of 18 finishers used it, more than any other plan. The first tyre change typically came on lap 20."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Hard, Medium",
+    "st": [
+     [
+      "Hard",
+      1,
+      34
+     ],
+     [
+      "Medium",
+      35,
+      50
+     ]
+    ],
+    "note": "Lando Norris finished 4th with this plan. 4 of 18 finishers used it. The first tyre change typically came on lap 34."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Hard, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      1
+     ],
+     [
+      "Hard",
+      2,
+      32
+     ],
+     [
+      "Hard",
+      33,
+      49
+     ]
+    ],
+    "note": "Jack Doohan finished 17th with this plan. No other finisher used it."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 254.61543748711253,
+   "top": 338.0,
+   "min": 88.0,
+   "ft": 82.12349976274629,
+   "pole": "Max Verstappen",
+   "time": "1:27.294"
+  }
+ },
+ "3": {
+  "lv": 4,
+  "name": "Medium / High",
+  "note": "Albert Park combines fast flowing sections with technical chicanes. Teams run medium-high downforce to balance cornering grip with straight-line speed.",
+  "yr": 2026,
+  "full": "Australian Grand Prix",
+  "ctx": "58 laps, dry, 3 virtual safety cars",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 59,
+    "start": 4,
+    "long": [
+     46,
+     "George Russell"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 28,
+    "start": 15,
+    "long": [
+     28,
+     "Lewis Hamilton"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 13,
+    "start": 2,
+    "long": [
+     24,
+     "Alex Albon"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      12
+     ],
+     [
+      "Hard",
+      13,
+      58
+     ]
+    ],
+    "note": "George Russell won with this plan. 8 of 16 finishers used it, more than any other plan. The first tyre change typically came on lap 15."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Hard, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      12
+     ],
+     [
+      "Hard",
+      13,
+      33
+     ],
+     [
+      "Soft",
+      34,
+      57
+     ]
+    ],
+    "note": "Alex Albon finished 12th with this plan. 3 of 16 finishers used it. The first tyre change typically came on lap 12."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Hard, Medium",
+    "st": [
+     [
+      "Medium",
+      1,
+      11
+     ],
+     [
+      "Hard",
+      12,
+      34
+     ],
+     [
+      "Medium",
+      35,
+      58
+     ]
+    ],
+    "note": "Lando Norris finished 5th with this plan. No other finisher used it."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 241.99291882116202,
+   "top": 327.0,
+   "min": 94.0,
+   "ft": 71.0067553019566,
+   "pole": "George Russell",
+   "time": "1:18.518",
+   "avgR": 2,
+   "topR": 14,
+   "minR": 3,
+   "ftR": 9
+  }
+ },
+ "4": {
+  "lv": 5,
+  "name": "High",
+  "note": "Suzuka's high-speed corners (Turns 1–9, 130R) demand maximum downforce. Teams typically run their highest-downforce configurations of the year here.",
+  "yr": 2026,
+  "full": "Japanese Grand Prix",
+  "ctx": "53 laps, dry, 1 safety car",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C1",
+    "pct": 55,
+    "start": 1,
+    "long": [
+     37,
+     "Lando Norris"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C2",
+    "pct": 44,
+    "start": 21,
+    "long": [
+     33,
+     "Valtteri Bottas"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C3",
+    "pct": 0,
+    "start": 0,
+    "long": [
+     1,
+     "Alex Albon"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      22
+     ],
+     [
+      "Hard",
+      23,
+      53
+     ]
+    ],
+    "note": "Kimi Antonelli won with this plan. 17 of 20 finishers used it, more than any other plan. The first tyre change typically came on lap 21."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Hard, Medium",
+    "st": [
+     [
+      "Medium",
+      1,
+      21
+     ],
+     [
+      "Hard",
+      22,
+      23
+     ],
+     [
+      "Medium",
+      24,
+      52
+     ]
+    ],
+    "note": "Fernando Alonso finished 18th with this plan. No other finisher used it."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Hard, Medium",
+    "st": [
+     [
+      "Hard",
+      1,
+      19
+     ],
+     [
+      "Medium",
+      20,
+      52
+     ]
+    ],
+    "note": "Valtteri Bottas finished 19th with this plan. No other finisher used it."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 235.47725787920433,
+   "top": 321.0,
+   "min": 74.0,
+   "ft": 70.97675354027184,
+   "pole": "Kimi Antonelli",
+   "time": "1:28.778",
+   "avgR": 8,
+   "topR": 17,
+   "minR": 11,
+   "ftR": 10
+  }
+ },
+ "5": {
+  "lv": 3,
+  "name": "Medium",
+  "note": "Shanghai has a mix of long straights and medium-speed corners. Teams target a balanced downforce setup — too much costs too much speed on the back straight.",
+  "yr": 2026,
+  "full": "Chinese Grand Prix",
+  "ctx": "56 laps, dry, 1 safety car",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C2",
+    "pct": 79,
+    "start": 9,
+    "long": [
+     47,
+     "Liam Lawson"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C3",
+    "pct": 19,
+    "start": 11,
+    "long": [
+     23,
+     "Franco Colapinto"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C4",
+    "pct": 2,
+    "start": 2,
+    "long": [
+     9,
+     "Esteban Ocon"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      10
+     ],
+     [
+      "Hard",
+      11,
+      56
+     ]
+    ],
+    "note": "Kimi Antonelli won with this plan. 10 of 15 finishers used it, more than any other plan. The first tyre change typically came on lap 10."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Hard, Medium",
+    "st": [
+     [
+      "Hard",
+      1,
+      32
+     ],
+     [
+      "Medium",
+      33,
+      55
+     ]
+    ],
+    "note": "Franco Colapinto finished 10th with this plan. 3 of 15 finishers used it. The first tyre change typically came on lap 35."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Soft, Hard, Hard",
+    "st": [
+     [
+      "Soft",
+      1,
+      1
+     ],
+     [
+      "Hard",
+      2,
+      10
+     ],
+     [
+      "Hard",
+      11,
+      56
+     ]
+    ],
+    "note": "Isack Hadjar finished 8th with this plan. No other finisher used it."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 213.1517205422315,
+   "top": 332.0,
+   "min": 68.0,
+   "ft": 69.3480503292723,
+   "pole": "Kimi Antonelli",
+   "time": "1:32.064",
+   "avgR": 14,
+   "topR": 9,
+   "minR": 17,
+   "ftR": 11
+  }
+ },
+ "6": {
+  "lv": 2,
+  "name": "Medium / Low",
+  "note": "Miami's long straights reward low downforce setups. Teams sacrifice cornering grip for straight-line speed, similar to Monza but with more medium-speed corners requiring a compromise.",
+  "yr": 2026,
+  "full": "Miami Grand Prix",
+  "ctx": "57 laps, dry, 1 safety car",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 45,
+    "start": 1,
+    "long": [
+     51,
+     "Max Verstappen"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 49,
+    "start": 21,
+    "long": [
+     41,
+     "Fernando Alonso"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 6,
+    "start": 0,
+    "long": [
+     19,
+     "Lance Stroll"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      26
+     ],
+     [
+      "Hard",
+      27,
+      57
+     ]
+    ],
+    "note": "Kimi Antonelli won with this plan. 15 of 18 finishers used it, more than any other plan. The first tyre change typically came on lap 27."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Medium, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      41
+     ],
+     [
+      "Soft",
+      42,
+      56
+     ]
+    ],
+    "note": "Fernando Alonso finished 15th with this plan. No other finisher used it."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Soft, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      21
+     ],
+     [
+      "Soft",
+      22,
+      37
+     ],
+     [
+      "Soft",
+      38,
+      56
+     ]
+    ],
+    "note": "Lance Stroll finished 17th with this plan. No other finisher used it."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 221.90938290166062,
+   "top": 343.0,
+   "min": 69.0,
+   "ft": 68.04351975483385,
+   "pole": "Kimi Antonelli",
+   "time": "1:27.798",
+   "avgR": 11,
+   "topR": 3,
+   "minR": 16,
+   "ftR": 13
+  }
+ },
+ "7": {
+  "lv": 2,
+  "name": "Medium / Low",
+  "note": "The Circuit Gilles Villeneuve features long straights connected by heavy braking zones and low-speed chicanes. Teams prioritise aerodynamic efficiency and straight-line top speed over maximum cornering grip, running medium-low downforce configurations.",
+  "yr": 2026,
+  "full": "Canadian Grand Prix",
+  "ctx": "68 laps, damp start, 3 virtual safety cars",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 6,
+    "start": 0,
+    "long": [
+     37,
+     "Franco Colapinto"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 51,
+    "start": 4,
+    "long": [
+     48,
+     "Gabriel Bortoleto"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 42,
+    "start": 11,
+    "long": [
+     37,
+     "Liam Lawson"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Soft, Medium",
+    "st": [
+     [
+      "Soft",
+      1,
+      31
+     ],
+     [
+      "Medium",
+      32,
+      68
+     ]
+    ],
+    "note": "Kimi Antonelli won with this plan. 5 of 16 finishers used it, more than any other plan. The first tyre change typically came on lap 31."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      30
+     ],
+     [
+      "Hard",
+      31,
+      67
+     ]
+    ],
+    "note": "Franco Colapinto finished 6th with this plan. 2 of 16 finishers used it. The first tyre change typically came on lap 30."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Intermediate, Soft, Medium",
+    "st": [
+     [
+      "Intermediate",
+      1,
+      2
+     ],
+     [
+      "Soft",
+      3,
+      20
+     ],
+     [
+      "Medium",
+      21,
+      66
+     ]
+    ],
+    "note": "Nico Hülkenberg finished 12th with this plan. 2 of 16 finishers used it. The first tyre change typically came on lap 2."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 216.31348342472924,
+   "top": 332.0,
+   "min": 60.0,
+   "ft": 73.77658544102093,
+   "pole": "George Russell",
+   "time": "1:12.578",
+   "avgR": 12,
+   "topR": 10,
+   "minR": 21,
+   "ftR": 5
+  }
+ },
+ "8": {
+  "lv": 5,
+  "name": "Maximum",
+  "note": "Monaco demands the highest downforce levels of the season. The FIA removed straight mode here in 2026, so cars ran in their high-downforce state for the whole lap.",
+  "yr": 2026,
+  "full": "Monaco Grand Prix",
+  "ctx": "78 laps, dry, 3 safety cars, 1 red flag",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 27,
+    "start": 0,
+    "long": [
+     50,
+     "Esteban Ocon"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 45,
+    "start": 19,
+    "long": [
+     59,
+     "Arvid Lindblad"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 28,
+    "start": 3,
+    "long": [
+     55,
+     "Fernando Alonso"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "2-stop: Medium, Hard, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      37
+     ],
+     [
+      "Hard",
+      38,
+      61
+     ],
+     [
+      "Soft",
+      62,
+      78
+     ]
+    ],
+    "note": "Kimi Antonelli won with this plan. 9 of 16 finishers used it, more than any other plan. The first tyre change typically came on lap 32."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Medium, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      44
+     ],
+     [
+      "Soft",
+      45,
+      78
+     ]
+    ],
+    "note": "Liam Lawson finished 5th with this plan. 4 of 16 finishers used it. The first tyre change typically came on lap 48."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Soft, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      3
+     ],
+     [
+      "Soft",
+      4,
+      58
+     ],
+     [
+      "Soft",
+      59,
+      78
+     ]
+    ],
+    "note": "Fernando Alonso finished 10th with this plan. No other finisher used it."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 166.73189823874756,
+   "top": 289.0,
+   "min": 44.0,
+   "ft": 51.82418608776827,
+   "pole": "Kimi Antonelli",
+   "time": "1:12.051",
+   "avgR": 22,
+   "topR": 22,
+   "minR": 22,
+   "ftR": 22
+  }
+ },
+ "10": {
+  "lv": 4,
+  "name": "Medium / High",
+  "note": "Silverstone's high-speed corners — particularly Copse, Maggotts and Becketts — demand strong aerodynamic downforce. Teams run medium-high wings with specific attention to front-end stability through the complex.",
+  "yr": 2026,
+  "full": "British Grand Prix",
+  "ctx": "52 laps, dry, 1 safety car, 2 virtual safety cars",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C1",
+    "pct": 41,
+    "start": 0,
+    "long": [
+     34,
+     "Oscar Piastri"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C2",
+    "pct": 50,
+    "start": 22,
+    "long": [
+     35,
+     "Kimi Antonelli"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C3",
+    "pct": 10,
+    "start": 0,
+    "long": [
+     12,
+     "Alex Albon"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "2-stop: Medium, Hard, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      25
+     ],
+     [
+      "Hard",
+      26,
+      48
+     ],
+     [
+      "Soft",
+      49,
+      52
+     ]
+    ],
+    "note": "Charles Leclerc won with this plan. 14 of 20 finishers used it, more than any other plan. The first tyre change typically came on lap 23."
+   },
+   {
+    "label": "Alternative",
+    "name": "3-stop: Medium, Hard, Medium, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      28
+     ],
+     [
+      "Hard",
+      29,
+      38
+     ],
+     [
+      "Medium",
+      39,
+      48
+     ],
+     [
+      "Soft",
+      49,
+      52
+     ]
+    ],
+    "note": "Lando Norris finished 4th with this plan. 3 of 20 finishers used it. The first tyre change typically came on lap 19."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Hard, Medium",
+    "st": [
+     [
+      "Medium",
+      1,
+      23
+     ],
+     [
+      "Hard",
+      24,
+      34
+     ],
+     [
+      "Medium",
+      35,
+      52
+     ]
+    ],
+    "note": "George Russell finished 2nd with this plan. 2 of 20 finishers used it. The first tyre change typically came on lap 20."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 240.6918545925026,
+   "top": 317.0,
+   "min": 87.0,
+   "ft": 76.03256977405859,
+   "pole": "Kimi Antonelli",
+   "time": "1:28.111",
+   "avgR": 4,
+   "topR": 19,
+   "minR": 7,
+   "ftR": 3
+  }
+ },
+ "11": {
+  "lv": 2,
+  "name": "Medium / Low",
+  "note": "The Red Bull Ring's short lap and powerful straights reward low downforce setups. The fast Turn 3 and Turn 6 sweepers require enough wing to generate confidence, but teams typically compromise in favour of straight-line speed.",
+  "yr": 2026,
+  "full": "Austrian Grand Prix",
+  "ctx": "71 laps, dry, 2 virtual safety cars",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 46,
+    "start": 0,
+    "long": [
+     36,
+     "Esteban Ocon"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 43,
+    "start": 20,
+    "long": [
+     27,
+     "Gabriel Bortoleto"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 11,
+    "start": 2,
+    "long": [
+     25,
+     "Fernando Alonso"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "2-stop: Medium, Hard, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      19
+     ],
+     [
+      "Hard",
+      20,
+      43
+     ],
+     [
+      "Hard",
+      44,
+      71
+     ]
+    ],
+    "note": "George Russell won with this plan. 5 of 18 finishers used it, more than any other plan. The first tyre change typically came on lap 19."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      18
+     ],
+     [
+      "Medium",
+      19,
+      40
+     ],
+     [
+      "Hard",
+      41,
+      71
+     ]
+    ],
+    "note": "Isack Hadjar finished 6th with this plan. 4 of 18 finishers used it. The first tyre change typically came on lap 18."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Hard, Medium",
+    "st": [
+     [
+      "Medium",
+      1,
+      19
+     ],
+     [
+      "Hard",
+      20,
+      45
+     ],
+     [
+      "Medium",
+      46,
+      70
+     ]
+    ],
+    "note": "Liam Lawson finished 9th with this plan. 4 of 18 finishers used it. The first tyre change typically came on lap 19."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 235.56032852842858,
+   "top": 329.0,
+   "min": 71.0,
+   "ft": 68.47081484791389,
+   "pole": "George Russell",
+   "time": "1:06.113",
+   "avgR": 7,
+   "topR": 13,
+   "minR": 12,
+   "ftR": 12
+  }
+ },
+ "12": {
+  "lv": 1,
+  "name": "Low",
+  "note": "Spa-Francorchamps features the longest straight in F1 (Kemmel Straight) and fast sweeping sections like Eau Rouge/Raidillon. Teams run their lowest downforce levels — similar to Monza — prioritising top speed over cornering, while balancing mechanical grip for the technical Sector 3.",
+  "yr": 2026,
+  "full": "Belgian Grand Prix",
+  "ctx": "44 laps, dry, 1 safety car, 2 virtual safety cars",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C2",
+    "pct": 64,
+    "start": 5,
+    "long": [
+     31,
+     "Valtteri Bottas"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C3",
+    "pct": 26,
+    "start": 15,
+    "long": [
+     20,
+     "Charles Leclerc"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C4",
+    "pct": 10,
+    "start": 2,
+    "long": [
+     26,
+     "Kimi Antonelli"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Medium, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      18
+     ],
+     [
+      "Soft",
+      19,
+      44
+     ]
+    ],
+    "note": "Kimi Antonelli won with this plan. No other finisher used it."
+   },
+   {
+    "label": "Most used",
+    "name": "1-stop: Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      20
+     ],
+     [
+      "Hard",
+      21,
+      44
+     ]
+    ],
+    "note": "Charles Leclerc finished 2nd with this plan. 11 of 19 finishers used it, more than any other plan. The first tyre change typically came on lap 18."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Hard, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      1
+     ],
+     [
+      "Hard",
+      2,
+      20
+     ],
+     [
+      "Hard",
+      21,
+      44
+     ]
+    ],
+    "note": "Oliver Bearman finished 14th with this plan. 2 of 19 finishers used it. The first tyre change typically came on lap 1."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 241.60749705349699,
+   "top": 336.0,
+   "min": 75.0,
+   "ft": 79.85029123805883,
+   "pole": "Kimi Antonelli",
+   "time": "1:44.361",
+   "avgR": 3,
+   "topR": 7,
+   "minR": 9,
+   "ftR": 2
+  }
+ },
+ "13": {
+  "lv": 5,
+  "name": "High",
+  "note": "The Hungaroring is one of the most twisty circuits on the calendar — a tight, technical layout with almost no long straight. Teams run maximum downforce to optimise cornering grip through the slow-speed sections. Overtaking without a significant pace advantage is nearly impossible.",
+  "yr": 2026,
+  "full": "Hungarian Grand Prix",
+  "ctx": "70 laps, dry, 1 virtual safety car",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 47,
+    "start": 0,
+    "long": [
+     49,
+     "Arvid Lindblad"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 28,
+    "start": 16,
+    "long": [
+     29,
+     "Lance Stroll"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 24,
+    "start": 6,
+    "long": [
+     34,
+     "Fernando Alonso"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "3-stop: Medium, Hard, Hard, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      17
+     ],
+     [
+      "Hard",
+      18,
+      39
+     ],
+     [
+      "Hard",
+      40,
+      56
+     ],
+     [
+      "Soft",
+      57,
+      70
+     ]
+    ],
+    "note": "Lando Norris won with this plan. 2 of 19 finishers used it. The first tyre change typically came on lap 16."
+   },
+   {
+    "label": "Most used",
+    "name": "2-stop: Medium, Hard, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      22
+     ],
+     [
+      "Hard",
+      23,
+      53
+     ],
+     [
+      "Hard",
+      54,
+      70
+     ]
+    ],
+    "note": "Kimi Antonelli finished 3rd with this plan. 6 of 19 finishers used it, more than any other plan. The first tyre change typically came on lap 20."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Hard, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      14
+     ],
+     [
+      "Hard",
+      15,
+      41
+     ],
+     [
+      "Soft",
+      42,
+      70
+     ]
+    ],
+    "note": "Max Verstappen finished 2nd with this plan. 4 of 19 finishers used it. The first tyre change typically came on lap 20."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 204.27681427849808,
+   "top": 331.0,
+   "min": 92.0,
+   "ft": 54.5390618123396,
+   "pole": "Lando Norris",
+   "time": "1:17.207",
+   "avgR": 19,
+   "topR": 11,
+   "minR": 5,
+   "ftR": 21
+  }
+ },
+ "14": {
+  "lv": 1,
+  "name": "Low",
+  "note": "Monza is the fastest circuit of the season and the ultimate low-downforce track. Teams run extreme low-drag set-ups to maximise top speed on the long straights.",
+  "yr": 2026,
+  "full": "Italian Grand Prix",
+  "ctx": "53 laps, dry, 1 safety car, 1 virtual safety car, 1 red flag",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 51,
+    "start": 3,
+    "long": [
+     50,
+     "George Russell"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 40,
+    "start": 9,
+    "long": [
+     50,
+     "Lewis Hamilton"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 10,
+    "start": 10,
+    "long": [
+     24,
+     "Sergio Pérez"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Hard, Medium, Medium",
+    "st": [
+     [
+      "Hard",
+      1,
+      3
+     ],
+     [
+      "Medium",
+      4,
+      28
+     ],
+     [
+      "Medium",
+      29,
+      53
+     ]
+    ],
+    "note": "Kimi Antonelli won with this plan. No other finisher used it. One change was made under the red flag, without a pit stop."
+   },
+   {
+    "label": "Most used",
+    "name": "No pit stops: Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      3
+     ],
+     [
+      "Hard",
+      4,
+      53
+     ]
+    ],
+    "note": "George Russell finished 2nd with this plan. 6 of 19 finishers used it, more than any other plan. The first tyre change typically came on lap 3. One change was made under the red flag, without a pit stop."
+   },
+   {
+    "label": "Alternative",
+    "name": "No pit stops: Soft, Medium",
+    "st": [
+     [
+      "Soft",
+      1,
+      3
+     ],
+     [
+      "Medium",
+      4,
+      53
+     ]
+    ],
+    "note": "Lewis Hamilton finished 6th with this plan. 3 of 19 finishers used it. The first tyre change typically came on lap 3. One change was made under the red flag, without a pit stop."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 254.99229697014158,
+   "top": 342.0,
+   "min": 71.0,
+   "ft": 84.14849600210633,
+   "pole": "Pierre Gasly",
+   "time": "1:21.786",
+   "avgR": 1,
+   "topR": 4,
+   "minR": 13,
+   "ftR": 1
+  }
+ },
+ "15": {
+  "lv": 4,
+  "name": "Medium / High",
+  "note": "The Madring mixes long straights with twisty, medium-speed corners and the banked Turn 12. Teams moved from low-drag Monza wings to higher-downforce versions for its 2026 debut.",
+  "yr": 2026,
+  "full": "Spanish Grand Prix",
+  "ctx": "57 laps, dry, 1 virtual safety car",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C2",
+    "pct": 76,
+    "start": 12,
+    "long": [
+     55,
+     "Pierre Gasly"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C3",
+    "pct": 16,
+    "start": 7,
+    "long": [
+     20,
+     "Yuki Tsunoda"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C4",
+    "pct": 8,
+    "start": 3,
+    "long": [
+     23,
+     "Fernando Alonso"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      14
+     ],
+     [
+      "Hard",
+      15,
+      57
+     ]
+    ],
+    "note": "Kimi Antonelli won with this plan. 6 of 18 finishers used it, more than any other plan. The first tyre change typically came on lap 14."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Hard, Soft",
+    "st": [
+     [
+      "Hard",
+      1,
+      48
+     ],
+     [
+      "Soft",
+      49,
+      57
+     ]
+    ],
+    "note": "Charles Leclerc finished 4th with this plan. 3 of 18 finishers used it. The first tyre change typically came on lap 48."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Hard, Medium",
+    "st": [
+     [
+      "Hard",
+      1,
+      44
+     ],
+     [
+      "Medium",
+      45,
+      57
+     ]
+    ],
+    "note": "Liam Lawson finished 6th with this plan. 3 of 18 finishers used it. The first tyre change typically came on lap 42."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 212.33664401463673,
+   "top": 334.0,
+   "min": 81.0,
+   "ft": 62.46865258752882,
+   "pole": "Lando Norris",
+   "time": "1:31.824",
+   "avgR": 15,
+   "topR": 8,
+   "minR": 8,
+   "ftR": 18
+  }
+ },
+ "16": {
+  "lv": 1,
+  "name": "Low",
+  "note": "Baku combines the longest straight in F1 (2.2km) with an ultra-tight castle section. Teams run minimum downforce for top speed on the straight while adding enough mechanical grip for the slow Sector 2 corners. The wall proximity and safety car frequency make this one of the most unpredictable rounds of the year.",
+  "yr": 2026,
+  "full": "Azerbaijan Grand Prix",
+  "ctx": "51 laps, dry, 2 safety cars",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 0,
+    "start": 0,
+    "long": null
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 48,
+    "start": 12,
+    "long": [
+     32,
+     "Nico Hülkenberg"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 52,
+    "start": 10,
+    "long": [
+     31,
+     "Isack Hadjar"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "2-stop: Medium, Soft, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      31
+     ],
+     [
+      "Soft",
+      32,
+      36
+     ],
+     [
+      "Soft",
+      37,
+      51
+     ]
+    ],
+    "note": "George Russell won with this plan. 8 of 16 finishers used it, more than any other plan. The first tyre change typically came on lap 30."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Soft, Medium, Medium",
+    "st": [
+     [
+      "Soft",
+      1,
+      31
+     ],
+     [
+      "Medium",
+      32,
+      36
+     ],
+     [
+      "Medium",
+      37,
+      51
+     ]
+    ],
+    "note": "Isack Hadjar finished 3rd with this plan. 6 of 16 finishers used it. The first tyre change typically came on lap 31."
+   },
+   {
+    "label": "Alternative",
+    "name": "3-stop: Medium, Soft, Soft, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      20
+     ],
+     [
+      "Soft",
+      21,
+      30
+     ],
+     [
+      "Soft",
+      31,
+      36
+     ],
+     [
+      "Soft",
+      37,
+      51
+     ]
+    ],
+    "note": "Carlos Sainz finished 10th with this plan. No other finisher used it."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 210.7836061096697,
+   "top": 331.0,
+   "min": 71.0,
+   "ft": 72.80797117909292,
+   "pole": "George Russell",
+   "time": "1:42.526",
+   "avgR": 17,
+   "topR": 12,
+   "minR": 14,
+   "ftR": 7
+  }
+ },
+ "18": {
+  "lv": 5,
+  "name": "High",
+  "note": "Marina Bay is the slowest and most physically demanding street circuit on the calendar. The constant acceleration and braking through over 23 corners requires high downforce for mechanical stability. Tyre temperatures are hard to manage in Singapore's extreme heat and humidity.",
+  "yr": 2026,
+  "full": "Singapore Grand Prix",
+  "ctx": "62 laps, dry, 2 virtual safety cars",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 0,
+    "start": 0,
+    "long": null
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 44,
+    "start": 10,
+    "long": [
+     39,
+     "George Russell"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 56,
+    "start": 12,
+    "long": [
+     44,
+     "Lewis Hamilton"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Soft, Medium",
+    "st": [
+     [
+      "Soft",
+      1,
+      32
+     ],
+     [
+      "Medium",
+      33,
+      62
+     ]
+    ],
+    "note": "Max Verstappen won with this plan. 7 of 19 finishers used it, more than any other plan. The first tyre change typically came on lap 32."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Medium, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      18
+     ],
+     [
+      "Soft",
+      19,
+      62
+     ]
+    ],
+    "note": "Lewis Hamilton finished 6th with this plan. 7 of 19 finishers used it. The first tyre change typically came on lap 29."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Soft, Medium, Soft",
+    "st": [
+     [
+      "Soft",
+      1,
+      24
+     ],
+     [
+      "Medium",
+      25,
+      39
+     ],
+     [
+      "Soft",
+      40,
+      62
+     ]
+    ],
+    "note": "Charles Leclerc finished 2nd with this plan. 4 of 19 finishers used it. The first tyre change typically came on lap 23."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 194.1186127192934,
+   "top": 308.0,
+   "min": 63.0,
+   "ft": 58.621478724654345,
+   "pole": "Max Verstappen",
+   "time": "1:31.373",
+   "avgR": 21,
+   "topR": 21,
+   "minR": 19,
+   "ftR": 19
+  }
+ },
+ "19": {
+  "lv": 4,
+  "name": "Medium / High",
+  "note": "COTA features an iconic sequence of high-speed corners (Turn 1, Turns 3–5, the back straight complex) that demand strong downforce. The bumpy surface adds to mechanical grip requirements. Teams run medium-high wing levels similar to Silverstone.",
+  "yr": 2026,
+  "full": "United States Grand Prix",
+  "ctx": "56 laps, dry, 2 virtual safety cars",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C2",
+    "pct": 43,
+    "start": 2,
+    "long": [
+     41,
+     "Oscar Piastri"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C3",
+    "pct": 17,
+    "start": 5,
+    "long": [
+     25,
+     "Max Verstappen"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C4",
+    "pct": 39,
+    "start": 15,
+    "long": [
+     29,
+     "Nico Hülkenberg"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Medium, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      24
+     ],
+     [
+      "Hard",
+      25,
+      56
+     ]
+    ],
+    "note": "Kimi Antonelli won with this plan. 4 of 19 finishers used it. The first tyre change typically came on lap 19."
+   },
+   {
+    "label": "Most used",
+    "name": "1-stop: Soft, Hard",
+    "st": [
+     [
+      "Soft",
+      1,
+      25
+     ],
+     [
+      "Hard",
+      26,
+      56
+     ]
+    ],
+    "note": "Isack Hadjar finished 6th with this plan. 6 of 19 finishers used it, more than any other plan. The first tyre change typically came on lap 24."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Soft, Medium, Hard",
+    "st": [
+     [
+      "Soft",
+      1,
+      15
+     ],
+     [
+      "Medium",
+      16,
+      39
+     ],
+     [
+      "Hard",
+      40,
+      56
+     ]
+    ],
+    "note": "Charles Leclerc finished 2nd with this plan. 2 of 19 finishers used it. The first tyre change typically came on lap 14."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 211.057584941777,
+   "top": 341.0,
+   "min": 75.0,
+   "ft": 66.50258475529864,
+   "pole": "Kimi Antonelli",
+   "time": "1:34.035",
+   "avgR": 16,
+   "topR": 6,
+   "minR": 10,
+   "ftR": 16
+  }
+ },
+ "20": {
+  "lv": 5,
+  "name": "High",
+  "note": "Mexico City sits at 2,285m, where the thin air strips away downforce. Teams run some of their biggest wings of the season, yet the cars still reach some of the highest top speeds.",
+  "yr": 2026,
+  "full": "Mexico City Grand Prix",
+  "ctx": "71 laps, dry, 3 safety cars, 1 virtual safety car, 1 red flag",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 0,
+    "start": 0,
+    "long": null
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 26,
+    "start": 6,
+    "long": [
+     38,
+     "Gabriel Bortoleto"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 74,
+    "start": 16,
+    "long": [
+     43,
+     "Kimi Antonelli"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Medium, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      27
+     ],
+     [
+      "Soft",
+      28,
+      71
+     ]
+    ],
+    "note": "Max Verstappen won with this plan. 3 of 17 finishers used it. The first tyre change typically came on lap 34."
+   },
+   {
+    "label": "Most used",
+    "name": "2-stop: Soft, Medium, Soft",
+    "st": [
+     [
+      "Soft",
+      1,
+      28
+     ],
+     [
+      "Medium",
+      29,
+      44
+     ],
+     [
+      "Soft",
+      45,
+      71
+     ]
+    ],
+    "note": "Lewis Hamilton finished 2nd with this plan. 8 of 17 finishers used it, more than any other plan. The first tyre change typically came on lap 27."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Soft, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      11
+     ],
+     [
+      "Soft",
+      12,
+      42
+     ],
+     [
+      "Soft",
+      43,
+      71
+     ]
+    ],
+    "note": "Liam Lawson finished 7th with this plan. 2 of 17 finishers used it. The first tyre change typically came on lap 21."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 202.5041168936404,
+   "top": 350.0,
+   "min": 63.0,
+   "ft": 57.7513760203271,
+   "pole": "Lewis Hamilton",
+   "time": "1:16.514",
+   "avgR": 20,
+   "topR": 2,
+   "minR": 20,
+   "ftR": 20
+  }
+ },
+ "21": {
+  "lv": 4,
+  "name": "Medium / High",
+  "note": "Interlagos is a short, anti-clockwise circuit with a compact layout and multiple high-speed sections. Teams run medium-high downforce — the Senna S and the final Juncao complex demand strong mechanical grip. Unpredictable weather and the Sprint weekend format add strategic complexity.",
+  "yr": 2026,
+  "full": "São Paulo Grand Prix",
+  "ctx": "71 laps, rain affected, no safety cars",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 0,
+    "start": 0,
+    "long": null
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 0,
+    "start": 0,
+    "long": null
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 64,
+    "start": 0,
+    "long": [
+     45,
+     "George Russell"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "3-stop: Intermediate, Soft, Soft, Intermediate",
+    "st": [
+     [
+      "Intermediate",
+      1,
+      16
+     ],
+     [
+      "Soft",
+      17,
+      49
+     ],
+     [
+      "Soft",
+      50,
+      62
+     ],
+     [
+      "Intermediate",
+      63,
+      71
+     ]
+    ],
+    "note": "Lando Norris won with this plan. 17 of 20 finishers used it, more than any other plan. The first tyre change typically came on lap 16."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Intermediate, Soft, Intermediate",
+    "st": [
+     [
+      "Intermediate",
+      1,
+      16
+     ],
+     [
+      "Soft",
+      17,
+      61
+     ],
+     [
+      "Intermediate",
+      62,
+      71
+     ]
+    ],
+    "note": "George Russell finished 4th with this plan. 3 of 20 finishers used it. The first tyre change typically came on lap 16."
+   }
+  ],
+  "wetq": true,
+  "aero": {
+   "avg": 177.34537555733397,
+   "top": 295.0,
+   "min": 65.0,
+   "ft": 42.6001902981501,
+   "pole": "Lando Norris",
+   "time": "1:27.470"
+  }
+ },
+ "22": {
+  "lv": 1,
+  "name": "Low",
+  "note": "The Las Vegas Strip Circuit features three long straights — including a 1.9km blast down Las Vegas Boulevard. Teams run minimum downforce configurations similar to Monza and Baku. Cold overnight temperatures (often 10–15°C at race time) present unique tyre warming challenges and require careful compound selection.",
+  "yr": 2026,
+  "full": "Las Vegas Grand Prix",
+  "ctx": "50 laps, dry, 1 safety car",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 0,
+    "start": 0,
+    "long": null
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 47,
+    "start": 3,
+    "long": [
+     31,
+     "Max Verstappen"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 53,
+    "start": 19,
+    "long": [
+     33,
+     "Liam Lawson"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "1-stop: Soft, Medium",
+    "st": [
+     [
+      "Soft",
+      1,
+      19
+     ],
+     [
+      "Medium",
+      20,
+      50
+     ]
+    ],
+    "note": "Max Verstappen won with this plan. 13 of 19 finishers used it, more than any other plan. The first tyre change typically came on lap 19."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Medium, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      19
+     ],
+     [
+      "Soft",
+      20,
+      50
+     ]
+    ],
+    "note": "Kimi Antonelli finished 4th with this plan. 3 of 19 finishers used it. The first tyre change typically came on lap 19."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Soft, Medium, Soft",
+    "st": [
+     [
+      "Soft",
+      1,
+      19
+     ],
+     [
+      "Medium",
+      20,
+      26
+     ],
+     [
+      "Soft",
+      27,
+      50
+     ]
+    ],
+    "note": "Isack Hadjar finished 15th with this plan. 3 of 19 finishers used it. The first tyre change typically came on lap 19."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 237.7557432396451,
+   "top": 351.0,
+   "min": 89.0,
+   "ft": 75.53976276902985,
+   "pole": "Kimi Antonelli",
+   "time": "1:33.893",
+   "avgR": 6,
+   "topR": 1,
+   "minR": 6,
+   "ftR": 4
+  }
+ },
+ "23": {
+  "lv": 4,
+  "name": "Medium / High",
+  "note": "Lusail is a high-speed, flowing circuit with sweeping corners that generate intense lateral loads. Teams run medium-high downforce for the sustained high-speed sections. The combination of extreme heat, abrasive asphalt and high energy demands makes Qatar one of the most tyre-destructive rounds of the year.",
+  "yr": 2026,
+  "full": "Qatar Grand Prix",
+  "ctx": "57 laps, dry, 1 virtual safety car",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C1",
+    "pct": 63,
+    "start": 2,
+    "long": [
+     27,
+     "Lando Norris"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C2",
+    "pct": 37,
+    "start": 20,
+    "long": [
+     26,
+     "Gabriel Bortoleto"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C3",
+    "pct": 0,
+    "start": 0,
+    "long": null
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "2-stop: Medium, Hard, Hard",
+    "st": [
+     [
+      "Medium",
+      1,
+      11
+     ],
+     [
+      "Hard",
+      12,
+      35
+     ],
+     [
+      "Hard",
+      36,
+      57
+     ]
+    ],
+    "note": "Kimi Antonelli won with this plan. 11 of 19 finishers used it, more than any other plan. The first tyre change typically came on lap 11."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Hard, Medium",
+    "st": [
+     [
+      "Medium",
+      1,
+      11
+     ],
+     [
+      "Hard",
+      12,
+      33
+     ],
+     [
+      "Medium",
+      34,
+      57
+     ]
+    ],
+    "note": "Oscar Piastri finished 3rd with this plan. 5 of 19 finishers used it. The first tyre change typically came on lap 10."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Hard, Hard, Medium",
+    "st": [
+     [
+      "Hard",
+      1,
+      27
+     ],
+     [
+      "Hard",
+      28,
+      46
+     ],
+     [
+      "Medium",
+      47,
+      56
+     ]
+    ],
+    "note": "Franco Colapinto finished 13th with this plan. 2 of 19 finishers used it. The first tyre change typically came on lap 24."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 238.79551992165983,
+   "top": 327.0,
+   "min": 100.0,
+   "ft": 72.6426243036447,
+   "pole": "George Russell",
+   "time": "1:21.695",
+   "avgR": 5,
+   "topR": 15,
+   "minR": 2,
+   "ftR": 8
+  }
+ },
+ "24": {
+  "lv": 2,
+  "name": "Medium / Low",
+  "note": "Yas Marina combines long straights with a flowing final sector. Teams run medium-low downforce to balance top speed on the straights with enough grip for the technical sectors. The season finale atmosphere and cooler evening temperatures make this a unique setup challenge.",
+  "yr": 2026,
+  "full": "Abu Dhabi Grand Prix",
+  "ctx": "58 laps, dry, 2 virtual safety cars",
+  "compounds": [
+   {
+    "name": "Hard",
+    "code": "C3",
+    "pct": 2,
+    "start": 0,
+    "long": [
+     20,
+     "Franco Colapinto"
+    ]
+   },
+   {
+    "name": "Medium",
+    "code": "C4",
+    "pct": 36,
+    "start": 4,
+    "long": [
+     42,
+     "Pierre Gasly"
+    ]
+   },
+   {
+    "name": "Soft",
+    "code": "C5",
+    "pct": 62,
+    "start": 18,
+    "long": [
+     34,
+     "Oscar Piastri"
+    ]
+   }
+  ],
+  "strategies": [
+   {
+    "label": "Winning strategy",
+    "name": "2-stop: Soft, Medium, Soft",
+    "st": [
+     [
+      "Soft",
+      1,
+      14
+     ],
+     [
+      "Medium",
+      15,
+      34
+     ],
+     [
+      "Soft",
+      35,
+      58
+     ]
+    ],
+    "note": "Max Verstappen won with this plan. 12 of 19 finishers used it, more than any other plan. The first tyre change typically came on lap 18."
+   },
+   {
+    "label": "Alternative",
+    "name": "1-stop: Soft, Medium",
+    "st": [
+     [
+      "Soft",
+      1,
+      34
+     ],
+     [
+      "Medium",
+      35,
+      58
+     ]
+    ],
+    "note": "Oscar Piastri finished 2nd with this plan. 4 of 19 finishers used it. The first tyre change typically came on lap 26."
+   },
+   {
+    "label": "Alternative",
+    "name": "2-stop: Medium, Soft, Soft",
+    "st": [
+     [
+      "Medium",
+      1,
+      15
+     ],
+     [
+      "Soft",
+      16,
+      42
+     ],
+     [
+      "Soft",
+      43,
+      57
+     ]
+    ],
+    "note": "Alex Albon finished 17th with this plan. 2 of 19 finishers used it. The first tyre change typically came on lap 15."
+   }
+  ],
+  "wetq": false,
+  "aero": {
+   "avg": 226.44718662156365,
+   "top": 323.0,
+   "min": 68.0,
+   "ft": 73.36146998787598,
+   "pole": "Isack Hadjar",
+   "time": "1:23.956",
+   "avgR": 9,
+   "topR": 16,
+   "minR": 18,
+   "ftR": 6
+  }
+ }
+}

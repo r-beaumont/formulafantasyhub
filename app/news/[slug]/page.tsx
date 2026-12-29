@@ -2,11 +2,10 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import ShareBar from '@/components/ShareBar'
 import Flag from '@/components/ui/Flag'
-import { categoryTagStyle, typeTagStyle, FALLBACK_THUMBNAIL } from '@/components/news/shared'
+import { categoryTagStyle, typeTagStyle } from '@/components/news/shared'
+import { thumbPath } from '@/lib/articles2027'
 import { articles, getArticleBySlug } from '@/lib/articles'
 
 export function generateStaticParams() {
@@ -120,7 +119,6 @@ export default function NewsArticlePage({ params }: { params: { slug: string } }
 
   return (
     <>
-      <Navbar />
       <main style={{ position: 'relative', zIndex: 1 }}>
         <div className="mob-pad-article" style={{ maxWidth: '760px', margin: '0 auto', padding: '40px 32px 80px' }}>
 
@@ -150,7 +148,7 @@ export default function NewsArticlePage({ params }: { params: { slug: string } }
 
           {/* Hero image */}
           <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', borderRadius: '14px', overflow: 'hidden', marginBottom: '24px' }}>
-            <Image src={article.thumbnailImage ?? FALLBACK_THUMBNAIL} alt="" fill style={{ objectFit: 'cover' }} priority />
+            <Image src={thumbPath(article.thumbnailImage)} alt="" fill style={{ objectFit: 'cover' }} priority />
             <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 1 }}>
               {isHeroFlag
                 ? <Flag code={article.thumbnailIcon} size={64} />
@@ -180,7 +178,7 @@ export default function NewsArticlePage({ params }: { params: { slug: string } }
                     <Link key={a.slug} href={`/news/${a.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
                       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden' }}>
                         <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9' }}>
-                          <Image src={a.thumbnailImage ?? FALLBACK_THUMBNAIL} alt="" fill loading="lazy" style={{ objectFit: 'cover' }} />
+                          <Image src={thumbPath(a.thumbnailImage)} alt="" fill loading="lazy" style={{ objectFit: 'cover' }} />
                           <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 1 }}>
                             {isFlag
                               ? <Flag code={a.thumbnailIcon} size={22} />
@@ -204,7 +202,6 @@ export default function NewsArticlePage({ params }: { params: { slug: string } }
 
         </div>
       </main>
-      <Footer />
     </>
   )
 }

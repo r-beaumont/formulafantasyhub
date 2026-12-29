@@ -18,10 +18,11 @@ Rob Beaumont is the official F1 Fantasy columnist for formula1.com and a leading
 ## TECH STACK
 
 - Framework: Next.js 14 with TypeScript
-- Styling: Inline styles only — no Tailwind classes anywhere
+- Styling: `app/site-2027.css` is the stylesheet for the 2027 design — every rule in it is scoped under the `.fh27` wrapper. Pages still on the 2026 design keep their inline styles. Never use Tailwind classes anywhere
 - Hosting: Vercel (watches main branch)
 - Version control: GitHub
 - Shared components: `components/ui/CardHeader.tsx`, `components/ui/Flag.tsx`, `components/racehub/CircuitMap.tsx` (mode `"draw"` for Race Hub, `"loop"` for Home)
+- Shared page frame (2027): `components/frame2027/Frame2027.tsx` renders the header, nav, ticker and footer and is applied once in `app/layout.tsx`. Pages must not render their own header or footer
 
 ---
 
@@ -30,7 +31,7 @@ Rob Beaumont is the official F1 Fantasy columnist for formula1.com and a leading
 - Background: #080C10
 - Card surface: #0E1318
 - Red accent: #E8002D
-- Fonts: Bebas Neue (headings), DM Sans (body), JetBrains Mono (numbers and data)
+- Fonts: Archivo (headings and numbers, loaded with the `wdth` axis so headings render condensed) and DM Sans (body), both loaded with `next/font/google` in `app/layout.tsx` and used through `var(--font-archivo)` and `var(--font-dm-sans)`. Bebas Neue and JetBrains Mono remain only for pages still on the 2026 design
 - Chip colours: 3x Boost #00C851 | Limitless #00A8FF | No Negative #9B59B6 | Wildcard #E8002D | Autopilot #00E5CC | Final Fix #FFD700
 - Team-colour gradient convention on driver/team rows: `linear-gradient(90deg, color-mix(in srgb, var(--tc) 10%, transparent), transparent 45%)` at rest, `color-mix(in srgb, var(--tc) 26%, transparent), transparent 70%` on hover
 
@@ -66,6 +67,43 @@ Rob Beaumont is the official F1 Fantasy columnist for formula1.com and a leading
 - Short form (country only, e.g. "Bahrain") ONLY where space forces it: the ticker, the nav race badge and the Race Hub round chips.
 - Round 16 is the "Bahrain Grand Prix". Malaysia belongs to the venue, not the race name: the circuit displays as "Sepang International Circuit, Malaysia". "Bahrain Grand Prix in Malaysia" must never appear as a race name.
 - `lib/raceNaming.ts` is the only place race names are formatted — use `raceFullName(round)`, `raceShortName(round)` and `raceCircuitLabel(round)`. Never build a race name by hand (no `${name} Grand Prix`, no " GP", no hardcoded names). The underlying official names live in `RACE_FULL_NAMES` in `lib/races.ts`.
+
+---
+
+## 2027 SEASON DATA (`data/2027`)
+
+The 2027 season is read only through `lib/season2027.ts`. Never read the JSON files directly from a page and never hardcode 2027 facts.
+
+| File | What it holds |
+|---|---|
+| `calendar.json` | 24 rounds. `start` is the Friday. `sessions` stays empty until the official times are published. `map` is the circuit path for a 400 x 260 viewBox |
+| `circuits.json` | Keyed by round: records, last winner, track speed, overtakes and DNFs 2023 to 2026, grid importance |
+| `pitwall.json` | Keyed by round. `lv` is downforce 1 (low) to 5 (high). Rounds 9 (Portugal) and 17 (Turkish) have no entry on purpose |
+| `grid.json` | The 22 drivers and 11 teams, with colours, flags and numbers |
+| `insights.json` | F1 Fantasy Insights tables, overtaking difficulty, rain risk and `allCircuitAverage` |
+| `driver-history.json` | Per driver, per circuit career history |
+| `fantasy.json` | Chip copy and the scoring tables |
+| `seasons/2023.json` to `2026.json` | Finished seasons, loaded only when that year is chosen |
+| `results-2027.json` | Finished 2027 rounds. Empty until round 1 |
+
+**2027 calendar:** 24 rounds, Bahrain Grand Prix (Round 1, 12 to 14 March 2027) to Abu Dhabi Grand Prix (Round 24, 10 to 12 December 2027). Sprint weekends: Bahrain, Australian, Japanese, Canadian, Monaco, British, Italian, Brazilian (Sao Paulo), Qatar and Abu Dhabi. Race names come from the `full` field in `calendar.json` and are never built by hand.
+
+**2027 grid:** 22 drivers and 11 teams, from `grid.json` via `getGrid()`. Never show any other number.
+
+### Adding a 2027 result
+
+Add the round to `data/2027/results-2027.json`, keyed by round number, after checking it against the official FIA classification. Points are always calculated, never typed in.
+
+```json
+{ "1": { "pole": "Driver Name",
+         "sprint": [{ "driver": "Full Name", "team": "Team", "grid": 1, "position": 1, "time": "30:12.345" }],
+         "race":   [{ "driver": "Full Name", "team": "Team", "grid": 1, "position": 1, "time": "1:31:44.742" }] } }
+```
+
+- `driver` and `team` must match `grid.json` exactly. `position` is a number, or `"DNF"`, `"DNS"`, `"DSQ"` or `"NC"`.
+- `standings2027()` scores it: race 25-18-15-12-10-8-6-4-2-1, sprint 8-7-6-5-4-3-2-1, ties broken by countback on Grand Prix finishes.
+- `homeStandings()` shows the final 2026 table while the file is empty and switches to 2027 as soon as the first round is in. No code change is needed to switch it over.
+- `nextRound()` moves on 12 hours after the Race session ends, or, while session times are unknown, at 12:00 UTC on the Monday after the race.
 
 ---
 
@@ -142,7 +180,8 @@ Sprint weekend session order: FP1, Sprint Qualifying, Sprint Race, Qualifying, R
 
 ## DATA RULES
 
-- All session data must come from `lib/raceResults.ts` as the single source of truth — never hardcode stats in page components
+- All 2026 and earlier session data must come from `lib/raceResults.ts` as the single source of truth — never hardcode stats in page components
+- All 2027 data must be read through `lib/season2027.ts`, the only way pages reach `data/2027`. It runs on the server, caches each file on first use and hands the browser only the fields a page shows. `lib/raceResults.ts` and `lib/seasonStats.ts` are the untouched 2026 archive
 - Circuit maps live in `lib/circuitMaps.ts` and `public/circuits/`, generated from the MIT-licensed bacinger/f1-circuits dataset — the licence file `public/circuits/LICENSE.txt` must stay
 - All season stats must be calculated dynamically from `calculateSeasonStats()` in `lib/seasonStats.ts`
 - Stats must reconcile across all tabs and pages — standings, F1 Fantasy leaderboard, performance leaderboard and season overview must always show identical values
@@ -188,14 +227,16 @@ Sprint weekend session order: FP1, Sprint Qualifying, Sprint Race, Qualifying, R
 - Team names in results tables: "Red Bull" not "Red Bull Racing", "Haas" not "Haas F1 Team"
 - All session result tables: fixed column widths, `whiteSpace: 'nowrap'` on driver and team name cells
 - Tables wrapped in `overflowX: 'auto'` containers for mobile scrolling
-- Inline styles only — no Tailwind classes anywhere
+- 2027 design: style through `app/site-2027.css` under the `.fh27` wrapper. 2026 pages keep their inline styles. Never use Tailwind classes anywhere
 
 ---
 
 ## NAVIGATION ORDER
 
-Desktop and hamburger nav must always be:
-**Home → Race Hub → Calendar → F1 Fantasy → Standings → News → Videos**
+Desktop and mobile nav must always be, in this order:
+**Home, Race Hub, Calendar, F1 Fantasy, Standings, News, Videos, About**
+
+The order lives in `components/frame2027/nav.ts`. On a phone the nav scrolls sideways; there is no hamburger menu in the 2027 design.
 
 ---
 
@@ -415,4 +456,4 @@ All thumbnail images must be committed to git in `/public/` before deploying. Un
 
 ---
 
-*End of CLAUDE.md — updated March 2026*
+*End of CLAUDE.md — updated December 2026 for the 2027 redesign*

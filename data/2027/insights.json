@@ -1,0 +1,446 @@
+{
+ "overtakes": [
+  {
+   "circuit": "Australia",
+   "flag": "au",
+   "y2023": 74,
+   "y2024": 35,
+   "y2025": 45,
+   "y2026": 120
+  },
+  {
+   "circuit": "China",
+   "flag": "cn",
+   "y2023": null,
+   "y2024": 102,
+   "y2025": 72,
+   "y2026": 146
+  },
+  {
+   "circuit": "Japan",
+   "flag": "jp",
+   "y2023": 81,
+   "y2024": 85,
+   "y2025": 28,
+   "y2026": 106
+  },
+  {
+   "circuit": "Miami",
+   "flag": "us",
+   "y2023": 94,
+   "y2024": 93,
+   "y2025": 80,
+   "y2026": 150
+  },
+  {
+   "circuit": "Canada",
+   "flag": "ca",
+   "y2023": 46,
+   "y2024": 83,
+   "y2025": 75,
+   "y2026": 65
+  },
+  {
+   "circuit": "Monaco",
+   "flag": "mc",
+   "y2023": 36,
+   "y2024": 17,
+   "y2025": 4,
+   "y2026": 24
+  },
+  {
+   "circuit": "Spain",
+   "flag": "es",
+   "y2023": 107,
+   "y2024": 86,
+   "y2025": 78,
+   "y2026": 80
+  },
+  {
+   "circuit": "Austria",
+   "flag": "at",
+   "y2023": 105,
+   "y2024": 85,
+   "y2025": 81,
+   "y2026": 88
+  },
+  {
+   "circuit": "Britain",
+   "flag": "gb",
+   "y2023": 50,
+   "y2024": 55,
+   "y2025": 58,
+   "y2026": 109
+  },
+  {
+   "circuit": "Belgium",
+   "flag": "be",
+   "y2023": 95,
+   "y2024": 58,
+   "y2025": 49,
+   "y2026": 106
+  },
+  {
+   "circuit": "Hungary",
+   "flag": "hu",
+   "y2023": 51,
+   "y2024": 65,
+   "y2025": 69,
+   "y2026": 101
+  },
+  {
+   "circuit": "Netherlands",
+   "flag": "nl",
+   "y2023": 240,
+   "y2024": 73,
+   "y2025": 70,
+   "y2026": 86
+  },
+  {
+   "circuit": "Italy",
+   "flag": "it",
+   "y2023": 49,
+   "y2024": 71,
+   "y2025": 47,
+   "y2026": 258
+  },
+  {
+   "circuit": "Madrid",
+   "flag": "es",
+   "y2023": null,
+   "y2024": null,
+   "y2025": null,
+   "y2026": 33
+  },
+  {
+   "circuit": "Azerbaijan",
+   "flag": "az",
+   "y2023": 50,
+   "y2024": 66,
+   "y2025": 55,
+   "y2026": 79
+  },
+  {
+   "circuit": "Singapore",
+   "flag": "sg",
+   "y2023": 85,
+   "y2024": 62,
+   "y2025": 58,
+   "y2026": 47
+  },
+  {
+   "circuit": "United States",
+   "flag": "us",
+   "y2023": 78,
+   "y2024": 86,
+   "y2025": 71,
+   "y2026": 91
+  },
+  {
+   "circuit": "Mexico",
+   "flag": "mx",
+   "y2023": 121,
+   "y2024": 87,
+   "y2025": 97,
+   "y2026": 103
+  },
+  {
+   "circuit": "Brazil",
+   "flag": "br",
+   "y2023": 69,
+   "y2024": 70,
+   "y2025": 96,
+   "y2026": 118
+  },
+  {
+   "circuit": "Las Vegas",
+   "flag": "us",
+   "y2023": 181,
+   "y2024": 109,
+   "y2025": 34,
+   "y2026": 286
+  },
+  {
+   "circuit": "Qatar",
+   "flag": "qa",
+   "y2023": 108,
+   "y2024": 81,
+   "y2025": 41,
+   "y2026": 69
+  },
+  {
+   "circuit": "Abu Dhabi",
+   "flag": "ae",
+   "y2023": 113,
+   "y2024": 96,
+   "y2025": 125,
+   "y2026": 99
+  },
+  {
+   "circuit": "Bahrain",
+   "flag": "bh",
+   "y2023": 80,
+   "y2024": 66,
+   "y2025": 130,
+   "y2026": null
+  },
+  {
+   "circuit": "Saudi Arabia",
+   "flag": "sa",
+   "y2023": 68,
+   "y2024": 52,
+   "y2025": 51,
+   "y2026": null
+  }
+ ],
+ "dnfs": [
+  {
+   "circuit": "Australia",
+   "flag": "au",
+   "y2023": 3,
+   "y2024": 2,
+   "y2025": 6,
+   "y2026": 6
+  },
+  {
+   "circuit": "China",
+   "flag": "cn",
+   "y2023": null,
+   "y2024": 3,
+   "y2025": 4,
+   "y2026": 7
+  },
+  {
+   "circuit": "Japan",
+   "flag": "jp",
+   "y2023": 5,
+   "y2024": 3,
+   "y2025": 0,
+   "y2026": 2
+  },
+  {
+   "circuit": "Miami",
+   "flag": "us",
+   "y2023": 0,
+   "y2024": 1,
+   "y2025": 5,
+   "y2026": 4
+  },
+  {
+   "circuit": "Canada",
+   "flag": "ca",
+   "y2023": 2,
+   "y2024": 5,
+   "y2025": 2,
+   "y2026": 6
+  },
+  {
+   "circuit": "Monaco",
+   "flag": "mc",
+   "y2023": 2,
+   "y2024": 4,
+   "y2025": 0,
+   "y2026": 6
+  },
+  {
+   "circuit": "Spain",
+   "flag": "es",
+   "y2023": 0,
+   "y2024": 0,
+   "y2025": 3,
+   "y2026": 5
+  },
+  {
+   "circuit": "Austria",
+   "flag": "at",
+   "y2023": 1,
+   "y2024": 0,
+   "y2025": 4,
+   "y2026": 4
+  },
+  {
+   "circuit": "Britain",
+   "flag": "gb",
+   "y2023": 2,
+   "y2024": 2,
+   "y2025": 5,
+   "y2026": 2
+  },
+  {
+   "circuit": "Belgium",
+   "flag": "be",
+   "y2023": 2,
+   "y2024": 2,
+   "y2025": 0,
+   "y2026": 3
+  },
+  {
+   "circuit": "Hungary",
+   "flag": "hu",
+   "y2023": 2,
+   "y2024": 1,
+   "y2025": 1,
+   "y2026": 3
+  },
+  {
+   "circuit": "Netherlands",
+   "flag": "nl",
+   "y2023": 3,
+   "y2024": 0,
+   "y2025": 2,
+   "y2026": 5
+  },
+  {
+   "circuit": "Italy",
+   "flag": "it",
+   "y2023": 2,
+   "y2024": 1,
+   "y2025": 2,
+   "y2026": 3
+  },
+  {
+   "circuit": "Madrid",
+   "flag": "es",
+   "y2023": null,
+   "y2024": null,
+   "y2025": null,
+   "y2026": 4
+  },
+  {
+   "circuit": "Azerbaijan",
+   "flag": "az",
+   "y2023": 2,
+   "y2024": 1,
+   "y2025": 1,
+   "y2026": 6
+  },
+  {
+   "circuit": "Singapore",
+   "flag": "sg",
+   "y2023": 3,
+   "y2024": 1,
+   "y2025": 0,
+   "y2026": 3
+  },
+  {
+   "circuit": "United States",
+   "flag": "us",
+   "y2023": 5,
+   "y2024": 1,
+   "y2025": 1,
+   "y2026": 3
+  },
+  {
+   "circuit": "Mexico",
+   "flag": "mx",
+   "y2023": 3,
+   "y2024": 3,
+   "y2025": 3,
+   "y2026": 5
+  },
+  {
+   "circuit": "Brazil",
+   "flag": "br",
+   "y2023": 6,
+   "y2024": 5,
+   "y2025": 3,
+   "y2026": 2
+  },
+  {
+   "circuit": "Las Vegas",
+   "flag": "us",
+   "y2023": 1,
+   "y2024": 2,
+   "y2025": 5,
+   "y2026": 3
+  },
+  {
+   "circuit": "Qatar",
+   "flag": "qa",
+   "y2023": 3,
+   "y2024": 5,
+   "y2025": 2,
+   "y2026": 3
+  },
+  {
+   "circuit": "Abu Dhabi",
+   "flag": "ae",
+   "y2023": 0,
+   "y2024": 3,
+   "y2025": 0,
+   "y2026": 3
+  },
+  {
+   "circuit": "Bahrain",
+   "flag": "bh",
+   "y2023": 3,
+   "y2024": 0,
+   "y2025": 2,
+   "y2026": null
+  },
+  {
+   "circuit": "Saudi Arabia",
+   "flag": "sa",
+   "y2023": 2,
+   "y2024": 2,
+   "y2025": 2,
+   "y2026": null
+  }
+ ],
+ "overtakingDifficulty": {
+  "Australia": "MEDIUM",
+  "China": "LOW",
+  "Japan": "HIGH",
+  "Miami": "LOW",
+  "Canada": "MEDIUM",
+  "Monaco": "HIGH",
+  "Spain": "LOW",
+  "Austria": "LOW",
+  "Britain": "MEDIUM",
+  "Belgium": "MEDIUM",
+  "Hungary": "HIGH",
+  "Netherlands": "HIGH",
+  "Italy": "MEDIUM",
+  "Madrid": "MEDIUM",
+  "Azerbaijan": "MEDIUM",
+  "Singapore": "HIGH",
+  "United States": "LOW",
+  "Mexico": "LOW",
+  "Brazil": "LOW",
+  "Las Vegas": "LOW",
+  "Qatar": "MEDIUM",
+  "Abu Dhabi": "LOW",
+  "Bahrain": "MEDIUM",
+  "Saudi Arabia": "MEDIUM"
+ },
+ "rainRisk": {
+  "Australia": "MEDIUM",
+  "China": "MEDIUM",
+  "Japan": "MEDIUM",
+  "Miami": "HIGH",
+  "Canada": "HIGH",
+  "Monaco": "MEDIUM",
+  "Spain": "LOW",
+  "Austria": "MEDIUM",
+  "Britain": "HIGH",
+  "Belgium": "HIGH",
+  "Hungary": "MEDIUM",
+  "Netherlands": "HIGH",
+  "Italy": "MEDIUM",
+  "Madrid": "LOW",
+  "Azerbaijan": "MEDIUM",
+  "Singapore": "HIGH",
+  "United States": "LOW",
+  "Mexico": "LOW",
+  "Brazil": "HIGH",
+  "Las Vegas": "LOW",
+  "Qatar": "LOW",
+  "Abu Dhabi": "LOW",
+  "Bahrain": "LOW",
+  "Saudi Arabia": "LOW"
+ },
+ "allCircuitAverage": {
+  "ot": 80,
+  "dnf": 2.75
+ }
+}

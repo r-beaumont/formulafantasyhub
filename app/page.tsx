@@ -1,30 +1,27 @@
 import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import HeroSnapshot from '@/components/home/HeroSnapshot'
-import ChampionshipCard, { type StandingRow } from '@/components/home/ChampionshipCard'
-import SeasonCalendarStrip, { type CalendarTile } from '@/components/home/SeasonCalendarStrip'
-import QuickLinkCards from '@/components/home/QuickLinkCards'
-import NewsCarouselCard from '@/components/home/NewsCarouselCard'
-import LatestVideosCard from '@/components/home/LatestVideosCard'
-import type { CircuitFacts } from '@/components/home/LockCard'
-import { SEASON_CALENDAR, computeCurrentRace } from '@/lib/races'
-import { CURRENT_SEASON } from '@/lib/raceNaming'
-import { DRIVER_STANDINGS, CONSTRUCTOR_STANDINGS } from '@/lib/standings'
-import { circuitOverviewData } from '@/lib/circuitOverview'
-import { articles } from '@/lib/articles'
+import LeadStory from '@/components/home2027/LeadStory'
+import RaceRail from '@/components/home2027/RaceRail'
+import HomeStandings from '@/components/home2027/HomeStandings'
+import CalendarGrid from '@/components/home2027/CalendarGrid'
+import LatestNews from '@/components/home2027/LatestNews'
+import LatestVideos from '@/components/home2027/LatestVideos'
+import Directory from '@/components/home2027/Directory'
+import { dateRange, shortRange } from '@/components/fh27/dates'
+import { articleViews } from '@/lib/articles2027'
+import {
+  CALENDAR, getCircuit, getPastSeason, homeStandings, nextOrFinalRound,
+} from '@/lib/season2027'
 
-// Rebuild hourly so computeCurrentRace() below never serves a round that's
-// gone stale server-side between deploys — see lib/useCurrentRace.ts for the
-// matching client-side auto-advance.
+// Rebuild hourly so nextOrFinalRound() below never serves a round that has
+// gone stale between deploys.
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2026',
+  title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2027',
   description: 'Live F1 race results, championship standings, session times and fantasy strategy from Rob Beaumont — official F1 Fantasy columnist for formula1.com.',
   alternates: { canonical: 'https://formulahub.live' },
   openGraph: {
-    title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2026',
+    title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2027',
     description: 'Live F1 race results, championship standings, session times and fantasy strategy from Rob Beaumont — official F1 Fantasy columnist for formula1.com.',
     url: 'https://formulahub.live',
     siteName: 'Formula Hub',
@@ -34,126 +31,108 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@F_FantasyHub',
     creator: '@F_FantasyHub',
-    title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2026',
+    title: 'Formula Hub — F1 Race Data, Standings & Fantasy Strategy 2027',
     description: 'Live F1 race results, championship standings, session times and fantasy strategy from Rob Beaumont — official F1 Fantasy columnist for formula1.com.',
   },
 }
 
-const SHORT_TEAM: Record<string, string> = { 'Red Bull Racing': 'Red Bull', 'Haas F1 Team': 'Haas' }
-const shortTeam = (t: string) => SHORT_TEAM[t] ?? t
-
-function expandWinner(short: string | undefined): { name: string; flag: string } | null {
-  if (!short) return null
-  const surname = short.split(' ').slice(-1)[0]
-  const match = DRIVER_STANDINGS.find(d => d.name.endsWith(surname))
-  return match ? { name: match.name, flag: match.flag } : null
-}
-
-function buildCircuitFacts(round: number): CircuitFacts {
-  const o = circuitOverviewData[round] ?? {}
-  const winner = expandWinner(o.lastWinner)
+/** The most recent completed race, for the "Last podium" strip. */
+function lastPodium() {
+  const season = getPastSeason(2026)
+  const last = season.rounds[season.rounds.length - 1]
+  const rows = season.res[String(last.round)]?.r ?? []
   return {
-    avgOvertakes: o.avgOvertakes ?? null,
-    dnfAvg: typeof o.dnfHistory?.avg === 'number' ? o.dnfHistory.avg : null,
-    gridImportance: o.gridImportance ?? 'TBC',
-    lastWinnerName: winner?.name ?? null,
-    lastWinnerFlag: winner?.flag ?? null,
-    mostWinsDriver: o.mostWinsDriver ?? null,
-    mostWinsDriverCount: o.mostWinsDriverCount ?? null,
+    race: last.full.replace(' Grand Prix', ''),
+    places: rows.slice(0, 3).map(z => {
+      const d = season.d[z[0]]
+      return {
+        name: d.name,
+        last: d.name.split(' ').slice(-1)[0],
+        code: d.code,
+        number: d.num,
+        colour: season.c[z[1]].color,
+        flag: d.flag,
+      }
+    }),
   }
 }
 
-// Built for every round rather than just "the current one" — HeroSnapshot
-// picks the entry client-side using the same round useCurrentRace() returns,
-// so the facts can never drift out of sync with the rest of the hero (name,
-// flag, sessions, countdown, map) when the race auto-advances mid-session.
-function buildCircuitFactsByRound(): Record<number, CircuitFacts> {
-  const map: Record<number, CircuitFacts> = {}
-  for (const cal of SEASON_CALENDAR) map[cal.round] = buildCircuitFacts(cal.round)
-  return map
-}
-
-function buildDriverRows(): StandingRow[] {
-  const top = DRIVER_STANDINGS.slice(0, 5)
-  const leaderPoints = DRIVER_STANDINGS[0]?.points ?? 0
-  return top.map((d, i) => ({
-    pos: i + 1,
-    name: d.name,
-    sub: shortTeam(d.team),
-    flag: d.flag,
-    teamColor: d.teamColor,
-    points: d.points,
-    gapLabel: i === 0 ? 'Leader' : `−${leaderPoints - d.points}`,
-  }))
-}
-
-function buildConstructorRows(): StandingRow[] {
-  const top = CONSTRUCTOR_STANDINGS.slice(0, 5)
-  const leaderPoints = CONSTRUCTOR_STANDINGS[0]?.points ?? 0
-  return top.map((c, i) => ({
-    pos: i + 1,
-    name: shortTeam(c.name),
-    sub: `${c.wins} win${c.wins === 1 ? '' : 's'}`,
-    flag: c.flag,
-    teamColor: c.color,
-    points: c.points,
-    gapLabel: i === 0 ? 'Leader' : `−${leaderPoints - c.points}`,
-  }))
-}
-
-function buildCalendarTiles(): CalendarTile[] {
-  return SEASON_CALENDAR.map(r => ({
-    round: r.round,
-    flag: r.flag,
-    date: r.date,
-    completed: r.completed,
-    calledOff: r.calledOff,
-    sprint: r.sprint,
-  }))
-}
-
 export default function Home() {
-  const latestArticles = articles.slice(0, 3)
-  const previewSlug = articles[0]?.slug ?? ''
-  const circuitFactsByRound = buildCircuitFactsByRound()
-  const nextRace = computeCurrentRace(new Date())
-  // 0 matches no tile: with the 2026 season complete the next race is the
-  // 2027 opener, whose round 1 would otherwise highlight Australia 2026.
-  const currentRound = (nextRace.season ?? CURRENT_SEASON) === CURRENT_SEASON ? nextRace.round : 0
-  const driverRows = buildDriverRows()
-  const constructorRows = buildConstructorRows()
-  const calendarTiles = buildCalendarTiles()
-  const completedCount = SEASON_CALENDAR.filter(r => r.completed && !r.calledOff).length
+  const serverNow = Date.now()
+  const race = nextOrFinalRound(serverNow)
+  const circuit = getCircuit(race.round)
+  const standings = homeStandings()
+  const stories = articleViews()
+  const lead = stories[0]
+
+  // The two newest race reviews below the lead, each with its circuit outline.
+  const under = stories
+    .filter(a => a !== lead && a.kick === 'What We Learned' && a.map)
+    .slice(0, 2)
+
+  const winner = circuit?.lastWinner
+  const facts: [string, string, string?][] = [
+    ['First Grand Prix', circuit ? String(circuit.firstGP) : 'To be added'],
+    ['Circuit length', circuit?.circuitLength ?? 'To be added'],
+    ['Last winner here', winner?.name ?? 'To be added', winner ? String(winner.year) : undefined],
+    [
+      'Most wins here',
+      circuit?.mostWinsDriver || winner?.name || 'To be added',
+      circuit?.mostWinsDriverCount ? `${circuit.mostWinsDriverCount} wins` : undefined,
+    ],
+  ]
+
+  const columns = standings.rounds.map(round => {
+    const r = standings.season === 2027
+      ? CALENDAR.find(c => c.round === round)
+      : getPastSeason(2026).rounds.find(c => c.round === round)
+    return {
+      round,
+      full: r?.full ?? `Round ${round}`,
+      flag: r?.flag ?? 'xx',
+      code: r?.code ?? String(round),
+    }
+  })
 
   return (
-    <>
-      <Navbar />
-      <main style={{ position: 'relative', zIndex: 1 }}>
-        <div className="mob-pad-page" style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 32px 60px' }}>
+    <main>
+      <div className="w top">
+        <LeadStory lead={lead} under={under} podium={lastPodium()} />
+        <RaceRail
+          round={race}
+          dates={dateRange(race.start)}
+          facts={facts}
+          serverNow={serverNow}
+        />
+      </div>
 
-          <HeroSnapshot previewSlug={previewSlug} circuitFactsByRound={circuitFactsByRound} />
+      <HomeStandings
+        season={standings.season}
+        columns={columns}
+        drivers={standings.drivers}
+        constructors={standings.constructors}
+      />
 
-          <div className="mob-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
-            <ChampionshipCard title="Drivers Championship" rows={driverRows} />
-            <ChampionshipCard title="Constructors Championship" rows={constructorRows} />
-          </div>
+      <CalendarGrid
+        rounds={CALENDAR.map(c => ({
+          round: c.round,
+          full: c.full,
+          circuit: c.circuit,
+          flag: c.flag,
+          dates: shortRange(c.start),
+          sprint: c.sprint,
+          map: c.map,
+        }))}
+        nextRound={race.round}
+        sprintCount={CALENDAR.filter(c => c.sprint).length}
+      />
 
-          <div style={{ marginBottom: '20px' }}>
-            <SeasonCalendarStrip tiles={calendarTiles} currentRound={currentRound} completedCount={completedCount} />
-          </div>
+      <section className="w mv" id="mv">
+        <LatestNews articles={stories.slice(0, 4)} />
+        <LatestVideos />
+      </section>
 
-          <div style={{ marginBottom: '20px' }}>
-            <QuickLinkCards />
-          </div>
-
-          <div className="mob-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
-            <NewsCarouselCard articles={latestArticles} />
-            <LatestVideosCard />
-          </div>
-
-        </div>
-      </main>
-      <Footer />
-    </>
+      <Directory />
+    </main>
   )
 }

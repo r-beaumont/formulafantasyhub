@@ -1,8 +1,6 @@
 ﻿import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import ShareBar from '@/components/ShareBar'
 import { articles, getArticleBySlug } from '@/lib/articles'
 
@@ -92,7 +90,6 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 
   return (
     <>
-      <Navbar />
       <main style={{ position: 'relative', zIndex: 1 }}>
 
         {/* Hero thumbnail */}
@@ -199,7 +196,6 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 
         </div>
       </main>
-      <Footer />
     </>
   )
 }
