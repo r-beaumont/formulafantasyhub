@@ -1006,6 +1006,9 @@ html:has(.fh27) {scroll-padding-top:140px}
    in step with no flash of the wrong icon. The stacking rule keeps the
    old site's fixed background tint behind the new design. */
 .fh27 {position:relative;z-index:1}
+.fh27 svg.spfy {color:#fff;flex:none}
+[data-theme=light] .fh27 svg.spfy {color:#000}
+.fh27 .act:has(.spfy) .btn {min-width:max-content}
 .fh27 .theme .ic-sun {display:none}
 [data-theme=light] .fh27 .theme .ic-moon {display:none}
 [data-theme=light] .fh27 .theme .ic-sun {display:block}
