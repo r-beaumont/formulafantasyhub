@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { YouTubeIcon } from '@/components/frame2027/icons'
+import { PodcastIcon, YouTubeIcon } from '@/components/frame2027/icons'
 import { SectionIcon } from '@/components/fh27/SectionIcons'
-import { YOUTUBE_URL } from '@/components/frame2027/nav'
+import { SPOTIFY_URL, YOUTUBE_URL } from '@/components/frame2027/nav'
 
 interface Video {
   id: string
@@ -64,6 +64,11 @@ export default function Videos2027() {
       <YouTubeIcon size={18} />Subscribe on YouTube
     </a>
   )
+  const listen = (
+    <a className="btn" href={SPOTIFY_URL} target="_blank" rel="noopener">
+      <PodcastIcon size={17} />Listen on Spotify
+    </a>
+  )
 
   if (failed || !videos) {
     return (
@@ -78,7 +83,7 @@ export default function Videos2027() {
           ) : (
             <p className="lede">Loading videos&hellip;</p>
           )}
-          <div className="act" style={{ maxWidth: '340px' }}>{subscribe}</div>
+          <div className="act" style={{ maxWidth: '460px' }}>{subscribe}{listen}</div>
         </div>
       </>
     )
@@ -103,7 +108,7 @@ export default function Videos2027() {
               From Formula Fantasy Hub, the most followed dedicated F1 Fantasy community on
               YouTube and X.
             </p>
-            {subscribe}
+            <div className="two">{subscribe}{listen}</div>
           </div>
         </div>
 

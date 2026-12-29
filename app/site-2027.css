@@ -1028,3 +1028,26 @@ html:has(.fh27) {scroll-padding-top:140px}
   .fh27 .tick,
   .fh27 .sm .tick {height:32px;font-size:13px;transition:none}
 }
+
+/* Links to Rob's columns on formula1.com */
+.fh27 .f1c {padding-bottom:72px}
+.fh27 .f1l {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fh27 .f1l a {display:flex;flex-direction:column;height:100%;padding:20px 22px 18px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--red)}
+.fh27 .f1l a:hover {border-color:var(--line2);border-top-color:var(--red)}
+.fh27 .f1l .fs {display:flex;gap:7px}
+.fh27 .f1l h3 {font-size:25px;line-height:1.1;margin:14px 0 18px}
+.fh27 .f1l a:hover h3 {text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:.07em;text-underline-offset:.12em}
+.fh27 .f1l .m {display:flex;justify-content:space-between;gap:12px;margin-top:auto}
+.fh27 .f1l .m span {display:inline-flex;align-items:center;gap:6px;color:var(--text);font-weight:600}
+@media (max-width:760px){.fh27 .f1l {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .fh27 .f1c {padding-bottom:52px}
+  .fh27 .f1l {grid-template-columns:minmax(0,1fr);gap:12px}
+  .fh27 .f1l a {padding:16px 18px 15px}
+  .fh27 .f1l h3 {font-size:22px;margin:11px 0 13px}
+}
+
+/* Two buttons side by side beside the newest video */
+.fh27 .fe .two {display:flex;flex-wrap:wrap;gap:0 12px}
+/* Four article filters fit a phone once the counts are hidden */
+@media (max-width:430px){.fh27 .bar2 .tabs small {display:none}}

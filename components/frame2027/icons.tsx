@@ -21,6 +21,21 @@ export const XIcon = ({ size = 16 }: { size?: number }) => (
   </Icon>
 )
 
+/** Marks a link that leaves the site. */
+export const OutIcon = ({ size = 15 }: { size?: number }) => (
+  <Icon size={size}>
+    <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />
+  </Icon>
+)
+
+/** A microphone, for the podcast on Spotify. */
+export const PodcastIcon = ({ size = 19 }: { size?: number }) => (
+  <Icon size={size}>
+    <rect fill="currentColor" stroke="none" x="8" y="2" width="8" height="12.5" rx="4" />
+    <path d="M4.5 11a7.5 7.5 0 0 0 15 0M12 18.5V22M8.5 22h7" />
+  </Icon>
+)
+
 export const MoonIcon = ({ size = 19 }: { size?: number }) => (
   <Icon size={size} width={1.8}>
     <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />

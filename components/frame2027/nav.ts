@@ -12,6 +12,7 @@ export const NAV_2027: { label: string; href: string }[] = [
 
 export const YOUTUBE_URL = 'https://www.youtube.com/@formulafantasyhub'
 export const X_URL = 'https://x.com/F_FantasyHub'
+export const SPOTIFY_URL = 'https://open.spotify.com/show/7GAT50dC93nAoZhIVs8mRF'
 
 /**
  * The footer note. The year is the current one, so it reads 2027 from the

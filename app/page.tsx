@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import LeadStory from '@/components/home2027/LeadStory'
 import RaceRail from '@/components/home2027/RaceRail'
 import HomeStandings from '@/components/home2027/HomeStandings'
@@ -6,8 +7,10 @@ import CalendarGrid from '@/components/home2027/CalendarGrid'
 import LatestNews from '@/components/home2027/LatestNews'
 import LatestVideos from '@/components/home2027/LatestVideos'
 import Directory from '@/components/home2027/Directory'
+import Formula1List from '@/components/fh27/Formula1List'
 import { dateRange, shortRange } from '@/components/fh27/dates'
 import { articleViews } from '@/lib/articles2027'
+import { FORMULA1_ARTICLES } from '@/lib/formula1Articles'
 import {
   CALENDAR, getCircuit, getPastSeason, homeStandings, latestRace, nextOrFinalRound,
 } from '@/lib/season2027'
@@ -110,6 +113,17 @@ export default function Home() {
       <section className="w mv" id="mv">
         <LatestNews articles={stories.slice(0, 4)} />
         <LatestVideos />
+      </section>
+
+      <section className="w f1c">
+        <div className="sh">
+          <div>
+            <h2>Rob on Formula1.com</h2>
+            <p>Official F1 Fantasy Strategist columns, published by Formula 1.</p>
+          </div>
+          <Link className="more" href="/news#formula1">View all {FORMULA1_ARTICLES.length}</Link>
+        </div>
+        <Formula1List articles={FORMULA1_ARTICLES.slice(0, 3)} />
       </section>
 
       <Directory />

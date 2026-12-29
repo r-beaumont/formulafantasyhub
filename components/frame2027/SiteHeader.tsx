@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
-import { NAV_2027, YOUTUBE_URL, X_URL } from './nav'
-import { Flag27, MoonIcon, SunIcon, XIcon, YouTubeIcon } from './icons'
+import { NAV_2027, SPOTIFY_URL, YOUTUBE_URL, X_URL } from './nav'
+import { Flag27, MoonIcon, PodcastIcon, SunIcon, XIcon, YouTubeIcon } from './icons'
 
 export interface TickerItem {
   /** The small grey label, e.g. "Round 1". */
@@ -100,6 +100,7 @@ export default function SiteHeader({ nextRace, ticker }: HeaderProps) {
 
             <div className="r">
               <a href={YOUTUBE_URL} target="_blank" rel="noopener" aria-label="YouTube"><YouTubeIcon /></a>
+              <a href={SPOTIFY_URL} target="_blank" rel="noopener" aria-label="Podcast on Spotify" title="Podcast on Spotify"><PodcastIcon /></a>
               <a href={X_URL} target="_blank" rel="noopener" aria-label="X"><XIcon /></a>
               <button
                 className="theme"

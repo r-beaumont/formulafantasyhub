@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import { XIcon, YouTubeIcon } from '@/components/frame2027/icons'
+import { PodcastIcon, XIcon, YouTubeIcon } from '@/components/frame2027/icons'
 import Directory from '@/components/home2027/Directory'
-import { X_URL, YOUTUBE_URL } from '@/components/frame2027/nav'
+import { SPOTIFY_URL, X_URL, YOUTUBE_URL } from '@/components/frame2027/nav'
 
 const EMAIL = 'connect.f1fantasyhub@gmail.com'
 
@@ -33,6 +33,7 @@ const MailIcon = () => (
 const CONTACTS: [string, string, string, React.ReactNode][] = [
   ['Email', EMAIL, `mailto:${EMAIL}`, <MailIcon key="mail" />],
   ['YouTube', '@formulafantasyhub', YOUTUBE_URL, <YouTubeIcon key="yt" size={22} />],
+  ['Spotify', 'Formula Fantasy Hub podcast', SPOTIFY_URL, <PodcastIcon key="sp" size={21} />],
   ['X / Twitter', '@F_FantasyHub', X_URL, <XIcon key="x" size={18} />],
 ]
 
@@ -152,7 +153,8 @@ export default function About2027() {
               <p>
                 He is now the lead F1 Fantasy columnist for formula1.com, where he writes the
                 weekly Strategist Selection column on who to pick, who to sell and when to use
-                chips. His work has also appeared in Motorsport.com, Motorsport Magazine and other
+                chips. His podcast, Formula Fantasy Hub, joined the Sports Social Podcast Network
+                in 2025. His work has also appeared in Motorsport.com, Motorsport Magazine and other
                 publications, and he has interviewed Laura Winter, Lawrence Barretto, Alex Brundle
                 and Nate Saunders.
               </p>
@@ -177,7 +179,7 @@ export default function About2027() {
               <p>
                 Rob welcomes fantasy questions, collaboration ideas and feedback on the site, as
                 well as general discussion about the latest race. He can be contacted by email, or
-                through Formula Fantasy Hub on YouTube and X, using the links below.
+                through Formula Fantasy Hub on YouTube, Spotify and X, using the links below.
               </p>
             </div>
           </div>

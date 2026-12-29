@@ -5,7 +5,7 @@ import SeasonSelect from '@/components/standings2027/SeasonSelect'
 import Standings2027, { type StripRound } from '@/components/standings2027/Standings2027'
 import type { RoundColumn } from '@/components/fh27/StandingsTable'
 import {
-  CALENDAR, getPastSeason, getRound, nextOrFinalRound, pastRaceResult, raceResult2027, seasonStandings,
+  CALENDAR, getPastSeason, nextOrFinalRound, pastRaceResult, raceResult2027, seasonStandings,
   type PastSeasonYear, type RaceResultSet, type StandingRow,
 } from '@/lib/season2027'
 
@@ -91,10 +91,8 @@ export default function StandingsPage({
       if (race) results[String(c.round)] = { r: race, s: raceResult2027(c.round, 's') }
     }
   }
-  // Races with a result, and the round whose Sprint is in but whose race is not.
+  // Races with a result.
   const complete = Object.keys(results).length
-  const lastScored = standings.rounds[standings.rounds.length - 1]
-  const sprintOnly = past || !lastScored || results[String(lastScored)] ? null : getRound(lastScored)
 
   // The cards across the top. A finished season names its champions and record
   // holders; 2027 shows how far the season has got and who holds the titles.
@@ -106,8 +104,6 @@ export default function StandingsPage({
 
   const firstRace = dayOf(CALENDAR[0].start, 2)
     .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })
-  const seasonOpens = `${CALENDAR[0].name} on ${dayOf(CALENDAR[0].start, 0)
-    .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}`
 
   return (
     <main>
@@ -118,11 +114,7 @@ export default function StandingsPage({
             <p className="st">
               {past
                 ? `Final ${season} standings after all ${strip.length} rounds.`
-                : sprintOnly
-                  ? `After the Sprint at the ${sprintOnly.full}.`
-                  : complete > 0
-                  ? `After round ${complete} of 24.`
-                  : `The 2027 season starts in ${seasonOpens}. Everyone begins on zero.`}
+                : 'Race by race championship standings for the current season.'}
             </p>
           </div>
           <SeasonSelect season={season} seasons={SEASONS} />

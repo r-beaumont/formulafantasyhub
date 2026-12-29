@@ -1,10 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Flag27 } from '@/components/frame2027/icons'
 import Tabs27 from '@/components/fh27/Tabs'
 import { longDate } from '@/components/fh27/dates'
+import Formula1List from '@/components/fh27/Formula1List'
+import { FORMULA1_ARTICLES } from '@/lib/formula1Articles'
 
 export interface NewsStory {
   slug: string
@@ -25,7 +27,10 @@ export interface NewsStory {
 /** How many stories appear under the lead, and how many each press adds. */
 const PAGE = 9
 
-type Filter = 'all' | 'F1 Fantasy' | 'F1'
+type Filter = 'all' | 'F1 Fantasy' | 'F1' | 'formula1'
+
+/** The formula1.com columns by season, newest first. */
+const SEASONS = Array.from(new Set(FORMULA1_ARTICLES.map(a => a.date.slice(0, 4))))
 
 /** The saved photo with the country flag centred on it. */
 function Thumb({ story, flagHeight }: { story: NewsStory; flagHeight: number }) {
@@ -52,6 +57,11 @@ export default function News2027({ stories }: { stories: NewsStory[] }) {
   const [filter, setFilter] = useState<Filter>('all')
   const [shown, setShown] = useState(PAGE)
 
+  // The home page links straight to the formula1.com columns.
+  useEffect(() => {
+    if (window.location.hash === '#formula1') setFilter('formula1')
+  }, [])
+
   const matching = (f: Filter) => stories.filter(a => f === 'all' || a.articleType === f)
   const list = matching(filter)
   const [lead, ...rest] = list
@@ -72,10 +82,23 @@ export default function News2027({ stories }: { stories: NewsStory[] }) {
           <Tabs27
             label="Filter articles"
             value={filter}
-            items={[tab('all', 'All'), tab('F1 Fantasy', 'F1 Fantasy'), tab('F1', 'F1')]}
+            items={[tab('all', 'All'), tab('F1 Fantasy', 'F1 Fantasy'), tab('F1', 'F1'),
+              ['formula1', <>Formula1.com<small>{FORMULA1_ARTICLES.length}</small></>] as const]}
             onSelect={v => { setFilter(v); setShown(PAGE) }}
           />
         </div>
+
+        {filter === 'formula1' ? SEASONS.map(y => (
+          <section className="f1c" key={y}>
+            <div className="sh">
+              <div>
+                <h2>{y} season</h2>
+                <p>Rob&rsquo;s official F1 Fantasy Strategist columns. Each one opens on Formula1.com.</p>
+              </div>
+            </div>
+            <Formula1List articles={FORMULA1_ARTICLES.filter(a => a.date.startsWith(y))} />
+          </section>
+        )) : null}
 
         {lead ? (
           <Link className="fe" href={`/news/${lead.slug}`}>
