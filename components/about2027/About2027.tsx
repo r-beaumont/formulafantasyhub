@@ -21,7 +21,7 @@ const TIMELINE: [string, string][] = [
 ]
 
 const PUBLISHED = ['formula1.com', 'Motorsport.com', 'Motorsport Magazine']
-const INTERVIEWED = ['Laura Winter', 'Lawrence Barretto', 'Alex Brundle', 'Nate Saunders']
+const INTERVIEWED = ['Tom Bellingham', 'Laura Winter', 'Lawrence Barretto', 'Alex Brundle', 'Nate Saunders']
 
 const MailIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
@@ -155,8 +155,8 @@ export default function About2027() {
                 weekly Strategist Selection column on who to pick, who to sell and when to use
                 chips. His podcast, Formula Fantasy Hub, joined the Sports Social Podcast Network
                 in 2025. His work has also appeared in Motorsport.com, Motorsport Magazine and other
-                publications, and he has interviewed Laura Winter, Lawrence Barretto, Alex Brundle
-                and Nate Saunders.
+                publications, and he has interviewed Tom Bellingham, Laura Winter, Lawrence Barretto,
+                Alex Brundle and Nate Saunders.
               </p>
             </div>
             <div className="lst">
