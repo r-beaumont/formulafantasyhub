@@ -74,7 +74,8 @@ export async function GET(
     loadGoogleFont('DM Sans', 800),
     loadGoogleFont('JetBrains Mono', 600),
     isFlag ? fetchAsDataUri(`https://cdn.jsdelivr.net/npm/flag-icons@${FLAG_ICONS_VERSION}/flags/4x3/${article!.thumbnailIcon}.svg`, 'image/svg+xml') : Promise.resolve(null),
-    fetchAsDataUri(`${origin}/logo.png`, 'image/png'),
+    // Drawn at exactly 42px, because this renderer makes a shrunk logo jagged.
+    fetchAsDataUri(`${origin}/logo-share.png`, 'image/png'),
   ])
 
   const fonts: { name: string; data: ArrayBuffer; weight: 400 | 800; style: 'normal' }[] = []

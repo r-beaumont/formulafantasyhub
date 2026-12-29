@@ -64,9 +64,13 @@ export const metadata: Metadata = {
     images: ['https://formulahub.live/og/default'],
   },
   icons: {
-    icon: '/favicon.png',
-    shortcut: '/favicon.png',
-    apple: '/apple-touch-icon.png',
+    // The number on the end makes browsers fetch the new logo instead of a saved copy.
+    icon: [
+      { url: '/favicon-16.png?v=2027', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32.png?v=2027', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon.png?v=2027', sizes: '96x96', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png?v=2027',
   },
   verification: {
     google: 'SYADByLJyBhRA4RfYWdOW3ntNwDjkPEFPSQD1T2Hnys',
@@ -101,9 +105,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${archivo.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-        <link rel="icon" type="image/png" href="/favicon.png" />
-        <link rel="shortcut icon" href="/favicon.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <meta name="theme-color" content="#080C10" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
