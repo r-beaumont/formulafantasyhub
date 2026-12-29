@@ -1005,3 +1005,26 @@ html:has(.fh27) {scroll-padding-top:140px}
 [data-theme=light] .fh27 .theme .ic-moon {display:none}
 [data-theme=light] .fh27 .theme .ic-sun {display:block}
 @media (max-width:860px){.fh27 .sess li.lock {padding-top:14px;padding-bottom:14px}}
+
+/* Header while scrolling. The backing above the header hides the page behind
+   it when a phone moves the header a few pixels late. On phones the header is
+   pinned at one compact size, so nothing resizes under your thumb. */
+.fh27 .hin {position:relative}
+.fh27 .hin::before {content:'';position:absolute;left:0;right:0;bottom:100%;height:200px;background:var(--bg)}
+@media (max-width:860px) {
+  html:has(.fh27) {scroll-padding-top:132px}
+  .fh27 .top-h {position:static;height:122px}
+  .fh27 .hin {position:fixed;top:0;left:0;right:0;z-index:50;transform:translateZ(0)}
+  .fh27 .mast .w,
+  .fh27 .sm .mast .w {height:48px;transition:none}
+  .fh27 .mast .brand,
+  .fh27 .sm .mast .brand {font-size:19px;gap:10px;transition:none}
+  .fh27 .mast .brand img,
+  .fh27 .sm .mast .brand img {width:30px;height:30px;transition:none}
+  .fh27 .nav ul,
+  .fh27 .sm .nav ul {height:38px;transition:none}
+  .fh27 .nav a,
+  .fh27 .sm .nav a {font-size:15px;transition:none}
+  .fh27 .tick,
+  .fh27 .sm .tick {height:32px;font-size:13px;transition:none}
+}
