@@ -5,7 +5,7 @@ import SeasonSelect from '@/components/standings2027/SeasonSelect'
 import Standings2027, { type StripRound } from '@/components/standings2027/Standings2027'
 import type { RoundColumn } from '@/components/fh27/StandingsTable'
 import {
-  CALENDAR, getPastSeason, nextOrFinalRound, pastRaceResult, raceResult2027, seasonStandings,
+  CALENDAR, getPastSeason, nextOrFinalRound, PAST_SEASONS, pastRaceResult, raceResult2027, seasonStandings,
   type PastSeasonYear, type RaceResultSet, type StandingRow,
 } from '@/lib/season2027'
 
@@ -14,11 +14,11 @@ export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'F1 Championship Standings 2027 — Drivers & Constructors | Formula Hub',
-  description: 'F1 driver and constructor championship standings for the 2027 Formula 1 season, with every round from 2023 to 2026. Points, wins, podiums and full race results.',
+  description: 'F1 driver and constructor championship standings for the 2027 Formula 1 season, with every round from 2016 to 2026. Points, wins, podiums and full race results.',
   alternates: { canonical: 'https://formulahub.live/standings' },
   openGraph: {
     title: 'F1 Championship Standings 2027 — Drivers & Constructors',
-    description: 'F1 driver and constructor championship standings for the 2027 Formula 1 season, with every round from 2023 to 2026.',
+    description: 'F1 driver and constructor championship standings for the 2027 Formula 1 season, with every round from 2016 to 2026.',
     url: 'https://formulahub.live/standings',
     siteName: 'Formula Hub',
     type: 'website',
@@ -27,11 +27,11 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@F_FantasyHub',
     creator: '@F_FantasyHub',
-    description: 'F1 driver and constructor championship standings for the 2027 Formula 1 season, with every round from 2023 to 2026.',
+    description: 'F1 driver and constructor championship standings for the 2027 Formula 1 season, with every round from 2016 to 2026.',
   },
 }
 
-const SEASONS = [2027, 2026, 2025, 2024, 2023]
+const SEASONS = [2027, ...PAST_SEASONS]
 
 /** "12 Mar", the short date the calendar strip shows for a 2027 round. */
 function stripDate(start: string): string {
@@ -168,6 +168,7 @@ export default function StandingsPage({
         drivers={standings.drivers}
         constructors={standings.constructors}
         strip={strip}
+        teamNote={past ? getPastSeason(season as PastSeasonYear).note : undefined}
         results={results}
         nextRound={next.round}
         sprintCount={CALENDAR.filter(c => c.sprint).length}

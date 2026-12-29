@@ -83,7 +83,7 @@ The 2027 season is read only through `lib/season2027.ts`. Never read the JSON fi
 | `insights.json` | F1 Fantasy Insights tables, overtaking difficulty, rain risk and `allCircuitAverage` |
 | `driver-history.json` | Per driver, per circuit career history |
 | `fantasy.json` | Chip copy and the scoring tables |
-| `seasons/2023.json` to `2026.json` | Finished seasons, loaded only when that year is chosen |
+| `seasons/2016.json` to `2026.json` | Finished seasons, loaded only when that year is chosen. `note` explains a team total that differs from its results (2018 and 2020) |
 | `results-2027.json` | Finished 2027 rounds, filled in by the automatic update. Empty until round 1 |
 
 **2027 calendar:** 24 rounds, Bahrain Grand Prix (Round 1, 12 to 14 March 2027) to Abu Dhabi Grand Prix (Round 24, 10 to 12 December 2027). Sprint weekends: Bahrain, Australian, Japanese, Canadian, Monaco, British, Italian, Brazilian (Sao Paulo), Qatar and Abu Dhabi. Race names come from the `full` field in `calendar.json` and are never built by hand.

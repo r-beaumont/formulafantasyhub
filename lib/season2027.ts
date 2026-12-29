@@ -197,10 +197,14 @@ export interface PastSeason {
   d: SeasonDriver[]
   c: SeasonConstructor[]
   res: Record<string, { r?: SeasonResultRow[]; s?: SeasonResultRow[] }>
+  /** Why a team's official total differs from its results, where one does. */
+  note?: string
 }
 
-export type PastSeasonYear = 2023 | 2024 | 2025 | 2026
-export const PAST_SEASONS: PastSeasonYear[] = [2026, 2025, 2024, 2023]
+export type PastSeasonYear = 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026
+export const PAST_SEASONS: PastSeasonYear[] = [
+  2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016,
+]
 
 /** One finished 2027 session, as `scripts/update-2027.mjs` stores it. */
 export interface Result2027Row {

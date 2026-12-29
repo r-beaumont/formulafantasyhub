@@ -41,6 +41,8 @@ export interface Standings2027Props {
   nextRound: number
   /** Sprint weekends in 2027, for the strip's description line. */
   sprintCount: number
+  /** Why a team's official total differs from its results, where one does. */
+  teamNote?: string
 }
 
 /**
@@ -49,7 +51,7 @@ export interface Standings2027Props {
  * that opens any race's full result.
  */
 export default function Standings2027({
-  season, columns, drivers, constructors, strip, results, nextRound, sprintCount,
+  season, columns, drivers, constructors, strip, results, nextRound, sprintCount, teamNote,
 }: Standings2027Props) {
   const [kind, setKind] = useState<'d' | 'c'>('d')
   const [wanted, setWanted] = useState<'rounds' | 'race'>('rounds')
@@ -92,7 +94,8 @@ export default function Standings2027({
             <p>
               {view === 'race'
                 ? 'Every classified result, race by race.'
-                : POINTS_NOTE + (past ? ' Select a flag for that race\u2019s full result.' : '')}
+                : POINTS_NOTE + (past ? ' Select a flag for that race\u2019s full result.' : '')
+                  + (kind === 'c' && teamNote ? ' ' + teamNote : '')}
             </p>
           </div>
           {raced.length ? (
