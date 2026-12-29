@@ -4,7 +4,7 @@ import type { CircuitTableRow } from '@/components/fantasy2027/CircuitTable'
 import type { DriverLook } from '@/components/fantasy2027/DriverHistory'
 import {
   driverHistory, fantasy2027, getGrid, getInsights, getPastSeason,
-  historyCircuits, historyDrivers,
+  historyCircuits, historyDrivers, teamColours,
 } from '@/lib/season2027'
 
 export const metadata: Metadata = {
@@ -43,7 +43,7 @@ export default function F1FantasyPage() {
   }))
 
   // The flag and team colour behind each driver's name. Drivers who are no
-  // longer on the grid keep their flag from 2026 and take the house red.
+  // longer on the grid keep their flag and colour from 2026.
   const grid = getGrid()
   const past = getPastSeason(2026).d
   const drivers = historyDrivers()
@@ -51,7 +51,7 @@ export default function F1FantasyPage() {
   for (const name of drivers) {
     const g = grid.find(d => d.name === name)
     const p = past.find(d => d.name === name)
-    looks[name] = { flag: p?.flag ?? g?.flag ?? '', color: g?.color ?? 'var(--red)' }
+    looks[name] = { flag: p?.flag ?? g?.flag ?? '', color: g?.color ?? p?.color ?? 'var(--red)' }
   }
 
   const first = drivers.includes(FIRST_DRIVER) ? FIRST_DRIVER : drivers[0]
@@ -67,6 +67,7 @@ export default function F1FantasyPage() {
         circuits={historyCircuits()}
         drivers={drivers}
         looks={looks}
+        teamColours={teamColours()}
         initialDriver={first}
         initialHistory={driverHistory(first) ?? []}
       />

@@ -29,12 +29,14 @@ export interface DriverLook {
  * never handed all 160 KB of the file at once.
  */
 export default function DriverHistory({
-  circuits, drivers, looks, initialDriver, initialHistory,
+  circuits, drivers, looks, teamColours, initialDriver, initialHistory,
 }: {
   circuits: HistoryCircuit[]
   drivers: string[]
   /** Flag and team colour per driver, for the name banner. */
   looks: Record<string, DriverLook>
+  /** The colour behind each season's row, by team. */
+  teamColours: Record<string, string>
   initialDriver: string
   initialHistory: (CircuitHistory | null)[]
 }) {
@@ -131,7 +133,7 @@ export default function DriverHistory({
             ))}
           </div>
           <div className="itw">
-            <table className="it">
+            <table className="it tt hist">
               <thead>
                 <tr>
                   <th>Year</th>
@@ -143,7 +145,10 @@ export default function DriverHistory({
               </thead>
               <tbody>
                 {here.y.slice().reverse().map(([year, grid, finish, team, status], i) => (
-                  <tr key={`${year}-${i}`}>
+                  <tr
+                    key={`${year}-${i}`}
+                    style={{ '--tc': teamColours[team] ?? 'var(--line2)' } as React.CSSProperties}
+                  >
                     <td className="num" style={{ color: 'var(--text)' }}>{year}</td>
                     <td className="lft">{team}</td>
                     <td className="num">{place(grid)}</td>

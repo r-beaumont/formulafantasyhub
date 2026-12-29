@@ -29,6 +29,7 @@ export interface Fantasy2027Props {
   circuits: HistoryCircuit[]
   drivers: string[]
   looks: Record<string, DriverLook>
+  teamColours: Record<string, string>
   initialDriver: string
   initialHistory: (CircuitHistory | null)[]
 }
@@ -67,6 +68,7 @@ export default function Fantasy2027(props: Fantasy2027Props) {
                   circuits={props.circuits}
                   drivers={props.drivers}
                   looks={props.looks}
+                  teamColours={props.teamColours}
                   initialDriver={props.initialDriver}
                   initialHistory={props.initialHistory}
                 />

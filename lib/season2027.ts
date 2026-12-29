@@ -779,6 +779,20 @@ export function historyDrivers(): string[] {
 }
 
 /**
+ * Every team in the career history with its colour, taken from the season
+ * files so a team looks the same here as it does in the standings.
+ */
+export function teamColours(): Record<string, string> {
+  // Minardi left before the oldest season on the site.
+  const out: Record<string, string> = { Minardi: '#8A8A8A' }
+  for (const year of PAST_SEASONS.slice().reverse()) {
+    for (const c of getPastSeason(year).c) out[c.name] = c.color
+  }
+  for (const d of getGrid()) out[d.team] = d.color
+  return out
+}
+
+/**
  * One driver's record at every circuit, indexed the same way as
  * `historyCircuits()`. `null` means that driver has never raced there.
  */

@@ -586,6 +586,11 @@ html:has(.fh27) {scroll-padding-top:140px}
 .fh27 .it.tt td.tm {text-align:left;color:var(--muted);font-size:15px}
 .fh27 .it.tt .bwc {width:22%;padding-left:16px}
 .fh27 .it.tt td.pp {color:var(--text);font-weight:750;font-size:19px}
+/* career history: room between the year, the team and the status */
+.fh27 .it.hist th:first-child {padding-left:18px}
+.fh27 .it.hist td:first-child {width:auto}
+.fh27 .it.hist .lft {padding-left:22px}
+.fh27 .it.hist td:last-child {padding-left:20px}
 .fh27 .sn {display:grid;grid-template-columns:repeat(12,1fr);gap:14px 6px}
 .fh27 .sn a,
 .fh27 .sn button {font-family:inherit;text-align:center;font-size:13px;color:var(--muted);padding:9px 0 8px;border-top:2px solid var(--line2)}
