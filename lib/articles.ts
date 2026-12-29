@@ -19,6 +19,59 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'f1-2027-drivers-with-a-point-to-prove',
+    title: 'Four Drivers With a Point to Prove in 2027',
+    excerpt: "George Russell lost the title to his own team-mate, Oscar Piastri went a year without a win, Charles Leclerc was outscored by Lewis Hamilton and Alex Albon has not scored since Monaco. All four start 2027 with something to put right.",
+    readTime: 4,
+    date: 'Jan 2, 2027',
+    tag: 'News',
+    category: 'News',
+    articleType: 'F1',
+    premium: false,
+    thumbnail: 'linear-gradient(135deg, #1a0008 0%, #3d0014 50%, #1a0008 100%)',
+    thumbnailBg: 'rgba(220,20,60,0.2)',
+    thumbnailIcon: 'bh',
+    thumbnailImage: '/thumbnail-other-articles.png',
+    ogImage: 'https://formulahub.live/og/f1-2027-drivers-with-a-point-to-prove',
+    content: `The 2027 grid will look almost identical to the one that started last season, which means most drivers will be measured against the same team-mate in the same garage. For four of them, that comparison made uncomfortable reading by the time the season ended in Abu Dhabi.
+
+George Russell, Oscar Piastri, Charles Leclerc and Alex Albon were outscored by their team-mates by a combined 259 points in 2026. The size of the gap changes from team to team, as do the reasons behind it, but each of them arrives at testing in Bahrain on 24 February with a case to make.
+
+**GEORGE RUSSELL HAS TO BEAT THE TEAM-MATE HE WAS EXPECTED TO LEAD**
+
+Russell began 2026 as the title favourite and won the opening race in Australia from pole position, only to finish third in the championship and 148 points behind Kimi Antonelli. There was almost nothing between them over one lap, with Antonelli ahead 13-10 in qualifying and by an average of 0.012 seconds, but the Italian finished in front in 17 of the 23 races.
+
+Some of that was misfortune, including a power unit failure while leading in Canada, which was one of three retirements to Antonelli's one. The second half of the year is harder to explain away, because Russell won once in the final 15 rounds and reached the podium only once in the last eight.
+
+He has called the season "torrid" and promised to go "guns blazing" into 2027, with no Mercedes deal announced beyond the end of the season. Toto Wolff believes the job will be easier now that Antonelli is champion and the expectation has shifted across the garage, although it also leaves Russell trying to win a title from the other side of it.
+
+**OSCAR PIASTRI NEEDS TO TURN A STRONG FINISH INTO A FIRST WIN SINCE 2025**
+
+Piastri led the championship for 15 rounds in 2025 and won seven races, then went the whole of 2026 without a victory. His year was in trouble before it had started, as he failed to take the start in either Australia or China, and he later went 16 races without a podium between the Miami and Las Vegas Grands Prix.
+
+McLaren team principal Andrea Stella described the deficit as technical and not a question of ability, with the new cars demanding a driving style that did not come naturally to the Australian. Piastri spent much of the season rebuilding his approach, and the work showed when he took third in Las Vegas, third in Qatar and second in Abu Dhabi, where he finished 1.672 seconds behind Max Verstappen.
+
+Lando Norris still beat him by 84 points and won their qualifying contest 15-8, so three good weekends do not settle the argument. Piastri has said he is "under no illusion" that the new McLaren will fix everything, which puts the emphasis on how much of that late form was his own doing.
+
+**CHARLES LECLERC NO LONGER HAS THE UPPER HAND AT FERRARI**
+
+Leclerc outscored Lewis Hamilton by 86 points in their first season together, and that authority disappeared in 2026. Hamilton finished 21 points ahead and took seven podiums to Leclerc's six, with the pair winning one race each. Leclerc did edge qualifying 13-10, yet he ended the year without a pole position, an unusual gap for a driver whose reputation was built on Saturdays.
+
+Victory at the British Grand Prix was the high point, but he did not reach the podium in the final five rounds, a stretch that also included clashes on track with Hamilton. Speaking to Canal+ after the finale, Leclerc said the attention around Ferrari had affected his season and admitted: "I need to try to handle that extra pressure a bit better."
+
+There will be no shortage of it in 2027, with Ferrari searching for a team principal after Fred Vasseur's resignation and Hamilton starting the year as the driver who finished on top.
+
+**ALEX ALBON HAS TO WIN BACK GROUND FROM CARLOS SAINZ**
+
+Albon has made more starts for Williams than any other driver and has been the constant in the team's rebuild since 2022. His 2026 season brought five points, all of them from Miami and Monaco, and he did not score again in the final 17 rounds.
+
+Williams gave him little to work with, starting the year with an overweight car and falling from fifth to ninth in the Constructors' Championship. Albon failed to start or finish nine of the 23 races, and told Formula1.com that the new regulations had "not come as natural to me as the other ones".
+
+Sainz had the same car, however, and won their qualifying battle 18-5 while scoring 11 points across five races. The contracts point the same way: Sainz signed a multi-year extension last August, while Albon's covers 2027 alone, which leaves him one season to show Williams that he should be part of what comes next.
+
+All four will line up beside the same team-mate at the Bahrain Grand Prix on 14 March, so the comparison resumes at the first attempt. Russell needs wins across a full season, Piastri needs one to end the wait, Leclerc needs his Saturdays back, and Albon needs points on the board before his next contract is discussed.`,
+  },
+  {
     slug: 'f1-2027-pre-season-testing-five-things-to-watch',
     title: 'Five Things to Watch Before 2027 Pre-Season Testing',
     excerpt: "Formula 1 returns to the track in Bahrain on 24 February with revised engine rules, a vacancy at the top of Ferrari and a champion team whose advantage was shrinking. These are the five stories to follow through the offseason.",
