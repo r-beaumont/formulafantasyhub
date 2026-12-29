@@ -118,7 +118,33 @@
    ],
    "name": "Albert Park Circuit"
   },
-  "sessions": []
+  "sessions": [
+   {
+    "name": "Practice 1",
+    "start": "2027-04-02T01:30:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Sprint Qualifying",
+    "start": "2027-04-02T05:30:00Z",
+    "duration": 44
+   },
+   {
+    "name": "Sprint",
+    "start": "2027-04-03T01:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Qualifying",
+    "start": "2027-04-03T05:00:00Z",
+    "duration": 60
+   },
+   {
+    "name": "Race",
+    "start": "2027-04-04T05:00:00Z",
+    "duration": 120
+   }
+  ]
  },
  {
   "round": 4,
