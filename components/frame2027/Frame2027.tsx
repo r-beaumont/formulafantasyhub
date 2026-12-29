@@ -6,7 +6,7 @@
  * up `app/site-2027.css`; nothing outside it is touched.
  */
 import { articles } from '@/lib/articles'
-import { homeStandings, lastRaceOf2026, nextOrFinalRound } from '@/lib/season2027'
+import { homeStandings, latestRace, nextOrFinalRound } from '@/lib/season2027'
 import SiteHeader, { type TickerItem } from './SiteHeader'
 import SiteFooter from './SiteFooter'
 
@@ -40,7 +40,7 @@ export default function Frame2027({ children }: { children: React.ReactNode }) {
   const race = nextOrFinalRound()
   const dates = dateRange(race.start)
   const standings = homeStandings()
-  const last2026 = lastRaceOf2026()
+  const last = latestRace()
   const latest = articles[0]
 
   const leader = standings.drivers[0]
@@ -68,10 +68,10 @@ export default function Frame2027({ children }: { children: React.ReactNode }) {
       detail: `${topTeam.points} pts`,
     },
     {
-      label: 'Last race of 2026',
-      value: last2026.name,
-      flag: last2026.flag,
-      detail: `${last2026.winner} wins`,
+      label: last.season === 2027 ? 'Last race' : 'Last race of 2026',
+      value: last.name,
+      flag: last.flag,
+      detail: `${last.podium[0].name} wins`,
     },
     { label: 'Latest', value: latest.title },
   ]

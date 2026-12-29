@@ -9,7 +9,7 @@ import Directory from '@/components/home2027/Directory'
 import { dateRange, shortRange } from '@/components/fh27/dates'
 import { articleViews } from '@/lib/articles2027'
 import {
-  CALENDAR, getCircuit, getPastSeason, homeStandings, nextOrFinalRound,
+  CALENDAR, getCircuit, getPastSeason, homeStandings, latestRace, nextOrFinalRound,
 } from '@/lib/season2027'
 
 // Rebuild hourly so nextOrFinalRound() below never serves a round that has
@@ -36,33 +36,13 @@ export const metadata: Metadata = {
   },
 }
 
-/** The most recent completed race, for the "Last podium" strip. */
-function lastPodium() {
-  const season = getPastSeason(2026)
-  const last = season.rounds[season.rounds.length - 1]
-  const rows = season.res[String(last.round)]?.r ?? []
-  return {
-    race: last.full.replace(' Grand Prix', ''),
-    places: rows.slice(0, 3).map(z => {
-      const d = season.d[z[0]]
-      return {
-        name: d.name,
-        last: d.name.split(' ').slice(-1)[0],
-        code: d.code,
-        number: d.num,
-        colour: season.c[z[1]].color,
-        flag: d.flag,
-      }
-    }),
-  }
-}
-
 export default function Home() {
   const serverNow = Date.now()
   const race = nextOrFinalRound(serverNow)
   const circuit = getCircuit(race.round)
   const standings = homeStandings()
   const stories = articleViews()
+  const latest = latestRace()
   const lead = stories[0]
 
   // The two newest race reviews below the lead, each with its circuit outline.
@@ -97,7 +77,7 @@ export default function Home() {
   return (
     <main>
       <div className="w top">
-        <LeadStory lead={lead} under={under} podium={lastPodium()} />
+        <LeadStory lead={lead} under={under} podium={{ race: latest.name, places: latest.podium }} />
         <RaceRail
           round={race}
           dates={dateRange(race.start)}

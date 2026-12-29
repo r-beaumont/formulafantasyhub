@@ -35,7 +35,7 @@ export interface Standings2027Props {
   constructors: StandingRow[]
   /** The race calendar strip under the table. */
   strip: StripRound[]
-  /** Every race result of a finished season, keyed by round and session. */
+  /** Every race result so far, keyed by round and session. */
   results: Record<string, { r: RaceResultSet; s: RaceResultSet | null }>
   /** The next 2027 round, for the strip's current and completed marks. */
   nextRound: number
@@ -53,14 +53,15 @@ export default function Standings2027({
 }: Standings2027Props) {
   const [kind, setKind] = useState<'d' | 'c'>('d')
   const [wanted, setWanted] = useState<'rounds' | 'race'>('rounds')
-  const [round, setRound] = useState(1)
+  const [round, setRound] = useState(0)
   const [session, setSession] = useState<'r' | 's'>('r')
 
   const past = season !== 2027
-  // 2027 has no results to show yet, so it only ever has the one view.
-  const view = past ? wanted : 'rounds'
-  const rounds = strip.map(s => s.round)
-  const pick = rounds.includes(round) ? round : rounds[0]
+  // Race results appear for 2027 once the first race has one.
+  const raced = strip.filter(s => results[String(s.round)])
+  const view = raced.length ? wanted : 'rounds'
+  const rounds = raced.map(s => s.round)
+  const pick = rounds.includes(round) ? round : past ? rounds[0] : rounds[rounds.length - 1]
   const index = rounds.indexOf(pick)
 
   const set = results[String(pick)]
@@ -94,7 +95,7 @@ export default function Standings2027({
                 : POINTS_NOTE + (past ? ' Select a flag for that race\u2019s full result.' : '')}
             </p>
           </div>
-          {past ? (
+          {raced.length ? (
             <Tabs27
               label="Table view"
               value={view}
@@ -123,7 +124,7 @@ export default function Standings2027({
               kind={kind}
               fromStart
               poles
-              unranked={!past}
+              unranked={!rows.some(r => r.points)}
               onRoundClick={past ? openRace : undefined}
             />
           ) : result ? (
@@ -135,7 +136,7 @@ export default function Standings2027({
                     value={pick}
                     onChange={e => { setRound(Number(e.target.value)); setSession('r') }}
                   >
-                    {strip.map(s => (
+                    {raced.map(s => (
                       <option value={s.round} key={s.round}>Round {s.round}: {s.full}</option>
                     ))}
                   </select>
@@ -263,7 +264,7 @@ export default function Standings2027({
 
         <p className="key">
           <span><i />Sprint weekend</span>
-          {past ? (
+          {raced.length ? (
             <span>
               Results:{' '}
               <a href="https://github.com/f1db/f1db" target="_blank" rel="noopener">F1DB</a>, CC BY 4.0

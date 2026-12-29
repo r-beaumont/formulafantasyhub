@@ -76,7 +76,7 @@ The 2027 season is read only through `lib/season2027.ts`. Never read the JSON fi
 
 | File | What it holds |
 |---|---|
-| `calendar.json` | 24 rounds. `start` is the Friday. `sessions` stays empty until the official times are published. `map` is the circuit path for a 400 x 260 viewBox |
+| `calendar.json` | 24 rounds. `start` is the first day of the weekend (a Thursday in Las Vegas). `sessions` is filled in by the automatic update. `map` is the circuit path for a 400 x 260 viewBox |
 | `circuits.json` | Keyed by round: records, last winner, track speed, overtakes and DNFs 2023 to 2026, grid importance |
 | `pitwall.json` | Keyed by round. `lv` is downforce 1 (low) to 5 (high). Rounds 9 (Portugal) and 17 (Turkish) have no entry on purpose |
 | `grid.json` | The 22 drivers and 11 teams, with colours, flags and numbers |
@@ -84,15 +84,25 @@ The 2027 season is read only through `lib/season2027.ts`. Never read the JSON fi
 | `driver-history.json` | Per driver, per circuit career history |
 | `fantasy.json` | Chip copy and the scoring tables |
 | `seasons/2023.json` to `2026.json` | Finished seasons, loaded only when that year is chosen |
-| `results-2027.json` | Finished 2027 rounds. Empty until round 1 |
+| `results-2027.json` | Finished 2027 rounds, filled in by the automatic update. Empty until round 1 |
 
 **2027 calendar:** 24 rounds, Bahrain Grand Prix (Round 1, 12 to 14 March 2027) to Abu Dhabi Grand Prix (Round 24, 10 to 12 December 2027). Sprint weekends: Bahrain, Australian, Japanese, Canadian, Monaco, British, Italian, Brazilian (Sao Paulo), Qatar and Abu Dhabi. Race names come from the `full` field in `calendar.json` and are never built by hand.
 
 **2027 grid:** 22 drivers and 11 teams, from `grid.json` via `getGrid()`. Never show any other number.
 
-### Adding a 2027 result
+### Automatic updates
 
-Add the round to `data/2027/results-2027.json`, keyed by round number, after checking it against the official FIA classification. Points are always calculated, never typed in.
+`.github/workflows/auto-update-2027.yml` runs `scripts/update-2027.mjs` every hour on GitHub. It fills in session times, sprint results and race results, commits them and pushes to `main` and `master`. Nobody needs to add these by hand.
+
+- F1DB (CC BY 4.0) supplies the data. OpenF1 is only a second opinion and nothing from it is stored. OpenF1 is free for non-commercial use only, so get its permission before the site charges for anything.
+- A change is published only when both agree, all 22 cars are listed and the points match the site's own scoring. Finished rounds are re-checked all season for late penalties.
+- Anything else is held back and opens a GitHub issue labelled `auto-update`, which emails Rob. The issue closes itself once the problem has gone.
+- **Always `git pull` before starting work, and never use `--force`.** The automatic commits arrive between sessions and a forced push would wipe them.
+- It never touches articles, Pitwall, overtakes, DNFs or circuit records.
+
+### Adding a 2027 result by hand
+
+Only needed when an issue says a result was held back. Add the round to `data/2027/results-2027.json`, keyed by round number, after checking it against the official FIA classification. Points are always calculated, never typed in. If F1DB still disagrees afterwards the issue stays open, but the hand-typed result is never overwritten until both sources agree.
 
 ```json
 { "1": { "pole": "Driver Name",
@@ -100,7 +110,8 @@ Add the round to `data/2027/results-2027.json`, keyed by round number, after che
          "race":   [{ "driver": "Full Name", "team": "Team", "grid": 1, "position": 1, "time": "1:31:44.742" }] } }
 ```
 
-- `driver` and `team` must match `grid.json` exactly. `position` is a number, or `"DNF"`, `"DNS"`, `"DSQ"` or `"NC"`.
+- `driver` and `team` must match `grid.json` exactly. `position` is a number, or `"DNF"`, `"DNS"`, `"DSQ"` or `"NC"`. `grid` is a number, `"PL"` for the pit lane, or `null`.
+- A stand-in who is not in `grid.json` also needs `flag`, `code` and `number` on their row.
 - `standings2027()` scores it: race 25-18-15-12-10-8-6-4-2-1, sprint 8-7-6-5-4-3-2-1, ties broken by countback on Grand Prix finishes.
 - `homeStandings()` shows the final 2026 table while the file is empty and switches to 2027 as soon as the first round is in. No code change is needed to switch it over.
 - `nextRound()` moves on 12 hours after the Race session ends, or, while session times are unknown, at 12:00 UTC on the Monday after the race.

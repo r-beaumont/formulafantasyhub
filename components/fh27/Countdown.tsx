@@ -33,6 +33,7 @@ const p2 = (n: number) => String(n).padStart(2, '0')
 function Parts({ round, now }: { round: RoundLike; now: number }) {
   const v = countdownParts(round, now)
   if (typeof v === 'number') return <>{v === 1 ? '1 day' : `${v} days`}</>
+  if (!v.d && !v.h && !v.m && !v.s) return <>Locked</>
   return (
     <>
       {v.d ? <>{v.d}<span className="un">d</span></> : null}

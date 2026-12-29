@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Flag27 } from '@/components/frame2027/icons'
 import { Track } from '@/components/fh27/Track'
 import Countdown from '@/components/fh27/Countdown'
-import { plannedSessions } from '@/components/fh27/dates'
+import { LOCK_LABEL, plannedSessions } from '@/components/fh27/dates'
 import type { Round2027 } from '@/lib/season2027'
 
 export type RailRound = Pick<
@@ -31,8 +31,8 @@ type Zone = 'track' | 'your' | 'utc'
 export default function RaceRail({ round, dates, facts, serverNow }: RaceRailProps) {
   const [zone, setZone] = useState<Zone>('track')
   const sessions = plannedSessions(round)
-  // The official 2027 timetable is not published yet, so the times, and with
-  // them the time-zone control, appear only once `sessions` is filled in.
+  // The times, and with them the time-zone control and the countdown to the
+  // lock, appear only once `sessions` is filled in.
   const timed = Boolean(sessions[0].start)
   const timeZone = zone === 'track' ? round.tz : zone === 'utc' ? 'UTC' : undefined
 
@@ -56,7 +56,7 @@ export default function RaceRail({ round, dates, facts, serverNow }: RaceRailPro
       </div>
 
       <div className="lk">
-        <p>Race weekend begins in</p>
+        <p>{timed ? LOCK_LABEL : 'Race weekend begins in'}</p>
         <Countdown round={round} serverNow={serverNow} />
         <p>Line-ups lock when {round.sprint ? 'the Sprint' : 'Qualifying'} starts.</p>
       </div>

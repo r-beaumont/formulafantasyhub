@@ -202,13 +202,18 @@ export interface PastSeason {
 export type PastSeasonYear = 2023 | 2024 | 2025 | 2026
 export const PAST_SEASONS: PastSeasonYear[] = [2026, 2025, 2024, 2023]
 
-/** One finished 2027 session, as typed into `results-2027.json`. */
+/** One finished 2027 session, as `scripts/update-2027.mjs` stores it. */
 export interface Result2027Row {
   driver: string
   team: string
-  grid: number
+  /** The grid slot, "PL" for the pit lane, or null where it is unknown. */
+  grid: number | 'PL' | null
   position: number | 'DNF' | 'DNS' | 'DSQ' | 'NC'
   time?: string
+  /** Only on a stand-in's row, since `grid.json` has no entry for them. */
+  flag?: string
+  code?: string
+  number?: number
 }
 
 export interface Round2027Results {
@@ -350,7 +355,7 @@ export function standings2027(): Standings {
   const constructors = new Map<string, StandingRow>()
   const gpFinishes = new Map<string, number[]>()
 
-  const driverRow = (name: string, team: string): StandingRow => {
+  const driverRow = (name: string, team: string, flag = ''): StandingRow => {
     let row = drivers.get(name)
     if (!row) {
       const g = byName.get(name)
@@ -358,7 +363,7 @@ export function standings2027(): Standings {
         name,
         team,
         color: g?.color ?? teamColor.get(team) ?? '#8A9AB0',
-        flag: g?.flag ?? '',
+        flag: g?.flag ?? flag,
         points: 0, wins: 0, podiums: 0, poles: 0, byRound: {},
       }
       drivers.set(name, row)
@@ -388,13 +393,13 @@ export function standings2027(): Standings {
 
     for (const e of r.sprint ?? []) {
       const pts = typeof e.position === 'number' ? SPRINT_PTS[e.position] ?? 0 : 0
-      add(driverRow(e.driver, e.team), round, pts)
+      add(driverRow(e.driver, e.team, e.flag), round, pts)
       add(conRow(e.team), round, pts)
     }
 
     for (const e of r.race ?? []) {
       const pts = typeof e.position === 'number' ? RACE_PTS[e.position] ?? 0 : 0
-      const d = driverRow(e.driver, e.team)
+      const d = driverRow(e.driver, e.team, e.flag)
       const c = conRow(e.team)
       add(d, round, pts)
       add(c, round, pts)
@@ -459,16 +464,54 @@ export function homeStandings(): Standings {
   }
 }
 
-/** The last Grand Prix of 2026, with the winner's full name. */
-export function lastRaceOf2026(): { full: string; flag: string; name: string; winner: string } {
+export interface LatestRace {
+  season: number
+  flag: string
+  /** The short form, e.g. "Abu Dhabi". */
+  name: string
+  /** The top three, winner first. */
+  podium: { name: string; last: string; code: string; number: number; colour: string; flag: string }[]
+}
+
+/** The last Grand Prix with a result: the 2026 finale until 2027 has one. */
+export function latestRace(): LatestRace {
   const past = getPastSeason(2026)
+  const results = getResults2027()
+  const done = CALENDAR.filter(c => results[String(c.round)]?.race).pop()
+  const surname = (name: string) => name.split(' ').slice(-1)[0]
+
+  if (done) {
+    const grid = getGrid()
+    return {
+      season: 2027,
+      flag: done.flag,
+      name: done.name,
+      podium: results[String(done.round)].race!.slice(0, 3).map(e => {
+        const g = grid.find(d => d.name === e.driver)
+        return {
+          name: e.driver,
+          last: surname(e.driver),
+          code: e.code ?? past.d.find(d => d.name === e.driver)?.code ?? '',
+          number: g?.number ?? e.number ?? 0,
+          colour: grid.find(d => d.team === e.team)?.color ?? '#8A9AB0',
+          flag: g?.flag ?? e.flag ?? '',
+        }
+      }),
+    }
+  }
+
   const last = past.rounds[past.rounds.length - 1]
-  const winner = past.d.find(d => d.code === last.win)
   return {
-    full: last.full,
+    season: 2026,
     flag: last.flag,
     name: last.full.replace(/ Grand Prix$/, ''),
-    winner: winner?.name ?? last.win,
+    podium: (past.res[String(last.round)]?.r ?? []).slice(0, 3).map(z => {
+      const d = past.d[z[0]]
+      return {
+        name: d.name, last: surname(d.name), code: d.code, number: d.num,
+        colour: past.c[z[1]].color, flag: d.flag,
+      }
+    }),
   }
 }
 
@@ -539,8 +582,11 @@ export function seasonStandings(year: number): Standings {
 
   const merge = (blank: StandingRow[], scored: StandingRow[]) => {
     const rank = new Map(scored.map((r, i) => [r.name, i]))
+    // A stand-in is not on the grid, so their row comes from the results.
+    const extra = scored.filter(s => !blank.some(b => b.name === s.name))
     return blank
       .map(b => scored.find(s => s.name === b.name) ?? b)
+      .concat(extra)
       .sort((a, b) => (rank.get(a.name) ?? 999) - (rank.get(b.name) ?? 999))
   }
 
@@ -611,6 +657,37 @@ export function pastRaceResult(
         points: z[5] ?? 0,
       }
     }),
+  }
+}
+
+/** A finished 2027 race or sprint in the same shape, or null before the result. */
+export function raceResult2027(round: number, session: 'r' | 's'): RaceResultSet | null {
+  const meta = getRound(round)
+  const res = getResults2027()[String(round)]
+  const rows = session === 'r' ? res?.race : res?.sprint
+  if (!meta || !rows) return null
+
+  const grid = getGrid()
+  const table = session === 'r' ? RACE_PTS : SPRINT_PTS
+  return {
+    round,
+    full: meta.full,
+    flag: meta.flag,
+    circuit: meta.circuit,
+    date: new Date(Date.parse(meta.start + 'T12:00:00Z') + 2 * 24 * HOUR)
+      .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+      .replace('Sept', 'Sep'),
+    hasSprint: Boolean(res.sprint),
+    rows: rows.map(e => ({
+      position: e.position,
+      driver: e.driver,
+      flag: grid.find(d => d.name === e.driver)?.flag ?? e.flag ?? '',
+      team: e.team,
+      color: grid.find(d => d.team === e.team)?.color ?? '#8A9AB0',
+      grid: e.grid,
+      time: e.time ?? '',
+      points: typeof e.position === 'number' ? table[e.position] ?? 0 : 0,
+    })),
   }
 }
 

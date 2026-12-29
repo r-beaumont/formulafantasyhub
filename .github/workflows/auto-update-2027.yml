@@ -1,0 +1,86 @@
+# Keeps the 2027 session times and results up to date. The rules are in
+# scripts/update-2027.mjs. To stop it: GitHub > Actions > Auto-update 2027 >
+# the "..." menu > Disable workflow.
+name: Auto-update 2027
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency: auto-update-2027
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      F1DB_DIR: ${{ github.workspace }}/../f1db
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Get F1DB
+        run: |
+          for i in 1 2 3; do
+            rm -rf "$F1DB_DIR"
+            git clone -q --depth 1 --filter=blob:none --sparse https://github.com/f1db/f1db.git "$F1DB_DIR" \
+              && git -C "$F1DB_DIR" sparse-checkout set src/data/seasons/2027 src/data/drivers src/data/countries && exit 0
+            sleep 30
+          done
+          exit 1
+
+      - name: Check for updates
+        run: node scripts/update-2027.mjs
+
+      - name: Publish
+        run: |
+          git diff --quiet -- data/2027 && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          { printf 'data(2027): '; cat "$RUNNER_TEMP/changes.txt"; } > "$RUNNER_TEMP/message.txt"
+          git add data/2027/calendar.json data/2027/results-2027.json
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          # If someone else pushed in the meantime, the next hourly run tries again.
+          git push origin HEAD:main || { echo '::warning::main moved on, trying again next hour'; exit 0; }
+          git push origin HEAD:master || echo '::warning::master is not in step with main'
+
+      # Opening an issue is what sends the email. One stays open per problem and
+      # closes itself once the problem has gone.
+      - name: Report anything held back
+        if: always()
+        run: |
+          ok='${{ job.status }}'
+          alerts="$RUNNER_TEMP/alerts.json"
+          if [ "$ok" != success ]; then
+            jq -n --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+              '[{title: "Auto-update stopped with an error", lines: ["The log is at \($url)"]}]' > "$alerts"
+          fi
+          gh label create auto-update --force --description 'Opened by the 2027 auto-update' >/dev/null
+          gh issue list --label auto-update --state open --limit 100 --json number,title > open.json
+          jq -c '.[]' "$alerts" | while read -r a; do
+            title=$(jq -r .title <<<"$a")
+            jq -e --arg t "$title" 'any(.[]; .title == $t)' open.json >/dev/null && continue
+            jq -r --arg who "$GITHUB_REPOSITORY_OWNER" \
+              '"@\($who) nothing was published for this, so the site still shows its last good version.\n\n" + (.lines | map("- " + .) | join("\n"))' \
+              <<<"$a" | gh issue create --title "$title" --label auto-update --body-file -
+          done
+          [ "$ok" = success ] || exit 0
+          jq -c '.[]' open.json | while read -r i; do
+            title=$(jq -r .title <<<"$i")
+            jq -e --arg t "$title" 'any(.[]; .title == $t)' "$alerts" >/dev/null && continue
+            gh issue close "$(jq -r .number <<<"$i")" --comment 'This has sorted itself out.'
+          done
+
+      # GitHub switches off scheduled jobs after 60 quiet days. This resets that.
+      - name: Stay switched on
+        if: always()
+        run: gh workflow enable auto-update-2027.yml
