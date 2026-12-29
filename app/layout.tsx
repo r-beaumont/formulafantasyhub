@@ -66,9 +66,9 @@ export const metadata: Metadata = {
   icons: {
     // The number on the end makes browsers fetch the new logo instead of a saved copy.
     icon: [
-      { url: '/favicon-16.png?v=2027-2', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32.png?v=2027-2', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon.png?v=2027-2', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon-16.png?v=2027-3', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32.png?v=2027-3', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon.png?v=2027-3', sizes: '96x96', type: 'image/png' },
     ],
     apple: '/apple-touch-icon.png?v=2027-2',
   },
